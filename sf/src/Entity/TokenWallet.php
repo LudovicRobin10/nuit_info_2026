@@ -8,22 +8,13 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: TokenWalletRepository::class)]
 class TokenWallet
 {
-    #[ORM\Id]
-    #[ORM\Column(length: 255)]
-    private string $ownerIdentifier;
+
+    #[ORM\OneToOne(inversedBy: 'tokenWallet')]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
+    private User $user;
 
     #[ORM\Column]
     private int $balance = 0;
-
-    public function __construct(string $ownerIdentifier)
-    {
-        $this->ownerIdentifier = $ownerIdentifier;
-    }
-
-    public function getOwnerIdentifier(): string
-    {
-        return $this->ownerIdentifier;
-    }
 
     public function getBalance(): int
     {
@@ -50,5 +41,15 @@ class TokenWallet
         }
 
         $this->balance -= $amount;
+    }
+
+    public function getUser(): User
+    {
+        return $this->user;
+    }
+
+    public function setUser(User $user): void
+    {
+        $this->user = $user;
     }
 }
