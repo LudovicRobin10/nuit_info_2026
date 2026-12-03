@@ -40,9 +40,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?string $avatar = null;
 
+    #[ORM\OneToOne(mappedBy: 'user', targetEntity: Collection::class, cascade: ['persist', 'remove'], orphanRemoval: true)]
+    private Collection $collection;
+
     public function __construct(string $email)
     {
         $this->setEmail($email);
+        $this->collection = new Collection($this);
     }
 
     public function getId(): ?int
@@ -118,5 +122,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setAvatar(?string $avatar): void
     {
         $this->avatar = $avatar;
+    }
+
+    public function getCollection(): Collection
+    {
+        return $this->collection;
     }
 }

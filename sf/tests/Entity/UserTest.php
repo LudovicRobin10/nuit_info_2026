@@ -19,7 +19,7 @@ class UserTest extends TestCase
     public function testTokenWalletPreventsNegativeBalance(): void
     {
         $user = new User('alice@example.test');
-        $wallet = new \App\Entity\TokenWallet($user);
+        $wallet = new \App\Entity\TokenWallet($user->getUserIdentifier());
         $wallet->addTokens(3);
 
         $this->expectException(\DomainException::class);
