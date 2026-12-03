@@ -1,5 +1,8 @@
 // Jetons gardés dans le navigateur (à déplacer côté serveur).
-const Musee = (() => {
+
+//UPDATE : total de jetons récupérer en back
+
+/*const Musee = (() => {
   let etat = { jetons: 20, gains: [] };
   try { etat = JSON.parse(localStorage.getItem('musee')) || etat; } catch (e) {}
   const afficher = () => { document.getElementById('jetons').textContent = etat.jetons; };
@@ -26,4 +29,4 @@ document.getElementById('filtre')?.addEventListener('change', (e) => {
   document.querySelectorAll('.carte').forEach((c) => {
     c.hidden = e.target.value !== '' && c.dataset.categorie !== e.target.value;
   });
-});
+});*/
