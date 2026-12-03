@@ -43,6 +43,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToOne(mappedBy: 'user', targetEntity: Collection::class, cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $collection;
 
+    #[ORM\OneToOne(mappedBy: 'user', targetEntity: TokenWallet::class, cascade: ['persist', 'remove'], orphanRemoval: true)]
+    private Collection $tokenWallet;
+
     public function __construct(string $email)
     {
         $this->setEmail($email);
@@ -127,5 +130,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getCollection(): Collection
     {
         return $this->collection;
+    }
+
+    public function getTokenWallet(): Collection
+    {
+        return $this->tokenWallet;
+    }
+
+    public function setTokenWallet(Collection $tokenWallet): void
+    {
+        $this->tokenWallet = $tokenWallet;
     }
 }
