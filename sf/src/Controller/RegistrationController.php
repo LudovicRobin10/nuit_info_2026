@@ -20,7 +20,7 @@ class RegistrationController extends AbstractController
         EntityManagerInterface $entityManager,
     ): Response {
         if ($this->getUser() !== null) {
-            return $this->redirectToRoute('app_home');
+            return $this->redirectToRoute('accueil');
         }
 
         $user = new User('');

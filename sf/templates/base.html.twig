@@ -24,6 +24,15 @@
             <div class="nav__own">
                 {#<span class="m-text-2" aria-live="polite" style="color:var(--color-4);padding:.3rem .8rem;border:1px solid var(--color-4);border-radius:99px;">Jetons : <strong id="jetons">20</strong></span>#}
                 {% include '_components/_token_count.html.twig' %}
+                <div class="nav__user m-text-2">
+                    {% if app.user %}
+                        <span>{{ app.user.pseudo|default('')|trim ?: app.user.userIdentifier }}</span>
+                        <a href="{{ path('app_logout') }}">Déconnexion</a>
+                    {% else %}
+                        <a href="{{ path('app_login') }}">Connexion</a>
+                        <a href="{{ path('app_register') }}">Inscription</a>
+                    {% endif %}
+                </div>
                 <button class="m-icon nav__menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
             </div>
         </div>

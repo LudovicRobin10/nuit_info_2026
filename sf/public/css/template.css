@@ -83,6 +83,9 @@ textarea.m-field__input { resize: vertical; }
 #navigation .nav__links a:hover { opacity: 1; }
 #navigation .nav__social { display: flex; gap: .3rem; margin-left: 1.2rem; color: var(--color-3); }
 #navigation .nav__own { display: flex; gap: .2rem; margin-left: .8rem; color: var(--color-3); }
+#navigation .nav__user { display: flex; align-items: center; gap: .8rem; margin-left: .6rem; }
+#navigation .nav__user a { color: inherit; text-decoration: none; opacity: .75; transition: opacity .25s; }
+#navigation .nav__user a:hover { opacity: 1; }
 #navigation .nav__menu-btn { display: none; }
 @media (max-width: 899px) {
   #navigation .nav__links, #navigation .nav__social { display: none; }

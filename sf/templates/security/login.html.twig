@@ -3,21 +3,28 @@
 {% block title %}Connexion{% endblock %}
 
 {% block body %}
-    <main>
-        <h1>Connexion</h1>
-        {% if error %}
-            <p role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
-        {% endif %}
+    <section class="section-musee section-musee--sombre">
+        <div class="auth-form">
+            <h1 class="m-text-4">Connexion</h1>
+            {% if error %}
+                <p class="m-text" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
+            {% endif %}
 
-        <form action="{{ path('app_login') }}" method="post">
-            <label for="username">Adresse e-mail</label>
-            <input type="email" id="username" name="_username" value="{{ last_username }}" required autofocus>
+            <form class="auth-form__fields" action="{{ path('app_login') }}" method="post">
+                <div class="m-field">
+                    <label class="m-field__label" for="username">Adresse e-mail</label>
+                    <input class="m-field__input" type="email" id="username" name="_username" value="{{ last_username }}" required autofocus>
+                </div>
 
-            <label for="password">Mot de passe</label>
-            <input type="password" id="password" name="_password" required>
+                <div class="m-field">
+                    <label class="m-field__label" for="password">Mot de passe</label>
+                    <input class="m-field__input" type="password" id="password" name="_password" required>
+                </div>
 
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-            <button type="submit">Se connecter</button>
-        </form>
-    </main>
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <button class="m-btn" type="submit">Se connecter</button>
+            </form>
+            <p class="m-text">Pas encore de compte ? <a class="m-link" href="{{ path('app_register') }}">Inscription</a></p>
+        </div>
+    </section>
 {% endblock %}

@@ -382,6 +382,23 @@
     color: var(--color-3);
 }
 
+.auth-form {
+    display: grid;
+    gap: 1.5rem;
+    width: min(100%, 34rem);
+    margin: 0 auto;
+}
+
+.auth-form__fields {
+    display: grid;
+    gap: 1rem;
+}
+
+.auth-form__fields .m-btn {
+    justify-self: start;
+    margin-top: .5rem;
+}
+
 .section-musee h2 {
     font-family: var(--font-1);
     font-weight: 900;
