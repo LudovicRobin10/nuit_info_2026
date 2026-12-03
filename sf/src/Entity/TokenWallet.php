@@ -8,6 +8,10 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: TokenWalletRepository::class)]
 class TokenWallet
 {
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
 
     #[ORM\OneToOne(inversedBy: 'tokenWallet')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
@@ -51,5 +55,15 @@ class TokenWallet
     public function setUser(User $user): void
     {
         $this->user = $user;
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function setId(?int $id): void
+    {
+        $this->id = $id;
     }
 }
