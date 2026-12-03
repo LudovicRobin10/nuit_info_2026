@@ -1,0 +1,8 @@
+[
+  {"libelle": "Espace", "description": "Missions, télescopes et exploration spatiale", "couleur": "#3B82F6", "icone": "rocket"},
+  {"libelle": "Santé", "description": "Médecine, vaccins et biologie", "couleur": "#10B981", "icone": "heart-pulse"},
+  {"libelle": "Physique", "description": "Particules, ondes et physique fondamentale", "couleur": "#8B5CF6", "icone": "atom"},
+  {"libelle": "Technologie et IA", "description": "Numérique, intelligence artificielle et innovations", "couleur": "#F59E0B", "icone": "cpu"},
+  {"libelle": "Climat et biodiversité", "description": "Accords, rapports et protection du vivant", "couleur": "#14B8A6", "icone": "leaf"},
+  {"libelle": "Énergie", "description": "Renouvelables, stockage, fusion et mobilité", "couleur": "#EF4444", "icone": "zap"}
+]

@@ -22,8 +22,34 @@ document.querySelectorAll('[data-gain]').forEach((b) => {
   b.addEventListener('click', () => { Musee.gagner(b.dataset.cle, Number(b.dataset.gain)); marquer(); });
 });
 
-document.getElementById('filtre')?.addEventListener('change', (e) => {
-  document.querySelectorAll('.carte').forEach((c) => {
-    c.hidden = e.target.value !== '' && c.dataset.categorie !== e.target.value;
+// Filtres de la visite : catégorie, rareté, statut, année, recherche texte (combinés)
+(() => {
+  const ids = ['filtre', 'filtre-rarete', 'filtre-statut', 'filtre-annee', 'filtre-texte'];
+  const champs = ids.map((id) => document.getElementById(id)).filter(Boolean);
+  if (!champs.length) return;
+  const val = (id) => (document.getElementById(id)?.value ?? '').trim();
+  const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const compteur = document.getElementById('filtres-compteur');
+  const appliquer = () => {
+    const cat = val('filtre'), rar = val('filtre-rarete'), st = val('filtre-statut');
+    const an = val('filtre-annee');
+    const q = norm(val('filtre-texte'));
+    let n = 0;
+    document.querySelectorAll('.carte').forEach((c) => {
+      const ok = (!cat || c.dataset.categorie === cat)
+        && (!rar || c.dataset.rarete === rar)
+        && (!st || c.dataset.statut === st)
+        && (!an || c.dataset.annee === an)
+        && (!q || norm(c.textContent + ' ' + (c.dataset.recherche ?? '')).includes(q));
+      c.hidden = !ok;
+      if (ok) n++;
+    });
+    if (compteur) compteur.textContent = n + (n > 1 ? ' réussites affichées' : ' réussite affichée');
+  };
+  champs.forEach((el) => el.addEventListener('input', appliquer));
+  document.getElementById('filtre-reset')?.addEventListener('click', () => {
+    champs.forEach((el) => { el.value = ''; });
+    appliquer();
   });
-});
+  appliquer();
+})();

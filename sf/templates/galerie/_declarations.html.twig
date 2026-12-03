@@ -1,0 +1,23 @@
+{# Remplace public/galerie/declarations.js : même variables globales, mais le manifeste
+   vient de la base (GalerieController::manifeste) et les images des cartes sont des
+   chemins absolus (/img/cartes/...), donc sans préfixe. #}
+<script>
+	const openvgal_location = window.openvgal_location;
+
+	// Gabarits et matériaux : locaux (pas de CDN)
+	const is_preview = window.openvgal_preview_mode || false;
+	const cdn_base = (window.openvgal_cdn_base !== undefined) ? window.openvgal_cdn_base : '';
+	const glb_location = cdn_base ? cdn_base + '/templates/' : openvgal_location + '/templates/';
+	const materials_folder = cdn_base ? cdn_base + '/materials' : openvgal_location + '/materials';
+
+	// Manifeste dynamique et images servies depuis la racine du site
+	const config_file_name = {{ path('galerie_manifeste')|json_encode|raw }};
+	const hallspics_prefix = '';
+	window.resolveImageUrl = function (path) { return hallspics_prefix + path; };
+
+	// Constantes du moteur (inchangées)
+	const regul_exp_door = /^d_/;
+	const regul_exp_tail = /_[0-9]*$/;
+	const regul_exp_artworks = /_\d{1,3}$/;
+	const frame_material = "BJS_white";
+</script>

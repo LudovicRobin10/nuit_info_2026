@@ -2,7 +2,9 @@
 
 namespace App\Controller;
 
-use App\Service\Catalogue;
+use App\Enum\Rarete;
+use App\Repository\CarteRepository;
+use App\Repository\CategorieRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -16,22 +18,32 @@ class MuseeController extends AbstractController
     }
 
     #[Route('/visite', name: 'visite')]
-    public function visite(Catalogue $catalogue): Response
+    public function visite(CarteRepository $cartes, CategorieRepository $categories): Response
     {
-        $fiches = $catalogue->toutes();
+        $fiches = $cartes->findChronologie();
+        $annees = array_values(array_unique(array_map(fn ($c) => $c->getAnnee(), $fiches)));
 
         return $this->render('musee/visite.html.twig', [
             'fiches' => $fiches,
-            'categories' => array_unique(array_column($fiches, 'categorie')),
+            'categories' => $categories->findBy([], ['libelle' => 'ASC']),
+            'raretes' => Rarete::cases(),
+            'annees' => $annees,
         ]);
     }
 
     #[Route('/fiche/{id}', name: 'fiche', requirements: ['id' => '\d+'])]
-    public function fiche(int $id, Catalogue $catalogue): Response
+    public function fiche(int $id, CarteRepository $cartes): Response
     {
-        $fiche = $catalogue->une($id) ?? throw $this->createNotFoundException();
+        $fiche = $cartes->find($id) ?? throw $this->createNotFoundException();
 
-        return $this->render('musee/fiche.html.twig', ['fiche' => $fiche]);
+        // Crédits des images (Wikimedia Commons), indexés par titre de carte
+        $fichierCredits = $this->getParameter('kernel.project_dir').'/public/img/cartes/credits.json';
+        $credits = is_file($fichierCredits) ? json_decode(file_get_contents($fichierCredits), true) : [];
+
+        return $this->render('musee/fiche.html.twig', [
+            'fiche' => $fiche,
+            'credit' => $credits[$fiche->getTitre()] ?? null,
+        ]);
     }
 
     #[Route('/casino', name: 'casino')]

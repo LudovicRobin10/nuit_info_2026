@@ -5,24 +5,60 @@
 {% block body %}
 <section class="section-musee section-musee--sombre">
     <h2>Visite <em>chronologique</em></h2>
-    <p class="m-text" style="max-width:36rem;margin-bottom:2rem;">De 2006 à 2046, les inventions qui ont marqué — et marqueront — l'humanité.</p>
-    <div class="filtre-wrap">
-        <label class="m-text-2" for="filtre">Catégorie</label>
-        <select id="filtre">
-            <option value="">Toutes</option>
-            {% for c in categories %}<option>{{ c }}</option>{% endfor %}
-        </select>
+    <p class="m-text" style="max-width:36rem;margin-bottom:2rem;">
+        {%- if fiches is not empty -%}
+        De {{ (fiches|first).annee }} à {{ (fiches|last).annee }}, les {{ fiches|length }} réussites qui ont marqué l'humanité.
+        {%- else -%}
+        Aucune réussite exposée pour le moment.
+        {%- endif -%}
+    </p>
+    <div class="filtre-wrap filtres">
+        <div class="filtre">
+            <label class="m-text-2" for="filtre-texte">Recherche</label>
+            <input type="search" id="filtre-texte" placeholder="Titre, lieu, mot-clé…">
+        </div>
+        <div class="filtre">
+            <label class="m-text-2" for="filtre">Catégorie</label>
+            <select id="filtre">
+                <option value="">Toutes</option>
+                {% for c in categories %}<option value="{{ c.libelle }}">{{ c.libelle }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="filtre">
+            <label class="m-text-2" for="filtre-rarete">Rareté</label>
+            <select id="filtre-rarete">
+                <option value="">Toutes</option>
+                {% for r in raretes %}<option value="{{ r.value }}">{{ r.value == 'epique' ? 'Épique' : (r.value == 'legendaire' ? 'Légendaire' : r.value|capitalize) }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="filtre">
+            <label class="m-text-2" for="filtre-statut">Statut</label>
+            <select id="filtre-statut">
+                <option value="">Tous</option>
+                <option value="verifie">Vérifié</option>
+                <option value="a_verifier">À vérifier</option>
+            </select>
+        </div>
+        <div class="filtre">
+            <label class="m-text-2" for="filtre-annee">Année</label>
+            <select id="filtre-annee">
+                <option value="">Toutes</option>
+                {% for a in annees %}<option value="{{ a }}">{{ a }}</option>{% endfor %}
+            </select>
+        </div>
+        <button type="button" class="bouton" id="filtre-reset">Réinitialiser</button>
     </div>
+    <p class="m-text-2 filtres-compteur" id="filtres-compteur" aria-live="polite"></p>
     <div class="grille">
         {% for f in fiches %}
-        <a class="carte" href="{{ path('fiche', {id: f.id}) }}" data-categorie="{{ f.categorie }}">
-            {% if f.image is defined %}
+        <a class="carte" href="{{ path('fiche', {id: f.id}) }}" data-categorie="{{ f.categorie.libelle }}" data-rarete="{{ f.rarete.value }}" data-statut="{{ f.statutVerification.value }}" data-annee="{{ f.annee }}" data-recherche="{{ f.resume }} {{ f.lieu }}">
+            {% if f.image %}
             <img src="{{ f.image }}" alt="{{ f.titre }}" class="carte-img" loading="lazy">
             {% endif %}
             <div class="carte-body">
                 <strong>{{ f.annee }}</strong>
                 <h2>{{ f.titre }}</h2>
-                <span>{{ f.categorie }} · {{ f.statut == 'reel' ? 'Réel' : 'Futur imaginé' }}</span>
+                <span>{{ f.categorie.libelle }} · {{ f.statutVerification.value == 'verifie' ? 'Vérifié' : 'À vérifier' }}</span>
             </div>
         </a>
         {% endfor %}
