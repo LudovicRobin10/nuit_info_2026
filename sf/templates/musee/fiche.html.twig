@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ fiche.titre }} — Musée{% endblock %}
+
+{% block body %}
+<section class="section-musee section-musee--sombre">
+    <div class="fiche">
+        {% if fiche.image is defined %}
+        <div>
+            <img src="{{ fiche.image }}" alt="{{ fiche.titre }}">
+        </div>
+        {% endif %}
+        <div class="fiche-content">
+            <span class="m-stroke" aria-hidden="true" style="width:2em;height:.15em;" data-8b-motion="stroke"></span>
+            <h1>{{ fiche.titre }}</h1>
+            <span class="m-text-2" style="color:var(--color-4);">{{ fiche.annee }}</span>
+            {% if fiche.statut == 'fiction' %}
+                <span class="badge-futur">Futur imaginé</span>
+            {% else %}
+                <span class="badge-reel">Réel — source vérifiable</span>
+            {% endif %}
+            <p>{{ fiche.description }}</p>
+            {% if fiche.source %}
+                <p><a class="m-link" href="{{ fiche.source }}" target="_blank" rel="noopener"><span class="m-link__label">Consulter la source</span></a></p>
+            {% endif %}
+            <button class="bouton" data-gain="5" data-cle="fiche-{{ fiche.id }}" style="margin-top:.8rem;justify-self:start;">J'ai découvert (+5 jetons)</button>
+            <p style="margin-top:1rem;"><a class="m-link" href="{{ path('visite') }}"><span class="m-link__label">Retour à la visite</span></a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

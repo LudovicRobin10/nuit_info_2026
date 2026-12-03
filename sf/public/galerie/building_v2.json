@@ -1,0 +1,169 @@
+{
+  "Technical": {
+    "title": "Musee des Reussites de l'Humanite",
+    "description": "2006-2026 : les inventions et avancees qui ont change le monde.\nUn parcours immersif a travers deux decennies de progres."
+  },
+  "root": {
+    "parent": "none",
+    "resource": "root.glb",
+    "template": "T_root_B.glb",
+    "salle1_2006_2016": {
+      "resource": "salle1_2006_2016.glb",
+      "resource_type": "door"
+    },
+    "salle2_2017_2026": {
+      "resource": "salle2_2017_2026.glb",
+      "resource_type": "door"
+    }
+  },
+  "salle1_2006_2016": {
+    "parent": "root",
+    "resource": "salle1_2006_2016.glb",
+    "template": "T_pannels_B.glb",
+    "Twitter": {
+      "resource": "/salle1_2006_2016/Twitter.jpg",
+      "resource_type": "image",
+      "width": "120.00",
+      "height": "80.40",
+      "location": "[15.000,-12.000,2.000]",
+      "vector": "[-1.0,0.0]",
+      "metadata": "Twitter - 2006",
+      "title": "Twitter",
+      "subtitle": "2006 - Le reseau social qui a change la communication"
+    },
+    "iPhone": {
+      "resource": "/salle1_2006_2016/iPhone.jpg",
+      "resource_type": "image",
+      "width": "120.00",
+      "height": "80.40",
+      "location": "[-15.000,-12.000,2.000]",
+      "vector": "[1.0,0.0]",
+      "metadata": "iPhone - 2007",
+      "title": "iPhone",
+      "subtitle": "2007 - Le smartphone qui a revolutionne le mobile"
+    },
+    "Bitcoin": {
+      "resource": "/salle1_2006_2016/Bitcoin.jpg",
+      "resource_type": "image",
+      "width": "120.00",
+      "height": "80.40",
+      "location": "[15.000,-6.000,2.000]",
+      "vector": "[-1.0,0.0]",
+      "metadata": "Bitcoin - 2009",
+      "title": "Bitcoin",
+      "subtitle": "2009 - La premiere cryptomonnaie decentralisee"
+    },
+    "Instagram": {
+      "resource": "/salle1_2006_2016/Instagram.jpg",
+      "resource_type": "image",
+      "width": "120.00",
+      "height": "80.40",
+      "location": "[-15.000,-6.000,2.000]",
+      "vector": "[1.0,0.0]",
+      "metadata": "Instagram - 2010",
+      "title": "Instagram",
+      "subtitle": "2010 - Le partage de photos pour tous"
+    },
+    "Curiosity": {
+      "resource": "/salle1_2006_2016/Curiosity.jpg",
+      "resource_type": "image",
+      "width": "120.00",
+      "height": "80.40",
+      "location": "[15.000,0.000,2.000]",
+      "vector": "[-1.0,0.0]",
+      "metadata": "Curiosity - 2012",
+      "title": "Curiosity",
+      "subtitle": "2012 - Le rover qui explore Mars"
+    },
+    "CRISPR": {
+      "resource": "/salle1_2006_2016/CRISPR.jpg",
+      "resource_type": "image",
+      "width": "120.00",
+      "height": "80.40",
+      "location": "[-15.000,0.000,2.000]",
+      "vector": "[1.0,0.0]",
+      "metadata": "CRISPR - 2013",
+      "title": "CRISPR-Cas9",
+      "subtitle": "2013 - L'edition genetique de precision"
+    },
+    "root": {
+      "resource": "root.glb",
+      "resource_type": "door"
+    }
+  },
+  "salle2_2017_2026": {
+    "parent": "root",
+    "resource": "salle2_2017_2026.glb",
+    "template": "T_nopannels_B.glb",
+    "AlphaGo": {
+      "resource": "/salle2_2017_2026/AlphaGo.jpg",
+      "resource_type": "image",
+      "width": "120.00",
+      "height": "80.40",
+      "location": "[15.000,-12.000,2.000]",
+      "vector": "[-1.0,0.0]",
+      "metadata": "AlphaGo - 2017",
+      "title": "AlphaGo",
+      "subtitle": "2017 - L'IA bat le champion du monde de Go"
+    },
+    "Falcon_Heavy": {
+      "resource": "/salle2_2017_2026/Falcon_Heavy.jpg",
+      "resource_type": "image",
+      "width": "120.00",
+      "height": "80.40",
+      "location": "[-15.000,-12.000,2.000]",
+      "vector": "[1.0,0.0]",
+      "metadata": "Falcon Heavy - 2018",
+      "title": "Falcon Heavy",
+      "subtitle": "2018 - La fusee reutilisable de SpaceX"
+    },
+    "Trou_Noir": {
+      "resource": "/salle2_2017_2026/Trou_Noir.jpg",
+      "resource_type": "image",
+      "width": "120.00",
+      "height": "80.40",
+      "location": "[15.000,-6.000,2.000]",
+      "vector": "[-1.0,0.0]",
+      "metadata": "Trou Noir - 2019",
+      "title": "Premiere photo d'un trou noir",
+      "subtitle": "2019 - M87* capture par l'Event Horizon Telescope"
+    },
+    "Vaccin_ARNm": {
+      "resource": "/salle2_2017_2026/Vaccin_ARNm.jpg",
+      "resource_type": "image",
+      "width": "120.00",
+      "height": "80.40",
+      "location": "[-15.000,-6.000,2.000]",
+      "vector": "[1.0,0.0]",
+      "metadata": "Vaccin ARNm - 2020",
+      "title": "Vaccin a ARN messager",
+      "subtitle": "2020 - Reponse rapide a la pandemie COVID-19"
+    },
+    "James_Webb": {
+      "resource": "/salle2_2017_2026/James_Webb.jpg",
+      "resource_type": "image",
+      "width": "120.00",
+      "height": "80.40",
+      "location": "[15.000,0.000,2.000]",
+      "vector": "[-1.0,0.0]",
+      "metadata": "James Webb - 2021",
+      "title": "Telescope James Webb",
+      "subtitle": "2021 - Observer l'univers comme jamais"
+    },
+    "ChatGPT": {
+      "resource": "/salle2_2017_2026/ChatGPT.jpg",
+      "resource_type": "image",
+      "width": "120.00",
+      "height": "80.40",
+      "location": "[-15.000,0.000,2.000]",
+      "vector": "[1.0,0.0]",
+      "metadata": "ChatGPT - 2022",
+      "title": "ChatGPT",
+      "subtitle": "2022 - L'IA generative accessible a tous"
+    },
+    "root": {
+      "resource": "root.glb",
+      "resource_type": "door"
+    }
+  }
+}

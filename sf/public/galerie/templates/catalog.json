@@ -1,0 +1,118 @@
+{
+  "shapes": {
+    "small": {
+      "occupancies": []
+    },
+    "nopannels": {
+      "occupancies": []
+    },
+    "pannels": {
+      "occupancies": []
+    }
+  },
+  "selectionOrder": [
+    "small",
+    "nopannels",
+    "pannels"
+  ],
+  "minSpacing": 0.8,
+  "styles": {
+    "classic": {
+      "name": "Classic",
+      "description": "Mix of modern and classic materials",
+      "thumbnail": "classic_thumb.jpg",
+      "root": "T_root_B.glb",
+      "rootDoors": 10,
+      "glbs": {
+        "small": "T_small_B.glb",
+        "nopannels": "T_nopannels_B.glb",
+        "pannels": "T_pannels_B.glb"
+      }
+    },
+    "dark": {
+      "name": "Dark",
+      "description": "Dark walls, backlight type of frames",
+      "thumbnail": "dark_thumb.jpg",
+      "root": "T_root_dark_B.glb",
+      "rootDoors": 10,
+      "glbs": {
+        "small": "T_small_dark_B.glb",
+        "nopannels": "T_nopannels_dark_B.glb",
+        "pannels": "T_pannels_dark_B.glb"
+      }
+    },
+    "elegant": {
+      "name": "Elegant",
+      "description": "Walnut, microcement and soft daylight",
+      "thumbnail": "elegant_thumb.jpg",
+      "root": "T_root_elegant_B.glb",
+      "rootDoors": 6,
+      "glbs": {
+        "small": "T_small_elegant_B.glb",
+        "nopannels": "T_nopannels_elegant_B.glb"
+      }
+    },
+    "modern": {
+      "name": "Modern",
+      "description": "Style of a modern gallery",
+      "thumbnail": "modern_thumb.jpg",
+      "root": "T_root_modern_B.glb",
+      "rootDoors": 6,
+      "glbs": {
+        "small": "T_small_B.glb",
+        "nopannels": "T_nopannels_B.glb",
+        "pannels": "T_pannels_B.glb"
+      }
+    },
+    "school": {
+      "name": "School",
+      "description": "Art school style",
+      "thumbnail": "school_thumb.jpg",
+      "root": "T_root_school_B.glb",
+      "rootDoors": 8,
+      "glbs": {
+        "pannels": "T_pannels_school_B.glb"
+      }
+    },
+    "warm": {
+      "name": "Warm",
+      "description": "Classic style with warm tones",
+      "thumbnail": "warm_thumb.jpg",
+      "root": "T_root_warm_B.glb",
+      "rootDoors": 4,
+      "glbs": {
+        "nopannels": "T_nopannels_warm_B.glb"
+      }
+    },
+    "japan": {
+      "name": "Japan",
+      "description": "Washi walls, walnut slat ceiling, shoji doors",
+      "thumbnail": "japan_thumb.jpg",
+      "root": "T_root_elegant_B.glb",
+      "rootDoors": 6,
+      "glbs": {
+        "nopannels": "T_japanese_B.glb"
+      }
+    },
+    "blackwhite": {
+      "name": "Black & White",
+      "description": "Black and white gallery",
+      "thumbnail": "blackwhite_thumb.jpg",
+      "root": "T_root_elegant_B.glb",
+      "rootDoors": 6,
+      "glbs": {
+        "nopannels": "T_blackwhite_B.glb"
+      }
+    },
+    "space": {
+      "name": "Space",
+      "description": "Cosmic hall under a starfield dome",
+      "thumbnail": "space_thumb.jpg",
+      "root": "T_root_B.glb",
+      "rootDoors": 10,
+      "glbs": {
+        "nopannels": "T_nopannels_space_B.glb"
+      }
+    }
+  }
+}

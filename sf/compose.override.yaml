@@ -1,5 +1,20 @@
 
 services:
+  app:
+    build: .
+    ports:
+      - "8000:80"
+    environment:
+      SERVER_NAME: ":80"
+      DATABASE_URL: "postgresql://app:!ChangeMe!@database:5432/app?serverVersion=16&charset=utf8"
+      APP_ENV: dev
+      FRANKENPHP_HOT_RELOAD: "/app/public/**,/app/templates/**"
+    volumes:
+      - .:/app
+    depends_on:
+      database:
+        condition: service_healthy
+
 ###> doctrine/doctrine-bundle ###
   database:
     ports:
@@ -16,3 +31,4 @@ services:
       MP_SMTP_AUTH_ACCEPT_ANY: 1
       MP_SMTP_AUTH_ALLOW_INSECURE: 1
 ###< symfony/mailer ###
+

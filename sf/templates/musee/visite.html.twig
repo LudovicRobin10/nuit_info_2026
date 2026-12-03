@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Visite chronologique — Musée{% endblock %}
+
+{% block body %}
+<section class="section-musee section-musee--sombre">
+    <h2>Visite <em>chronologique</em></h2>
+    <p class="m-text" style="max-width:36rem;margin-bottom:2rem;">De 2006 à 2046, les inventions qui ont marqué — et marqueront — l'humanité.</p>
+    <div class="filtre-wrap">
+        <label class="m-text-2" for="filtre">Catégorie</label>
+        <select id="filtre">
+            <option value="">Toutes</option>
+            {% for c in categories %}<option>{{ c }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="grille">
+        {% for f in fiches %}
+        <a class="carte" href="{{ path('fiche', {id: f.id}) }}" data-categorie="{{ f.categorie }}">
+            {% if f.image is defined %}
+            <img src="{{ f.image }}" alt="{{ f.titre }}" class="carte-img" loading="lazy">
+            {% endif %}
+            <div class="carte-body">
+                <strong>{{ f.annee }}</strong>
+                <h2>{{ f.titre }}</h2>
+                <span>{{ f.categorie }} · {{ f.statut == 'reel' ? 'Réel' : 'Futur imaginé' }}</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

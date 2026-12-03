@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Gallery - OpenVGAL</title>
+  <meta name="description" content="Build a 3D virtual gallery from your images in the browser, then download it as a ZIP you can host anywhere.">
+  <link rel="canonical" href="https://demo.openvgal.com/create/">
+  <meta property="og:title" content="Create a gallery | OpenVGAL">
+  <meta property="og:description" content="Build a 3D virtual gallery from your images in the browser, then download it as a ZIP you can host anywhere.">
+  <meta property="og:url" content="https://demo.openvgal.com/create/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><rect width='256' height='256' fill='%23faf8f3'/><polygon points='35.84,35.84 220.16,35.84 161.18,87.14 94.82,87.14' fill='%23fbf9f5'/><polygon points='35.84,35.84 94.82,87.14 94.82,153.5 35.84,220.16' fill='%23fefdfb'/><polygon points='220.16,35.84 161.18,87.14 161.18,153.5 220.16,220.16' fill='%23fefdfb'/><polygon points='35.84,220.16 220.16,220.16 161.18,153.5 94.82,153.5' fill='%23c89b6e'/><rect x='94.82' y='87.14' width='66.36' height='66.36' fill='%23fbf9f5'/><line x1='35.84' y1='35.84' x2='94.82' y2='87.14' stroke='%231c1c24' stroke-width='4.84'/><line x1='220.16' y1='35.84' x2='161.18' y2='87.14' stroke='%231c1c24' stroke-width='4.84'/><line x1='35.84' y1='220.16' x2='94.82' y2='153.5' stroke='%231c1c24' stroke-width='4.84'/><line x1='220.16' y1='220.16' x2='161.18' y2='153.5' stroke='%231c1c24' stroke-width='4.84'/><rect x='94.82' y='87.14' width='66.36' height='66.36' fill='none' stroke='%231c1c24' stroke-width='5.76'/><rect x='35.84' y='35.84' width='184.32' height='184.32' fill='none' stroke='%231c1c24' stroke-width='6.91'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.openvgal.com/core/brand.css">
+  <style>
+    /* ============================================================
+       Create generator — "Quiet Gallery" brand.
+       Design tokens load from the shared stylesheet linked above
+       (cdn.openvgal.com/core/brand.css, source site/css/brand.css);
+       only page-specific rules live here.
+       ============================================================ */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    .ovg-symbol { position: absolute; width: 0; height: 0; }
+
+    /* --- NAV --- */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 0;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+    .brand .mk { width: 36px; height: 36px; display: block; overflow: visible; }
+    .brand .word {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 21px;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+    }
+    .nav-back {
+      color: var(--ink-3);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.15s;
+    }
+    .nav-back:hover { color: var(--ink); }
+    .nav-back svg { width: 14px; height: 14px; }
+
+    /* --- HEADER --- */
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .page-header h1 {
+      font-family: var(--font-sans);
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -1px;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .page-header p {
+      color: var(--ink-2);
+      font-size: 0.92rem;
+      font-weight: 400;
+    }
+
+    /* Embed mode (?embed=1): hide chrome so the create flow renders inside
+       a parent iframe (e.g. openvgal-site /create wrapper). Post-zip UX is
+       owned by the parent, so the info-box and the step-3
+       summary (title + stats — the host shows its own) drop out too. */
+    body.embed-mode nav,
+    body.embed-mode .page-header,
+    body.embed-mode .info-box,
+    body.embed-mode #resultSection .section-header,
+    body.embed-mode #resultSection .stats,
+    body.embed-mode #resultSection > details, /* JSON preview only; > spares Customize's <details> */
+    body.embed-mode #downloadBtn,
+    body.embed-mode #downloadZipBtn { display: none; }
+    body.embed-mode .page-wrapper { padding-top: 1rem; }
+    .privacy-note { margin-top: 1.5rem; font-size: 0.75rem; color: #71717a; text-align: center; }
+
+    /* --- SECTIONS --- */
+    .section {
+      background: var(--room);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-card);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      border-radius: var(--radius-lg);
+      background: color-mix(in oklab, var(--wood) 22%, transparent);
+      color: var(--wood-deep);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+    }
+    .section-hint {
+      font-size: 0.85rem;
+      color: var(--ink-2);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    /* --- BUTTONS --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-size: 0.78rem;
+      letter-spacing: 0.3px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
+      text-decoration: none;
+    }
+    .btn svg { width: 14px; height: 14px; }
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-default {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+    }
+    .btn-default:hover:not(:disabled) {
+      background: var(--paper-2);
+      border-color: var(--ink-3);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: transparent;
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: color-mix(in oklab, var(--wood) 20%, transparent);
+      color: var(--wood-deep);
+      border: 1px solid color-mix(in oklab, var(--wood) 45%, transparent);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--wood) 32%, transparent);
+      border-color: var(--wood-deep);
+    }
+
+    /* "Demo" pill on the Interactive placement button. */
+    .btn-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      padding: 0.2rem 0.4rem;
+      margin-left: 0.15rem;
+      border-radius: 4px;
+      background: color-mix(in oklab, var(--wood) 18%, transparent);
+      color: var(--wood-deep);
+    }
+
+    .placement-notice {
+      position: fixed; inset: 0; z-index: 9000;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; background: oklch(0.16 0.01 270 / 0.45);
+    }
+    .placement-notice[hidden] { display: none; }
+    /* Embed iframes are as tall as the content, so a viewport-centered card can
+       land off-screen; show it inline under the action row instead. */
+    body.embed-mode .placement-notice {
+      position: static; justify-content: flex-start;
+      padding: 1rem 0 0; background: none;
+    }
+    .placement-notice-card {
+      max-width: 440px; width: 100%; padding: 1.25rem 1.25rem 1rem;
+      background: var(--room); color: var(--ink-2);
+      border: 1px solid var(--rule); border-radius: var(--radius-card);
+      box-shadow: var(--shadow-window);
+    }
+    body.embed-mode .placement-notice-card { box-shadow: none; }
+    .placement-notice-title {
+      font-size: 1.05rem; font-weight: 600; color: var(--ink);
+      letter-spacing: -0.3px; margin-bottom: 0.4rem;
+    }
+    .placement-notice-reason {
+      font-size: 0.78rem; color: var(--ink-2); line-height: 1.6;
+      background: var(--paper-2); border: 1px solid var(--rule-soft);
+      border-radius: var(--radius-lg); padding: 0.6rem 0.75rem; margin-bottom: 1rem;
+    }
+    .placement-notice-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+    /* Phone width: let the step-3 buttons fill each wrapped row evenly. */
+    @media (max-width: 480px) {
+      .actions .btn { flex: 1 1 auto; justify-content: center; }
+    }
+
+    .btn-subtle {
+      background: transparent;
+      color: var(--ink-3);
+      border: 1px solid var(--rule);
+    }
+    .btn-subtle:hover:not(:disabled) {
+      background: var(--paper-2);
+      color: var(--ink-2);
+    }
+
+    /* --- DROP ZONE --- */
+    .drop-zone {
+      border: 1.5px dashed var(--rule);
+      border-radius: var(--radius-card);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 0.75rem;
+      position: relative;
+      background: var(--paper);
+    }
+    .drop-zone:hover {
+      border-color: color-mix(in oklab, var(--wood) 55%, transparent);
+      background: color-mix(in oklab, var(--wood) 6%, transparent);
+    }
+    .drop-zone:hover .drop-icon { color: var(--wood-deep); }
+    .drop-zone:hover .drop-text { color: var(--ink-2); }
+
+    .drop-zone.drag-over {
+      border-color: var(--wood-deep);
+      border-style: solid;
+      background: color-mix(in oklab, var(--wood) 12%, transparent);
+    }
+    .drop-zone.drag-over .drop-icon { color: var(--wood-deep); }
+    .drop-zone.drag-over .drop-text { color: var(--ink); }
+
+    .drop-icon {
+      color: var(--ink-3);
+      margin-bottom: 0.75rem;
+      transition: color 0.2s;
+    }
+    .drop-icon svg { width: 36px; height: 36px; }
+    .drop-text {
+      font-size: 0.85rem;
+      color: var(--ink-2);
+      margin-bottom: 0.2rem;
+      transition: color 0.2s;
+      font-weight: 500;
+    }
+    .drop-subtext {
+      font-size: 0.72rem;
+      color: var(--ink-3);
+    }
+
+    .folder-input { display: none; }
+
+    /* --- GALLERY LIST --- */
+    .gallery-list { margin-top: 1rem; }
+
+    .gallery-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 0.6rem 0.85rem;
+      margin-bottom: 0.4rem;
+      transition: border-color 0.15s;
+    }
+    .gallery-item:hover {
+      border-color: var(--ink-3);
+    }
+
+    .gallery-icon {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      border-radius: 7px;
+      background: color-mix(in oklab, var(--wood) 18%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--wood-deep);
+    }
+    .gallery-icon svg { width: 14px; height: 14px; }
+
+    .gallery-details { flex: 1; min-width: 0; }
+
+    .gallery-name-input {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink);
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      font-weight: 500;
+      width: 100%;
+      max-width: 200px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .gallery-name-input:hover {
+      border-color: var(--rule);
+      background: var(--paper-2);
+    }
+    .gallery-name-input:focus {
+      outline: none;
+      border-color: var(--wood-deep);
+      background: var(--room);
+    }
+
+    .gallery-folder {
+      color: var(--ink-3);
+      font-size: 0.68rem;
+      margin-top: 0.1rem;
+      padding-left: 0.4rem;
+    }
+
+    .gallery-count {
+      color: var(--ink-3);
+      font-size: 0.75rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .gallery-remove {
+      background: none;
+      border: none;
+      color: var(--ink-3);
+      cursor: pointer;
+      padding: 0.25rem;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      transition: color 0.15s, background 0.15s;
+    }
+    .gallery-remove:hover {
+      color: #c0392b;
+      background: color-mix(in oklab, #c0392b 10%, transparent);
+    }
+    .gallery-remove svg { width: 14px; height: 14px; }
+
+    .empty-state {
+      text-align: center;
+      color: var(--ink-3);
+      padding: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .resolution-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      background: color-mix(in oklab, #d97706 12%, transparent);
+      border: 1px solid color-mix(in oklab, #d97706 34%, transparent);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #8a4b0a;
+    }
+    .resolution-notice svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+    .resolution-notice strong { font-weight: 600; }
+    .resolution-notice.rejected-notice {
+      background: color-mix(in oklab, #c0392b 12%, transparent);
+      border-color: color-mix(in oklab, #c0392b 34%, transparent);
+      color: #8c2620;
+    }
+    .resolution-notice.sequence-ok {
+      background: color-mix(in oklab, var(--wood) 14%, transparent);
+      border-color: color-mix(in oklab, var(--wood) 40%, transparent);
+      color: var(--ink-2);
+    }
+    .resolution-notice .seq-line { margin: 0; }
+    .resolution-notice .seq-line + .seq-line { margin-top: 0.35rem; }
+    .resolution-notice .downsize-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.7rem;
+    }
+    .resolution-notice .downsize-btn {
+      padding: 0.5rem 1.2rem;
+      background: #b45309;
+      color: #fff;
+      border-color: #b45309;
+    }
+    .resolution-notice .downsize-btn:hover:not(:disabled) {
+      background: #92400e;
+      border-color: #92400e;
+      transform: translateY(-1px);
+    }
+    .resolution-notice .downsize-note { display: block; margin-top: 0.3rem; }
+    /* Every rejected/skipped name is listed; a long list scrolls rather than
+       pushing the rest of the page down. */
+    .resolution-notice ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.1rem;
+      max-height: 9rem;
+      overflow-y: auto;
+    }
+    .resolution-notice li { word-break: break-all; }
+    /* --- PROGRESS --- */
+    .progress-container {
+      margin-top: 1rem;
+      display: none;
+    }
+    .progress-bar {
+      height: 3px;
+      background: var(--rule-soft);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--wood), var(--wood-deep));
+      width: 0%;
+      transition: width 0.3s;
+      border-radius: 3px;
+    }
+    .progress-text {
+      text-align: center;
+      margin-top: 0.5rem;
+      color: var(--ink-3);
+      font-size: 0.75rem;
+    }
+
+    /* --- RESULTS --- */
+    .result-section { display: none; }
+
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat { text-align: center; }
+    .stat-value {
+      font-family: var(--font-sans);
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    /* --- INFO BOXES --- */
+    .info-box {
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+    }
+    .info-box h3 {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+    .info-box ol, .info-box ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--ink-2);
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+    .info-box code {
+      font-family: var(--font-mono);
+      background: color-mix(in oklab, var(--wood) 16%, transparent);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      color: var(--wood-deep);
+      font-size: 0.75rem;
+    }
+
+    /* CDN-mode: bullet list inside info-box + switch-mode link */
+    .advantage-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0;
+    }
+    .advantage-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      line-height: 1.6;
+      margin-bottom: 0.3rem;
+    }
+    .advantage-list li svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+      color: var(--wood-deep);
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Canonical "open threshold" mark (openvgal-meta/reference/OpenVGal Logo v2.html), defined once, reused via <use>. -->
+  <svg class="ovg-symbol" aria-hidden="true" focusable="false">
+    <symbol id="ovg-mark" viewBox="0 0 256 256">
+      <polygon points="35.84,35.84 220.16,35.84 161.18,87.14 94.82,87.14" fill="oklch(0.985 0.004 80)"/>
+      <polygon points="35.84,35.84 94.82,87.14 94.82,153.5 35.84,220.16" fill="oklch(0.995 0.002 80)"/>
+      <polygon points="220.16,35.84 161.18,87.14 161.18,153.5 220.16,220.16" fill="oklch(0.995 0.002 80)"/>
+      <polygon points="35.84,220.16 220.16,220.16 161.18,153.5 94.82,153.5" fill="oklch(0.78 0.065 68)"/>
+      <rect x="94.82" y="87.14" width="66.36" height="66.36" fill="oklch(0.985 0.004 80)"/>
+      <line x1="35.84" y1="35.84" x2="94.82" y2="87.14" stroke="oklch(0.16 0.01 270)" stroke-width="4.84"/>
+      <line x1="220.16" y1="35.84" x2="161.18" y2="87.14" stroke="oklch(0.16 0.01 270)" stroke-width="4.84"/>
+      <line x1="35.84" y1="220.16" x2="94.82" y2="153.5" stroke="oklch(0.16 0.01 270)" stroke-width="4.84"/>
+      <line x1="220.16" y1="220.16" x2="161.18" y2="153.5" stroke="oklch(0.16 0.01 270)" stroke-width="4.84"/>
+      <rect x="94.82" y="87.14" width="66.36" height="66.36" fill="none" stroke="oklch(0.16 0.01 270)" stroke-width="5.76"/>
+      <rect x="35.84" y="35.84" width="184.32" height="184.32" fill="none" stroke="oklch(0.16 0.01 270)" stroke-width="6.91"/>
+    </symbol>
+  </svg>
+
+  <div class="page-wrapper">
+    <nav>
+      <a href="/" class="brand">
+        <svg class="mk" viewBox="0 0 256 256"><use href="#ovg-mark"/></svg>
+        <span class="word">OpenVGal</span>
+      </a>
+      <a href="/" class="nav-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </a>
+    </nav>
+
+    <div class="page-header">
+      <h1>Create your gallery</h1>
+      <p>Add image folders, generate, download &mdash; everything runs in your browser</p>
+    </div>
+
+    <!-- Style Picker -->
+    <div id="style-container"></div>
+
+    <!-- Step 1: Add Folders -->
+    <div class="section">
+      <div class="section-header">
+        <span class="step-badge">1</span>
+        <span class="section-title">Add gallery rooms</span>
+      </div>
+      <div class="section-hint">
+        Each folder becomes a separate room in your gallery.
+        You can rename rooms after adding them.
+      </div>
+
+      <input type="file" id="folderInput" class="folder-input" webkitdirectory multiple>
+      <button class="btn btn-default" id="addFolderBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/><path d="M12 11v6M9 14h6"/></svg>
+        Browse for folder
+      </button>
+
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <div class="drop-text">Drop image folders here</div>
+        <div class="drop-subtext">or use the button above to browse</div>
+      </div>
+
+      <div class="gallery-list" id="galleryList">
+        <div class="empty-state" id="emptyState">
+          No rooms added yet
+        </div>
+      </div>
+
+      <div class="resolution-notice" id="resolutionNotice" style="display: none;"></div>
+      <div class="resolution-notice rejected-notice" id="rejectedNotice" style="display: none;"></div>
+      <div class="resolution-notice sequence-ok" id="sequenceOkNotice" style="display: none;"></div>
+      <div class="resolution-notice" id="sequenceWarnNotice" style="display: none;"></div>
+    </div>
+
+    <!-- Gallery Settings -->
+    <div id="settings-container"></div>
+
+    <!-- Step 2: Generate -->
+    <div class="section">
+      <div class="section-header">
+        <span class="step-badge">2</span>
+        <span class="section-title">Generate</span>
+      </div>
+      <button class="btn btn-primary" id="generateBtn" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Build Gallery
+      </button>
+
+      <div class="progress-container" id="progressContainer">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Processing...</div>
+      </div>
+    </div>
+
+    <!-- Step 3: Results -->
+    <div class="section result-section" id="resultSection">
+      <div class="section-header">
+        <span class="step-badge">3</span>
+        <span class="section-title">Your gallery is ready</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value" id="statGalleries">0</div>
+          <div class="stat-label">Rooms</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="statImages">0</div>
+          <div class="stat-label">Artworks</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-accent" id="previewBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Preview
+        </button>
+        <button class="btn btn-default" id="placementBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 00-4 0M14 10V4a2 2 0 00-4 0v2M10 10.5V6a2 2 0 00-4 0v8M18 8a2 2 0 114 0v6a8 8 0 01-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 012.83-2.82L7 15"/></svg>
+          Interactive placement
+          <span class="btn-tag">Demo</span>
+        </button>
+        <button class="btn btn-default" id="customizeBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 113 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Customize
+        </button>
+        <button class="btn btn-primary" id="downloadZipBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Download ZIP
+        </button>
+        <button class="btn btn-subtle" id="downloadBtn">
+          JSON only
+        </button>
+      </div>
+
+      <div class="placement-notice" id="placementNotice" hidden>
+        <div class="placement-notice-card" role="dialog" aria-modal="true" aria-labelledby="placementNoticeTitle" aria-describedby="placementNoticeText">
+          <h3 class="placement-notice-title" id="placementNoticeTitle">Interactive placement</h3>
+          <p class="placement-notice-reason" id="placementNoticeText"></p>
+          <div class="placement-notice-actions">
+            <button class="btn btn-subtle" id="placementCancelBtn">Cancel</button>
+            <button class="btn btn-accent" id="placementTryBtn">Try it</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="customize-host" hidden></div>
+
+      <div class="progress-container" id="zipProgressContainer" style="display: none;">
+        <div class="progress-bar">
+          <div class="progress-fill" id="zipProgressFill"></div>
+        </div>
+        <div class="progress-text" id="zipProgressText">Preparing ZIP...</div>
+      </div>
+
+      <div class="info-box">
+        <h3>Deployment</h3>
+        <ol>
+          <li>Extract the ZIP on your web server</li>
+          <li>Open <code>viewer.html</code> &mdash; that's it</li>
+        </ol>
+      </div>
+
+      <details style="margin-top: 1rem;">
+        <summary>Show JSON preview</summary>
+        <pre class="json-preview" id="jsonPreview"></pre>
+      </details>
+    </div>
+
+    <p class="privacy-note">The public demo at demo.openvgal.com counts visits and finished builds anonymously, without cookies. A copy you host yourself sends nothing.</p>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="../js/gallery-settings.js"></script>
+  <script src="../js/pack-definition.js"></script>
+  <script src="../js/style-picker.js"></script>
+  <script src="../js/gallery-generator.js"></script>
+  <script src="../js/gallery-page.js"></script>
+  <script src="../js/text-panel.js"></script>
+  <script src="../js/demo-stats.js"></script>
+  <script>
+    // CDN Configuration - templates and materials are served from Cloudflare CDN.
+    // Dev mode (?dev=1): pull templates/materials from local /cdn instead.
+    // Usage: from repo root run `python -m http.server 8080`, open
+    //   http://localhost:8080/site/create/index.html?dev=1
+    // The preview iframe inherits openvgal_cdn_base from window.parent (viewer.html).
+    const URL_PARAMS = new URLSearchParams(window.location.search);
+    const CDN_BASE = URL_PARAMS.get('dev') === '1'
+      ? '/cdn'
+      : 'https://cdn.openvgal.com';
+    // Embed mode (?embed=1): page is iframed by a parent site (e.g. openvgal-site).
+    // Chrome is hidden, downloads are replaced by postMessage. See docs/embed.md
+    // for the contract.
+    const EMBED_MODE = URL_PARAMS.get('embed') === '1';
+    window.openvgal_cdn_base = CDN_BASE;
+    // Message of the Interactive placement pop-up. An embed host may replace
+    // it via openvgal:configure { placementNotice } (docs/embed.md).
+    const PLACEMENT_NOTICE_DEFAULT = "This is a feature for subscribers, but you can try it out. The changes will not be saved.";
+    let placementNotice = '';
+    if (EMBED_MODE) {
+      document.body.classList.add('embed-mode');
+      // The builder's export trigger is hidden in embed mode (docs/embed.md):
+      // the parent owns the save actions and asks for the zip via
+      // openvgal:export-request, rather than the user clicking a button here.
+      // Buffer style requests that arrive before the StylePicker catalog loads.
+      // selectStyle silently no-ops on unknown keys, so we retry briefly.
+      function applyStyleWhenReady(key) {
+        var tries = 0;
+        var iv = setInterval(function() {
+          var sel = StylePicker.getSelected();
+          if (sel && sel.key === key) { clearInterval(iv); return; }
+          StylePicker.selectStyle(key);
+          if (++tries >= 30) clearInterval(iv);
+        }, 100);
+      }
+      window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'openvgal:configure') {
+          if (typeof msg.style === 'string') applyStyleWhenReady(msg.style);
+          // Host-supplied wording for the placement pop-up; latest wins.
+          if (typeof msg.placementNotice === 'string') placementNotice = msg.placementNotice;
+        } else if (msg.type === 'openvgal:export-request') {
+          // Parent clicked a Save action. Run the same zip-build path the
+          // Export button ran; deliverZip posts openvgal:zip-ready back.
+          // The host names the flavor (docs/embed.md); absent/unknown = cloud.
+          // It also owns the exhibition title and may send it here.
+          buildAndDeliverZip(msg.flavor, msg.title);
+        }
+      });
+      // Post our content height so the parent can size the iframe to fit (no
+      // 100dvh band). Fires on step transitions, customize open/close, etc.
+      // Measure the wrapper, not documentElement: the root's scrollHeight is
+      // floored at the frame height the host last set from us, so it can only
+      // ratchet upward and never reports a shrink.
+      var resizeTarget = document.querySelector('.page-wrapper');
+      var postResize = function() {
+        try {
+          window.parent.postMessage({
+            type: 'openvgal:resize',
+            height: Math.ceil(resizeTarget.getBoundingClientRect().bottom + window.scrollY)
+          }, '*');
+        } catch (_) {}
+      };
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(postResize).observe(resizeTarget);
+      }
+      // Tell the parent we're up, then post an initial height. Hosts typically
+      // wait for openvgal:ready before sending openvgal:configure.
+      try { window.parent.postMessage({ type: 'openvgal:ready' }, '*'); } catch (_) {}
+      postResize();
+    }
+
+    // Mount gallery settings panel
+    GallerySettings.mount(document.getElementById('settings-container'));
+
+    // Mount style picker
+    StylePicker.mount(document.getElementById('style-container'), CDN_BASE);
+
+    // State
+    const galleries = [];
+    let generatedJSON = null;
+
+    // Advisory resolution guard: warn when an image's longest side exceeds this.
+    const RESOLUTION_WARN_PX = 1600;
+    const fileMaxSide = new WeakMap(); // File -> longest pixel side (cached decode)
+    let downsizeProgress = null;        // { done, total } while a downsize runs
+    let downsizeSkipped = [];           // { file, reason } the last downsize left as-is
+    // Large images are downsized as soon as they are measured; the user can opt out.
+    const downsizedFrom = new WeakMap(); // downsized File -> original File
+    const autoDownsizeTried = new WeakSet(); // originals already attempted, so failures don't loop
+    let keepOriginals = false;
+
+    // Names refused by the content check, accumulated across folder picks. These
+    // files never entered `galleries`, so removing a room doesn't affect them.
+    let rejectedFiles = [];
+
+    const WARN_SVG =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+      '<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>' +
+      '<line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+
+    // DOM Elements
+    const folderInput = document.getElementById('folderInput');
+    const addFolderBtn = document.getElementById('addFolderBtn');
+    const galleryList = document.getElementById('galleryList');
+    const emptyState = document.getElementById('emptyState');
+    const generateBtn = document.getElementById('generateBtn');
+    const progressContainer = document.getElementById('progressContainer');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const resultSection = document.getElementById('resultSection');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const downloadZipBtn = document.getElementById('downloadZipBtn');
+    const previewBtn = document.getElementById('previewBtn');
+    const jsonPreview = document.getElementById('jsonPreview');
+    const statGalleries = document.getElementById('statGalleries');
+    const statImages = document.getElementById('statImages');
+    const zipProgressContainer = document.getElementById('zipProgressContainer');
+    const zipProgressFill = document.getElementById('zipProgressFill');
+    const zipProgressText = document.getElementById('zipProgressText');
+    const resolutionNotice = document.getElementById('resolutionNotice');
+    const rejectedNotice = document.getElementById('rejectedNotice');
+    const sequenceOkNotice = document.getElementById('sequenceOkNotice');
+    const sequenceWarnNotice = document.getElementById('sequenceWarnNotice');
+
+    const CHECK_SVG =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+      '<path d="M20 6L9 17l-5-5"/></svg>';
+
+    GalleryPage.setupDropZone({
+      dropZone: document.getElementById('dropZone'),
+      folderInput: folderInput,
+      addFolderBtn: addFolderBtn,
+      galleries: galleries,
+      onChange: function() { updateGalleryList(); },
+      onReject: function(names) {
+        rejectedFiles = rejectedFiles.concat(names);
+        renderRejectedNotice();
+      }
+    });
+
+    generateBtn.addEventListener('click', async function() {
+      generateBtn.disabled = true;
+      progressContainer.style.display = 'block';
+      resultSection.style.display = 'none';
+
+      try {
+        var progressCB = function(current, total, message) {
+          var percent = Math.round((current / total) * 100);
+          progressFill.style.width = percent + '%';
+          progressText.textContent = message;
+        };
+
+        var selectedStyle = StylePicker.getSelected();
+        var styleConfig = selectedStyle ? selectedStyle.config : null;
+
+        generatedJSON = await buildGalleryJSON(galleries, progressCB, styleConfig);
+
+        // Preview blob URLs and the ZIP's image list both come from here. Pass
+        // the manifest so the pack carries exactly what the layout placed —
+        // anything the builder dropped must not ship in the archive either.
+        window.openvgal_fileMap = buildFileMap(galleries, generatedJSON);
+
+        // Show results
+        showResults();
+      } catch (error) {
+        console.error('Generation failed:', error);
+        progressText.textContent = 'Error: ' + error.message;
+      }
+
+      generateBtn.disabled = false;
+    });
+
+    // Exhibition title/description go into Technical at the point of use, not at
+    // Generate, so an edit made after Generate (or after Customize) still lands.
+    // An empty field removes the key: absent means "no opinion" to the backend
+    // (OIP-0005). Same in every mode; a title on an embed host's export-request
+    // is an override and wins.
+    function applyExhibition(config, hostTitle) {
+      if (!config || !config.Technical) return;
+      var t = config.Technical;
+      var ex = GallerySettings.getExhibition();
+      if (typeof hostTitle === 'string') {
+        t.title = hostTitle;
+      } else if (ex.title) {
+        t.title = ex.title;
+      } else {
+        delete t.title;
+      }
+      if (ex.description) t.description = ex.description;
+      else delete t.description;
+    }
+
+    // Background music (OIP-0006), applied at the same points as the exhibition
+    // fields. The builder's own MP3 always ships as music.mp3.
+    var MUSIC_FILE = 'music.mp3';
+    function applyMusic(config) {
+      if (!config || !config.Technical) return;
+      if (GallerySettings.getMusic()) config.Technical.music = MUSIC_FILE;
+      else delete config.Technical.music;
+    }
+
+    // The image file map plus the music file, keyed like the pack's entry sources.
+    function packSources() {
+      var sources = Object.assign({}, window.openvgal_fileMap || {});
+      var music = GallerySettings.getMusic();
+      if (music) sources['/' + MUSIC_FILE] = music;
+      return sources;
+    }
+
+    downloadBtn.addEventListener('click', function() {
+      if (generatedJSON) {
+        applyExhibition(generatedJSON);
+        applyMusic(generatedJSON);
+        downloadJSON(generatedJSON);
+        if (!EMBED_MODE) GalleryPage.openReadyPage(generatedJSON);
+      }
+    });
+
+    // Tell the parent an export request produced nothing. In embed mode every
+    // openvgal:export-request must end in exactly one reply — zip-ready or
+    // export-failed — or the host waits forever (docs/embed.md).
+    function postExportFailed(message) {
+      try {
+        window.parent.postMessage({
+          type: 'openvgal:export-failed',
+          message: message
+        }, '*');
+      } catch (_) {}
+    }
+
+    // Tell the host whether the customize editor owns the screen. While it does,
+    // the host hides its own save actions so the editor's Apply/Cancel is the only
+    // action row (docs/embed.md). Unlike postExportFailed, this guards EMBED_MODE
+    // itself — it has four call sites and they read better without the prefix.
+    function postCustomize(open) {
+      if (!EMBED_MODE) return;
+      try {
+        window.parent.postMessage({ type: 'openvgal:customize', open: open }, '*');
+      } catch (_) {}
+    }
+
+    // ZIP Download - bundles everything needed to deploy. Triggered by the
+    // Export button (standard mode) or by openvgal:export-request from the
+    // parent (embed mode). deliverZip handles the handoff: browser download in
+    // standard mode, postMessage(openvgal:zip-ready) in embed mode.
+    //
+    // requestedFlavor is honoured in embed mode only — see the flavor pick
+    // below. Standalone callers pass nothing.
+    async function buildAndDeliverZip(requestedFlavor, hostTitle) {
+      if (!generatedJSON) {
+        // Silently doing nothing leaves an embed host hanging on its request.
+        if (EMBED_MODE) postExportFailed('No gallery has been generated yet.');
+        return;
+      }
+      applyExhibition(generatedJSON, hostTitle);
+      applyMusic(generatedJSON);
+
+      // Open the ready page synchronously inside the click stack so mobile
+      // browsers don't treat it as a deferred popup. Keeps tab order: download
+      // triggers right after, ZIP creation continues asynchronously.
+      // In embed mode the parent owns the post-zip UX, so we skip it.
+      var readyWindow = EMBED_MODE ? null : GalleryPage.openReadyPage(generatedJSON);
+
+      downloadZipBtn.disabled = true;
+      zipProgressContainer.style.display = 'block';
+
+      try {
+        // Pick the delivery flavor (ADR-0008). In embed mode the host names it
+        // on the request — its two Save actions want different packs — and
+        // anything unknown or absent means the cloud kernel, so a host that
+        // predates the field keeps getting exactly what it gets today.
+        // Standalone: always the self-contained pack.
+        var flavor = EMBED_MODE
+          ? (requestedFlavor === 'full' || requestedFlavor === 'cdn' ||
+             requestedFlavor === 'cloud' ? requestedFlavor : 'cloud')
+          : 'full';
+        await buildPack(generatedJSON, flavor, function(progress, message) {
+          zipProgressFill.style.width = progress + '%';
+          zipProgressText.textContent = message;
+          // In embed mode the parent can't see the on-page bar, so mirror the
+          // number out as an advisory message (docs/embed.md). Additive — the
+          // bar above keeps driving as it does standalone.
+          if (EMBED_MODE) {
+            try {
+              window.parent.postMessage({
+                type: 'openvgal:export-progress',
+                percent: progress,
+                message: message
+              }, '*');
+            } catch (_) {}
+          }
+        });
+      } catch (error) {
+        // The ready page was opened optimistically and is now claiming success
+        // for a gallery that never downloaded. Retract it and pull focus back
+        // here, where the error is shown.
+        if (readyWindow) {
+          try { readyWindow.close(); } catch (e) {}
+          try { window.focus(); } catch (e) {}
+        }
+        console.error('ZIP creation failed:', error);
+        zipProgressText.textContent = 'Error: ' + error.message;
+        // buildPack throws on any unfetchable entry rather than hand over an
+        // incomplete gallery. The parent can't see the bar above, so this is
+        // the reply that closes out its request.
+        if (EMBED_MODE) postExportFailed(error.message);
+      }
+
+      downloadZipBtn.disabled = false;
+    }
+
+    // Wrapped: the listener would otherwise pass the click Event as the flavor.
+    downloadZipBtn.addEventListener('click', function() { buildAndDeliverZip(); });
+
+    // ========================================================================
+    // Unified pack builder — one kernel, three flavors (ADR-0008/ADR-0013).
+    //
+    // WHAT a pack contains lives in js/pack-definition.js (deployed to
+    // cdn.openvgal.com/core/js/), so this page and openvgal-site read the same
+    // lists and cannot drift. Everything below is only the zip delivery: fetch
+    // each described entry, put its bytes in the archive, report progress.
+    //
+    //   flavor  images   engine+templates  materials   delivery
+    //   full    bundled  bundled           bundled     self-contained download
+    //   cdn     bundled  referenced(CDN)   referenced  thin-client download
+    //   cloud   bundled  referenced        referenced  postMessage to parent
+    // ========================================================================
+
+    // fetch() only rejects on network failure — a 404 resolves with ok=false and
+    // a perfectly readable body, so blindly calling .blob() packs the error page
+    // under the asset's name and nothing ever throws. Always go through this.
+    async function packFetch(url) {
+      var response = await fetch(url);
+      if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url);
+      return response;
+    }
+
+    function packFilename(flavor) {
+      if (flavor === 'full')  return 'openvgal-gallery.zip';
+      if (flavor === 'cloud') return 'openvgal-gallery-cloud.zip';
+      return 'openvgal-gallery-cdn.zip';
+    }
+
+    function packInitialMessage(flavor) {
+      if (flavor === 'full') return 'Fetching templates from CDN...';
+      return 'Generating package...';
+    }
+
+    // Build a pack by walking the entries OpenVGALPack describes for this
+    // flavor. The definition says what goes in and where it comes from; this
+    // loop only moves bytes. An entry that cannot be obtained is recorded and
+    // the run continues, so one attempt reports every hole.
+    async function buildPack(config, flavor, onProgress) {
+      var zip = new JSZip();
+      var fileMap = window.openvgal_fileMap || {};
+      var sources = packSources();
+
+      var entries = OpenVGALPack.describe(flavor, {
+        config: config,
+        imagePaths: Object.keys(fileMap),
+        // Style comes from the manifest (Technical.style), never the picker:
+        // the picker can change after Generate without rebuilding the rooms.
+        catalog: StylePicker.getCatalog(),
+        cdnBase: CDN_BASE,
+        viewerBase: '../'
+      });
+
+      // Reserve the final slice of the 0-100 range for generateAsync (below),
+      // so the per-entry ticks and the generate step climb monotonically instead
+      // of the entries hitting 100 and generate having nowhere left to report.
+      var PACK_SPLIT = 90;
+      var done = 0;
+      var failures = [];
+      function tick(message) {
+        done++;
+        onProgress(Math.round((done / entries.length) * PACK_SPLIT), message);
+      }
+
+      onProgress(0, packInitialMessage(flavor));
+      for (var i = 0; i < entries.length; i++) {
+        var entry = entries[i];
+        try {
+          if (entry.kind === 'inline') {
+            zip.file(entry.path, entry.content);
+          } else if (entry.kind === 'image') {
+            // The artist's photos are already-compressed JPEG/PNG — deflating
+            // them costs nearly all of the packaging time for almost no saving,
+            // so store them verbatim. Everything else keeps the archive-level
+            // DEFLATE default set in generateAsync below.
+            zip.file(entry.path, sources[entry.source], { compression: 'STORE' });
+          } else if (entry.binary) {
+            zip.file(entry.path, await (await packFetch(entry.url)).blob());
+          } else {
+            var text = await (await packFetch(entry.url)).text();
+            zip.file(entry.path, entry.transform ? entry.transform(text) : text);
+          }
+          tick(entry.label);
+        } catch (e) {
+          console.error('Pack failed to include ' + entry.path + ':', e);
+          failures.push(entry.path);
+          tick('MISSING ' + entry.path);
+        }
+      }
+
+      // An incomplete gallery fails at view time with no clue why, so refuse to
+      // hand one over. Better a loud error here than a broken ZIP on a server.
+      if (failures.length) {
+        console.error('Pack aborted. Missing files:\n' + failures.join('\n'));
+        var shown = failures.slice(0, 3).join(', ');
+        var more = failures.length > 3
+          ? ' and ' + (failures.length - 3) + ' more'
+          : '';
+        throw new Error(
+          'Gallery NOT downloaded — could not fetch ' + failures.length +
+          ' required file' + (failures.length === 1 ? '' : 's') + ' (' +
+          shown + more + '). See console for the full list, then retry.'
+        );
+      }
+
+      onProgress(PACK_SPLIT, 'Creating ZIP file...');
+      var blob = await zip.generateAsync({
+        type: 'blob',
+        compression: 'DEFLATE',
+        compressionOptions: { level: 6 }
+      }, function(metadata) {
+        // metadata.percent runs 0-100 across generation; map it into the
+        // reserved tail so the reported number rises and never steps back.
+        onProgress(
+          PACK_SPLIT + Math.round((metadata.percent / 100) * (100 - PACK_SPLIT)),
+          'Creating ZIP file...'
+        );
+      });
+
+      deliverZip(blob, packFilename(flavor), config, onProgress, flavor);
+    }
+
+    // In standard mode this triggers a browser download. In embed mode it posts
+    // the blob to the parent and never downloads. Contract documented in
+    // docs/embed.md.
+    function deliverZip(blob, filename, config, onProgress, flavor) {
+      if (EMBED_MODE) {
+        var stats = GalleryPage.computeStats(config);
+        var sel = StylePicker.getSelected();
+        try {
+          window.parent.postMessage({
+            type: 'openvgal:zip-ready',
+            zip: blob,
+            meta: {
+              count: stats.imageCount,
+              totalBytes: blob.size,
+              style: sel ? sel.key : null,
+              // What was actually built. A host asking for 'full' can tell a
+              // real pack from a kernel returned by a builder deployed before
+              // the flavor field existed, instead of shipping the kernel.
+              flavor: flavor,
+              // The host names its download and its gallery record from this.
+              title: config.Technical && typeof config.Technical.title === 'string'
+                ? config.Technical.title : null,
+              // The pack carries the artist's own MP3, so a host that publishes
+              // it asks for the rights checkbox first (OIP-0006).
+              hasMusic: !!GallerySettings.getMusic()
+            }
+          }, '*');
+          // Listener errors are reported, not thrown, so this can't reach the catch.
+          window.dispatchEvent(new CustomEvent('openvgal:gallery-built'));
+        } catch (e) {
+          // postMessage either delivered or threw, so nothing reached the
+          // parent — it is still waiting. Close its request out.
+          console.warn('Embed mode: failed to post zip-ready to parent', e);
+          postExportFailed('Built the pack but could not hand it to the host: ' + e.message);
+        }
+        onProgress(100, 'Sent to parent.');
+        return;
+      }
+
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      window.dispatchEvent(new CustomEvent('openvgal:gallery-built'));
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      onProgress(100, 'Download complete!');
+    }
+
+    // --- Customize editor: lazy-loaded fragment + module ---
+    var customizeBtn = document.getElementById('customizeBtn');
+    var customizeHost = document.getElementById('customize-host');
+    var _czApi = null;
+    var _czFragmentLoaded = false;
+    // Top-level sections to toggle while the editor is open.
+    var _czHiddenEls = function() {
+      return [
+        document.getElementById('style-container'),
+        document.querySelectorAll('.section')[0], // Add gallery rooms
+        document.getElementById('settings-container'),
+        generateBtn.closest('.section'), // Generate (index drifts once GallerySettings injects its own .section)
+        resultSection
+      ].filter(Boolean);
+    };
+
+    function _czHideOthers(hide) {
+      _czHiddenEls().forEach(function(el) {
+        if (el === resultSection) return; // keep result section so host stays mounted
+        el.style.display = hide ? 'none' : '';
+      });
+      // Within result section, hide everything except the customize host while editing.
+      var resultChildren = resultSection.children;
+      for (var i = 0; i < resultChildren.length; i++) {
+        var c = resultChildren[i];
+        if (c.id === 'customize-host') continue;
+        c.style.display = hide ? 'none' : '';
+      }
+    }
+
+    customizeBtn.addEventListener('click', async function() {
+      if (!generatedJSON) return;
+      try {
+        if (!_czFragmentLoaded) {
+          var resp = await fetch('./customize.html');
+          if (!resp.ok) throw new Error('Failed to load customize.html');
+          customizeHost.innerHTML = await resp.text();
+          _czFragmentLoaded = true;
+        }
+        // Hide upload UI and result actions; show host.
+        _czHideOthers(true);
+        customizeHost.hidden = false;
+        postCustomize(true);
+
+        var mod = await import('./customize.js');
+        // Relayout must use the style the rooms were generated with, not the
+        // picker's current one, or rooms get another style's GLBs.
+        var customizeStyle = OpenVGALPack.resolveStyle(generatedJSON, StylePicker.getCatalog());
+        _czApi = mod.mountCustomize(customizeHost, {
+          config: generatedJSON,
+          fileMap: window.openvgal_fileMap || {},
+          styleConfig: customizeStyle.config,
+          cdnBase: CDN_BASE
+        });
+        _czApi.onApply(function() {
+          // Commit edits back into generatedJSON so subsequent preview/save use them.
+          generatedJSON = _czApi.getEdited();
+          // Text panels made in Customize join the file map; files the manifest no
+          // longer references (a removed panel) leave it, so the ZIP never carries them.
+          var czFiles = Object.assign({}, window.openvgal_fileMap || {}, _czApi.getFiles ? _czApi.getFiles() : {});
+          if (typeof collectImagePaths === 'function') {
+            var usedPaths = collectImagePaths(generatedJSON);
+            Object.keys(czFiles).forEach(function(p) { if (!usedPaths.has(p)) delete czFiles[p]; });
+          }
+          window.openvgal_fileMap = czFiles;
+          jsonPreview.textContent = JSON.stringify(generatedJSON, null, 2);
+          _czApi.unmount();
+          _czApi = null;
+          _czFragmentLoaded = false; // unmount cleared host innerHTML; re-fetch next time
+          customizeHost.hidden = true;
+          postCustomize(false);
+          _czHideOthers(false);
+        });
+        _czApi.onCancel(function() {
+          _czApi.unmount();
+          _czApi = null;
+          _czFragmentLoaded = false;
+          customizeHost.hidden = true;
+          postCustomize(false);
+          _czHideOthers(false);
+        });
+      } catch (e) {
+        console.error('Customize failed:', e);
+        alert('Could not open customize: ' + e.message);
+        _czHideOthers(false);
+        customizeHost.hidden = true;
+        postCustomize(false);
+      }
+    });
+
+    const openPreview = GalleryPage.setupPreview({
+      previewBtn: previewBtn,
+      getJSON: function() { applyExhibition(generatedJSON); applyMusic(generatedJSON); return withSequencePrefixes(generatedJSON); },
+      getFileMap: function() { return window.openvgal_fileMap && packSources(); }
+    });
+
+    // Interactive placement (OIP-0013 phase 4a): try-only. The viewer works on a
+    // private copy of the manifest; its Done/Cancel result is thrown away here,
+    // so generatedJSON and the ZIP keep the packer's layout.
+    const placementBtn = document.getElementById('placementBtn');
+    const placementNoticeBox = document.getElementById('placementNotice');
+    const placementNoticeText = document.getElementById('placementNoticeText');
+    let placementSession = null;
+    placementBtn.addEventListener('click', function() {
+      placementNoticeText.textContent = placementNotice || PLACEMENT_NOTICE_DEFAULT;
+      placementNoticeBox.hidden = false;
+    });
+    document.getElementById('placementCancelBtn').addEventListener('click', function() {
+      placementNoticeBox.hidden = true;
+    });
+    document.getElementById('placementTryBtn').addEventListener('click', function() {
+      placementNoticeBox.hidden = true;
+      placementSession = openPreview('../viewer.html?preview=iframe&placement=1', function() {
+        placementSession = null;
+      });
+    });
+    window.addEventListener('message', function(e) {
+      if (!placementSession || e.origin !== window.location.origin) return;
+      if (e.source !== placementSession.iframe.contentWindow) return;
+      var type = e.data && e.data.type;
+      if (type === 'openvgal:placement' || type === 'openvgal:placement-cancel') {
+        placementSession.close();
+      }
+    });
+
+    // Any change to the source folder list invalidates a previously-built gallery:
+    // the result section's preview/customize/download buttons would still operate
+    // on the old JSON. Hide the result section and force the user to rebuild.
+    function markResultStaleIfGenerated() {
+      if (!generatedJSON) return;
+      generatedJSON = null;
+      GalleryPage.clearStaleResultUI(resultSection);
+    }
+
+    // Decode any not-yet-measured images (cached per File) and show/hide the
+    // resolution advisory based on how many exceed RESOLUTION_WARN_PX. Removing
+    // a room recomputes the count from the files still present.
+    async function checkImageResolutions() {
+      for (var gi = 0; gi < galleries.length; gi++) {
+        var files = galleries[gi].files;
+        for (var fi = 0; fi < files.length; fi++) {
+          var f = files[fi];
+          if (fileMaxSide.has(f)) continue;
+          fileMaxSide.set(f, 0); // reserve to avoid a concurrent re-decode
+          try {
+            var d = await getImageDimensions(f);
+            fileMaxSide.set(f, Math.max(d.width, d.height));
+          } catch (e) {
+            fileMaxSide.set(f, 0); // screening should have caught this — don't warn
+          }
+        }
+      }
+      var count = 0, untried = false;
+      for (var g = 0; g < galleries.length; g++) {
+        var gf = galleries[g].files;
+        for (var i = 0; i < gf.length; i++) {
+          if ((fileMaxSide.get(gf[i]) || 0) > RESOLUTION_WARN_PX) {
+            count++;
+            if (!autoDownsizeTried.has(gf[i])) untried = true;
+          }
+        }
+      }
+      if (untried && !keepOriginals && !downsizeProgress) {
+        downsizeLargeImages(); // re-measures and re-renders the notice when done
+        return;
+      }
+      renderResolutionNotice(count);
+    }
+
+    function countDownsized() {
+      var n = 0;
+      galleries.forEach(function(g) {
+        g.files.forEach(function(f) { if (downsizedFrom.has(f)) n++; });
+      });
+      return n;
+    }
+
+    function restoreOriginals() {
+      keepOriginals = true;
+      galleries.forEach(function(g) {
+        for (var i = 0; i < g.files.length; i++) {
+          var orig = downsizedFrom.get(g.files[i]);
+          if (orig) g.files[i] = orig;
+        }
+      });
+      updateGalleryList(); // marks a generated result stale and re-measures
+    }
+
+    function renderResolutionNotice(count) {
+      if (!resolutionNotice) return;
+      resolutionNotice.innerHTML = '';
+      if (downsizeProgress) {
+        var busy = document.createElement('span');
+        busy.textContent = 'Downsizing ' + downsizeProgress.done + ' of ' + downsizeProgress.total + '…';
+        resolutionNotice.innerHTML = WARN_SVG;
+        resolutionNotice.appendChild(busy);
+        resolutionNotice.style.display = 'flex';
+        return;
+      }
+      if (count === 0) {
+        var downsized = countDownsized();
+        if (downsized === 0) {
+          resolutionNotice.style.display = 'none';
+          return;
+        }
+        var info = document.createElement('span');
+        info.innerHTML =
+          '<strong>' + downsized + (downsized === 1 ? ' image was' : ' images were') +
+          ' downsized to ' + RESOLUTION_WARN_PX + ' px</strong> on the longest side so the gallery ' +
+          'loads quickly, including on phones.' +
+          '<span class="downsize-note">Downsizing also removes metadata.</span>';
+        var keep = document.createElement('button');
+        keep.type = 'button';
+        keep.className = 'btn downsize-btn';
+        keep.textContent = 'Keep full-size originals';
+        keep.addEventListener('click', restoreOriginals);
+        var keepActions = document.createElement('div');
+        keepActions.className = 'downsize-actions';
+        keepActions.appendChild(keep);
+        info.appendChild(keepActions);
+        resolutionNotice.innerHTML = WARN_SVG;
+        resolutionNotice.appendChild(info);
+        resolutionNotice.style.display = 'flex';
+        return;
+      }
+      var noun = count === 1 ? 'image is' : 'images are';
+      var span = document.createElement('span');
+      span.innerHTML =
+        '<strong>' + count + ' ' + noun + ' larger than ' + RESOLUTION_WARN_PX + ' px</strong> ' +
+        'on the longest side. Around ' + RESOLUTION_WARN_PX + ' px is plenty for on-screen viewing — larger ' +
+        'files make your gallery slower to load with little to no visual gain. Start smaller and increase ' +
+        'only if the quality isn\'t enough.' +
+        '<span class="downsize-note">Downsizing also removes metadata.</span>';
+
+      // Only name skipped files still present — a removed room takes its skips with it.
+      var skipped = downsizeSkipped.filter(function(s) {
+        return galleries.some(function(g) { return g.files.indexOf(s.file) !== -1; });
+      });
+      if (skipped.length > 0) {
+        var head = document.createElement('strong');
+        head.className = 'downsize-note';
+        head.textContent = skipped.length + (skipped.length === 1 ? ' file' : ' files') +
+          ' could not be downsized and were left as they are:';
+        span.appendChild(head);
+        var list = document.createElement('ul');
+        skipped.forEach(function(s) {
+          var li = document.createElement('li');
+          li.textContent = s.file.name + ' — ' + s.reason; // filenames are user data — never innerHTML
+          list.appendChild(li);
+        });
+        span.appendChild(list);
+      }
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn downsize-btn';
+      btn.textContent = 'Downsize all to ' + RESOLUTION_WARN_PX + ' px';
+      btn.addEventListener('click', downsizeLargeImages);
+      var actions = document.createElement('div');
+      actions.className = 'downsize-actions';
+      actions.appendChild(btn);
+      span.appendChild(actions);
+
+      resolutionNotice.innerHTML = WARN_SVG;
+      resolutionNotice.appendChild(span);
+      resolutionNotice.style.display = 'flex';
+    }
+
+    // The name is kept as-is on the server and decides the served content type,
+    // so each file is re-encoded in its own format or not at all.
+    var DOWNSIZE_FORMATS = {
+      jpg:  { type: 'image/jpeg', quality: 0.9 },
+      jpeg: { type: 'image/jpeg', quality: 0.9 },
+      png:  { type: 'image/png' },
+      webp: { type: 'image/webp', quality: 0.9 }
+    };
+
+    // Decode with a plain Image (applies the EXIF orientation when drawn, unlike
+    // createImageBitmap whose defaults have shifted between browser versions),
+    // scale the longest side to RESOLUTION_WARN_PX and re-encode. Metadata is
+    // dropped on purpose. Resolves to the new File; rejects with the reason the
+    // original has to be kept.
+    function downsizeImageFile(file) {
+      var fmt = DOWNSIZE_FORMATS[file.name.split('.').pop().toLowerCase()];
+      if (!fmt) return Promise.reject(new Error('unsupported file type'));
+      return new Promise(function(resolve, reject) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onerror = function() { URL.revokeObjectURL(url); reject(new Error('could not be decoded')); };
+        img.onload = function() {
+          URL.revokeObjectURL(url);
+          try {
+            var w = img.naturalWidth, h = img.naturalHeight;
+            var scale = RESOLUTION_WARN_PX / Math.max(w, h);
+            if (!(scale < 1)) throw new Error('already ' + RESOLUTION_WARN_PX + ' px or smaller'); // never enlarge
+            var canvas = document.createElement('canvas');
+            canvas.width = w >= h ? RESOLUTION_WARN_PX : Math.max(1, Math.round(w * scale));
+            canvas.height = h > w ? RESOLUTION_WARN_PX : Math.max(1, Math.round(h * scale));
+            var ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(function(blob) {
+              canvas.width = canvas.height = 0; // release the backing store now
+              if (!blob) { reject(new Error('encoding failed')); return; }
+              // toBlob silently falls back to PNG for formats it can't encode.
+              if (blob.type !== fmt.type) { reject(new Error('this browser cannot save ' + fmt.type)); return; }
+              resolve(new File([blob], file.name, { type: fmt.type }));
+            }, fmt.type, fmt.quality);
+          } catch (e) {
+            reject(e);
+          }
+        };
+        img.src = url;
+      });
+    }
+
+    // One file at a time so a folder of large photos never holds every decoded
+    // image in memory at once. Replacing entries in place is safe: folder
+    // grouping is done before galleries.push and buildFileMap only reads name.
+    async function downsizeLargeImages() {
+      if (downsizeProgress) return;
+      var work = [];
+      galleries.forEach(function(g) {
+        g.files.forEach(function(f) {
+          if ((fileMaxSide.get(f) || 0) > RESOLUTION_WARN_PX) work.push({ files: g.files, file: f });
+        });
+      });
+      if (work.length === 0) return;
+      downsizeSkipped = [];
+      downsizeProgress = { done: 0, total: work.length };
+      generateBtn.disabled = true; // re-enabled by updateGalleryList in the finally
+      try {
+        for (var i = 0; i < work.length; i++) {
+          downsizeProgress.done = i + 1;
+          renderResolutionNotice(0);
+          var item = work[i];
+          autoDownsizeTried.add(item.file);
+          var replacement = null, reason = '';
+          try { replacement = await downsizeImageFile(item.file); }
+          catch (e) { reason = (e && e.message) || 'unknown error'; }
+          var idx = item.files.indexOf(item.file); // the room may have been removed meanwhile
+          if (idx === -1) continue;
+          if (replacement) {
+            item.files[idx] = replacement;
+            downsizedFrom.set(replacement, item.file);
+          }
+          else downsizeSkipped.push({ file: item.file, reason: reason });
+        }
+      } finally {
+        downsizeProgress = null;
+        updateGalleryList(); // marks a generated result stale and re-measures
+      }
+    }
+
+    // Files the content check refused: not a JPEG/PNG/WebP container, whatever
+    // the extension claimed. Named one by one — in a folder of hundreds a
+    // generic "some files were skipped" leaves the user nothing to act on.
+    function renderRejectedNotice() {
+      if (!rejectedNotice) return;
+      rejectedNotice.innerHTML = '';
+      if (rejectedFiles.length === 0) {
+        rejectedNotice.style.display = 'none';
+        return;
+      }
+      var noun = rejectedFiles.length === 1 ? 'file was' : 'files were';
+      var span = document.createElement('span');
+      var head = document.createElement('strong');
+      head.textContent = rejectedFiles.length + ' ' + noun + ' skipped';
+      span.appendChild(head);
+      span.appendChild(document.createTextNode(
+        ' — not a JPEG, PNG or WebP image. Convert them and add the folder again.'));
+      var list = document.createElement('ul');
+      rejectedFiles.forEach(function(name) {
+        var li = document.createElement('li');
+        li.textContent = name; // filenames are user data — never innerHTML
+        list.appendChild(li);
+      });
+      span.appendChild(list);
+      rejectedNotice.innerHTML = WARN_SVG;
+      rejectedNotice.appendChild(span);
+      rejectedNotice.style.display = 'flex';
+    }
+
+    // Filename sequence ("001_name.jpg") per room: confirmed when every image is
+    // numbered, warned when some are not or a number repeats. Rooms with no
+    // numbered file say nothing — that is the normal, unordered case.
+    function renderSequenceNotice() {
+      var ok = [], warn = [];
+      galleries.forEach(function(g) {
+        var s = g.sequence;
+        if (!s) return;
+        var p = document.createElement('div');
+        p.className = 'seq-line';
+        var head = document.createElement('strong');
+        head.textContent = g.name; // folder names are user data — never innerHTML
+        p.appendChild(head);
+        if (s.unnumbered.length === 0 && s.duplicates.length === 0) {
+          p.appendChild(document.createTextNode(': sequence recognized for all ' + s.total + ' images.'));
+          ok.push(p);
+          return;
+        }
+        p.appendChild(document.createTextNode(
+          ': sequence partially recognized (' + s.numbered + ' of ' + s.total + ' numbered).'));
+        [[s.unnumbered, 'Without number, placed at the end:'],
+         [s.duplicates, 'Same number used more than once, ordered by name:']].forEach(function(pair) {
+          if (pair[0].length === 0) return;
+          var label = document.createElement('span');
+          label.className = 'downsize-note';
+          label.textContent = pair[1];
+          p.appendChild(label);
+          var list = document.createElement('ul');
+          pair[0].forEach(function(name) {
+            var li = document.createElement('li');
+            li.textContent = name;
+            list.appendChild(li);
+          });
+          p.appendChild(list);
+        });
+        warn.push(p);
+      });
+      [[sequenceOkNotice, ok, CHECK_SVG], [sequenceWarnNotice, warn, WARN_SVG]].forEach(function(set) {
+        var el = set[0];
+        el.innerHTML = '';
+        if (set[1].length === 0) { el.style.display = 'none'; return; }
+        var body = document.createElement('div');
+        set[1].forEach(function(p) { body.appendChild(p); });
+        el.innerHTML = set[2];
+        el.appendChild(body);
+        el.style.display = 'flex';
+      });
+    }
+
+    function updateGalleryList() {
+      markResultStaleIfGenerated();
+      checkImageResolutions(); // async, fire-and-forget; reads galleries directly
+      renderSequenceNotice();
+      var items = galleryList.querySelectorAll('.gallery-item');
+      items.forEach(function(item) { item.remove(); });
+
+      // Skipping the hall only means anything when the whole gallery is one folder.
+      GallerySettings.setAvailable('skip_hub', galleries.length === 1);
+
+      if (galleries.length === 0) {
+        emptyState.style.display = 'block';
+        generateBtn.disabled = true;
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      generateBtn.disabled = !!downsizeProgress; // building mid-downsize would mix sizes
+
+      GalleryPage.renderGalleryItems(galleryList, galleries, {
+        onChange: function() { updateGalleryList(); }
+      });
+    }
+
+    function showResults() {
+      resultSection.style.display = 'block';
+      var stats = GalleryPage.computeStats(generatedJSON);
+      statGalleries.textContent = stats.galleryCount;
+      statImages.textContent = stats.imageCount;
+
+      jsonPreview.textContent = JSON.stringify(generatedJSON, null, 2);
+
+      // Embed mode: a gallery now exists to export. Tell the parent so it can
+      // enable its save group (docs/embed.md). The parent then drives export
+      // via openvgal:export-request rather than the (hidden) Export button.
+      if (EMBED_MODE) {
+        var sel = StylePicker.getSelected();
+        try {
+          window.parent.postMessage({
+            type: 'openvgal:gallery-ready',
+            count: stats.imageCount,
+            style: sel ? sel.key : null
+          }, '*');
+        } catch (e) {
+          console.warn('Embed mode: failed to post gallery-ready to parent', e);
+        }
+      }
+    }
+  </script>
+</body>
+</html>

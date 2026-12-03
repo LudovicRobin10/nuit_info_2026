@@ -1,0 +1,250 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+{# --- Hero 3D cinematique --- #}
+<section class="hero3d">
+    <div class="hero3d__scene">
+        {# Particules dorees #}
+        <canvas class="hero3d__particles" id="particles"></canvas>
+
+        {# Plans de profondeur #}
+        <div class="hero3d__layer hero3d__layer--back">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=70" alt="" aria-hidden="true">
+        </div>
+        <div class="hero3d__layer hero3d__layer--mid-left">
+            <img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=600&q=70" alt="Curiosity sur Mars">
+        </div>
+        <div class="hero3d__layer hero3d__layer--mid-right">
+            <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=70" alt="Intelligence artificielle">
+        </div>
+        <div class="hero3d__layer hero3d__layer--front-left">
+            <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=500&q=70" alt="Falcon Heavy">
+        </div>
+        <div class="hero3d__layer hero3d__layer--front-right">
+            <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=500&q=70" alt="ADN CRISPR">
+        </div>
+
+        {# Lumiere volumetrique #}
+        <div class="hero3d__glow"></div>
+        <div class="hero3d__glow hero3d__glow--2"></div>
+
+        {# Texte central #}
+        <div class="hero3d__content">
+            <span class="hero3d__overline">Nuit de l'Info 2026</span>
+            <h1 class="hero3d__title">
+                <span class="hero3d__line hero3d__line--1">LE MUSÉE</span>
+                <span class="hero3d__line hero3d__line--2">DES RÉUSSITES</span>
+                <span class="hero3d__line hero3d__line--3">DE L'HUMANITÉ</span>
+            </h1>
+            <p class="hero3d__sub">2006 — 2046</p>
+            <div class="hero3d__actions">
+                <a class="hero3d__btn" href="{{ path('visite') }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    EXPLORER
+                </a>
+                <a class="hero3d__btn hero3d__btn--ghost" href="/galerie/viewer.html">
+                    GALERIE 3D
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {# Barre de scroll #}
+    <div class="hero3d__scroll-hint">
+        <span></span>
+        DÉCOUVRIR
+    </div>
+</section>
+
+{# --- Marquee --- #}
+<div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+        <span>Nuit de l'Info 2026</span>
+        <span>ClaudeAvecUneMoustache</span>
+        <span>15 inventions</span>
+        <span>Galerie 3D</span>
+        <span>Casse-briques</span>
+        <span>Casino IA</span>
+        <span>2006 — 2046</span>
+        <span>Nuit de l'Info 2026</span>
+        <span>ClaudeAvecUneMoustache</span>
+        <span>15 inventions</span>
+        <span>Galerie 3D</span>
+        <span>Casse-briques</span>
+        <span>Casino IA</span>
+        <span>2006 — 2046</span>
+    </div>
+</div>
+
+{# --- Stats --- #}
+<section class="section-musee section-musee--sombre" style="position:relative;">
+    <span class="scroll-glyph" style="font-size:8rem;left:5%;top:10%;" data-scroll-float="1.2">+</span>
+    <span class="scroll-glyph" style="font-size:10rem;right:6%;bottom:8%;" data-scroll-float="1.5">&times;</span>
+    <div class="stats-row" data-scroll-slide="up">
+        <div class="stats-row__item">
+            <div class="stats-row__number">15</div>
+            <div class="stats-row__label">Inventions</div>
+        </div>
+        <div class="stats-row__item">
+            <div class="stats-row__number">40</div>
+            <div class="stats-row__label">Années couvertes</div>
+        </div>
+        <div class="stats-row__item">
+            <div class="stats-row__number">5</div>
+            <div class="stats-row__label">Catégories</div>
+        </div>
+    </div>
+</section>
+
+{# --- Salles --- #}
+<section class="section-musee section-musee--accent" style="position:relative;">
+    <span class="scroll-glyph" style="font-size:12rem;right:3%;top:5%;" data-scroll-float="1">&diams;</span>
+    <h2 data-scroll-slide="left"><em>Explorez</em> par thème</h2>
+    <div class="grille">
+        <a class="carte" href="{{ path('visite') }}">
+            <img class="carte-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=640&q=60" alt="Numérique" loading="lazy">
+            <div class="carte-body"><strong>Salle 1</strong><h2>Numérique</h2><span>Twitter, iPhone, Bitcoin, Instagram, ChatGPT</span></div>
+        </a>
+        <a class="carte" href="{{ path('visite') }}">
+            <img class="carte-img" src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=640&q=60" alt="Espace" loading="lazy">
+            <div class="carte-body"><strong>Salle 2</strong><h2>Espace</h2><span>Curiosity, Falcon Heavy, trou noir M87*, James Webb</span></div>
+        </a>
+        <a class="carte" href="{{ path('visite') }}">
+            <img class="carte-img" src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=640&q=60" alt="Santé" loading="lazy">
+            <div class="carte-body"><strong>Salle 3</strong><h2>Santé</h2><span>CRISPR-Cas9, vaccins ARN messager</span></div>
+        </a>
+        <a class="carte" href="{{ path('visite') }}">
+            <img class="carte-img" src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=640&q=60" alt="IA" loading="lazy">
+            <div class="carte-body"><strong>Salle 4</strong><h2>Intelligence artificielle</h2><span>AlphaGo, ChatGPT</span></div>
+        </a>
+    </div>
+</section>
+
+{# --- CTA --- #}
+<section class="section-musee section-musee--clair" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);position:relative;">
+    <div data-scroll-slide="left" style="display:grid;gap:1.2rem;align-content:center;">
+        <span class="m-text-2">Immersion</span>
+        <h2 style="margin-bottom:0;">Galerie <em>3D</em></h2>
+        <p class="m-text">Parcourez le musée en trois dimensions dans votre navigateur.</p>
+        <a class="m-btn" href="/galerie/viewer.html" style="justify-self:start;"><span class="m-btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><span class="m-btn__label">Entrer dans la galerie</span></a>
+    </div>
+    <div data-scroll-slide="right" style="display:grid;gap:1.2rem;align-content:center;">
+        <span class="m-text-2">Défi Capgemini</span>
+        <h2 style="margin-bottom:0;">Casse-<em>briques</em></h2>
+        <p class="m-text">Brisez l'oubli en détruisant les briques des inventions.</p>
+        <a class="m-btn" href="{{ path('jeu') }}" style="justify-self:start;"><span class="m-btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><span class="m-btn__label">Jouer</span></a>
+    </div>
+</section>
+
+{# --- Footer --- #}
+<footer class="footer-musee">
+    <p class="footer-musee__word" aria-hidden="true">Musée</p>
+    <div class="footer-musee__cols">
+        <div><h3>Explorer</h3><ul><li><a href="{{ path('visite') }}">Visite chronologique</a></li><li><a href="/galerie/viewer.html">Galerie 3D</a></li><li><a href="{{ path('jeu') }}">Casse-briques</a></li><li><a href="{{ path('casino') }}">Casino</a></li></ul></div>
+        <div><h3>Défis</h3><ul><li>CGI — Casino IA</li><li>Capgemini — Casse-briques</li><li>BGH — Contrôle</li><li>Decathlon — Produit</li></ul></div>
+        <div><h3>Équipe</h3><ul><li>Ludovic</li><li>Liliane</li><li>Bertrand</li><li>Modou</li></ul></div>
+        <div><h3>Projet</h3><ul><li>Nuit de l'Info 2026</li><li>ClaudeAvecUneMoustache</li><li>Symfony 7.4</li></ul></div>
+    </div>
+    <div class="footer-musee__base">
+        <p>Nuit de l'Info 2026 — Équipe ClaudeAvecUneMoustache</p>
+        <p><a href="#contenu">Retour en haut</a></p>
+    </div>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Particules dorees
+(() => {
+  const canvas = document.getElementById('particles');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h;
+  const particles = [];
+  const COUNT = 60;
+
+  function resize() {
+    w = canvas.width = canvas.offsetWidth;
+    h = canvas.height = canvas.offsetHeight;
+  }
+
+  function init() {
+    resize();
+    for (let i = 0; i < COUNT; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.5 + 0.5,
+        dx: (Math.random() - 0.5) * 0.4,
+        dy: -Math.random() * 0.6 - 0.1,
+        alpha: Math.random() * 0.6 + 0.2,
+        pulse: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function draw(time) {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of particles) {
+      p.x += p.dx;
+      p.y += p.dy;
+      p.pulse += 0.02;
+      const a = p.alpha * (0.6 + 0.4 * Math.sin(p.pulse));
+
+      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+      if (p.x < -10) p.x = w + 10;
+      if (p.x > w + 10) p.x = -10;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(234, 177, 47, ${a})`;
+      ctx.fill();
+
+      // Glow
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(234, 177, 47, ${a * 0.15})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  init();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(draw);
+})();
+
+// Parallaxe 3D au mouvement de souris
+(() => {
+  const scene = document.querySelector('.hero3d__scene');
+  if (!scene) return;
+  const layers = scene.querySelectorAll('.hero3d__layer');
+  const content = scene.querySelector('.hero3d__content');
+  const depths = { '--back': 0.02, '--mid-left': 0.04, '--mid-right': 0.04, '--front-left': 0.07, '--front-right': 0.07 };
+
+  scene.addEventListener('mousemove', (e) => {
+    const rect = scene.getBoundingClientRect();
+    const cx = (e.clientX - rect.left) / rect.width - 0.5;
+    const cy = (e.clientY - rect.top) / rect.height - 0.5;
+
+    layers.forEach(layer => {
+      const key = [...layer.classList].find(c => c.startsWith('hero3d__layer--'));
+      const suffix = key ? key.replace('hero3d__layer', '') : '';
+      const depth = depths[suffix] || 0.03;
+      const tx = cx * depth * 100;
+      const ty = cy * depth * 60;
+      layer.style.transform = `translate(${tx}px, ${ty}px)`;
+    });
+
+    if (content) {
+      content.style.transform = `translate(${cx * -8}px, ${cy * -5}px)`;
+    }
+  });
+
+  scene.addEventListener('mouseleave', () => {
+    layers.forEach(l => l.style.transform = '');
+    if (content) content.style.transform = '';
+  });
+})();
+</script>
+{% endblock %}
