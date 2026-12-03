@@ -17,4 +17,5 @@
 ###> symfony/asset-mapper ###
 /public/assets/
 /assets/vendor/
+.claude
 ###< symfony/asset-mapper ###

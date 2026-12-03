@@ -1,24 +1,46 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
-
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Musée de l'Humanité{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700;900&display=swap">
+    <link rel="stylesheet" href="{{ asset('css/template.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/musee.css') }}">
+</head>
+<body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <header id="navigation" data-8b-section="navigation">
+        <div class="nav__bar l-grid">
+            <a class="nav__mark m-text-2" href="{{ path('accueil') }}"><i aria-hidden="true"></i>Musée 2046</a>
+            <nav class="nav__links m-text-2" aria-label="Navigation principale">
+                <a href="{{ path('visite') }}">Visite</a>
+                <a href="/galerie/viewer.html">Galerie 3D</a>
+                <a href="{{ path('casino') }}">Casino</a>
+                <a href="{{ path('jeu') }}">Casse-briques</a>
+            </nav>
+            <div class="nav__own">
+                <span class="m-text-2" aria-live="polite" style="color:var(--color-4);padding:.3rem .8rem;border:1px solid var(--color-4);border-radius:99px;">Jetons : <strong id="jetons">20</strong></span>
+                <button class="m-icon nav__menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
+            </div>
+        </div>
+        <div class="nav__overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu">
+            <button class="m-icon nav__close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <ul class="m-text-3">
+                <li><a href="{{ path('visite') }}">Visite</a></li>
+                <li><a href="/galerie/viewer.html">Galerie 3D</a></li>
+                <li><a href="{{ path('casino') }}">Casino</a></li>
+                <li><a href="{{ path('jeu') }}">Casse-briques</a></li>
+            </ul>
+            <p class="nav__overlay-note m-text-2">Nuit de l'Info 2026 — ClaudeAvecUneMoustache</p>
+        </div>
+    </header>
+    <main id="contenu">{% block body %}{% endblock %}</main>
+    <script src="{{ asset('js/musee.js') }}"></script>
+    <script src="{{ asset('js/template.js') }}"></script>
+    <script src="{{ asset('js/scroll-fx.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
 </html>

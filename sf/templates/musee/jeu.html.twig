@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Casse-briques — Musée{% endblock %}
+
+{% block body %}
+<section class="page-sombre" style="text-align:center;">
+    <h1>Brisez l'oubli</h1>
+    <p class="m-text" style="margin-bottom:1rem;">Flèches, souris ou doigt pour déplacer la raquette.</p>
+    <canvas id="jeu" width="480" height="320" aria-label="Jeu de casse-briques"></canvas>
+    <p id="message" class="m-text" aria-live="polite" style="margin-top:1rem;min-height:1.5em;"></p>
+    <button class="m-btn" id="demarrer" style="margin:1rem auto;"><span class="m-btn__label">Jouer</span></button>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{{ asset('js/casse-briques.js') }}"></script>{% endblock %}
