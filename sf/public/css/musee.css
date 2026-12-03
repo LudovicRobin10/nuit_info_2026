@@ -518,6 +518,21 @@ select {
 
 select:hover, select:focus { border-color: var(--or); }
 
+/* Filtres multiples de la visite */
+.filtres { flex-wrap: wrap; row-gap: 1rem; }
+.filtres .filtre { display: flex; align-items: center; gap: .5rem; }
+.filtres input {
+    padding: .6rem 1rem;
+    background: var(--carte);
+    color: var(--texte);
+    border: 1px solid var(--bord);
+    font: inherit;
+    font-size: .9rem;
+    transition: border-color var(--transition);
+}
+.filtres input:hover, .filtres input:focus { border-color: var(--or); outline: none; }
+.filtres-compteur { margin: -1rem 0 1.5rem; }
+
 /* --- Article / Fiche --- */
 .fiche {
     max-width: 760px;

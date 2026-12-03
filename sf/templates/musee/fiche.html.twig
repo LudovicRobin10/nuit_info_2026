@@ -5,24 +5,27 @@
 {% block body %}
 <section class="section-musee section-musee--sombre">
     <div class="fiche">
-        {% if fiche.image is defined %}
+        {% if fiche.image %}
         <div>
             <img src="{{ fiche.image }}" alt="{{ fiche.titre }}">
+            {% if credit %}
+            <small class="m-text-2" style="display:block;margin-top:.5rem;opacity:.7;font-size:.7rem;">Image : <a href="{{ credit.page }}" target="_blank" rel="noopener">Wikimedia Commons</a>{% if credit.auteur %} · {{ credit.auteur|slice(0, 60) }}{% endif %} · {{ credit.licence }}</small>
+            {% endif %}
         </div>
         {% endif %}
         <div class="fiche-content">
             <span class="m-stroke" aria-hidden="true" style="width:2em;height:.15em;" data-8b-motion="stroke"></span>
             <h1>{{ fiche.titre }}</h1>
-            <span class="m-text-2" style="color:var(--color-4);">{{ fiche.annee }}</span>
-            {% if fiche.statut == 'fiction' %}
-                <span class="badge-futur">Futur imaginé</span>
+            <span class="m-text-2" style="color:var(--color-4);">{{ fiche.dateEvenement ? fiche.dateEvenement|date('d/m/Y') : fiche.annee }}{% if fiche.lieu %} · {{ fiche.lieu }}{% endif %} · {{ fiche.categorie.libelle }}</span>
+            {% if fiche.statutVerification.value == 'verifie' %}
+                <span class="badge-reel">Réel — sources vérifiées</span>
             {% else %}
-                <span class="badge-reel">Réel — source vérifiable</span>
+                <span class="badge-futur">Sources à vérifier</span>
             {% endif %}
             <p>{{ fiche.description }}</p>
-            {% if fiche.source %}
-                <p><a class="m-link" href="{{ fiche.source }}" target="_blank" rel="noopener"><span class="m-link__label">Consulter la source</span></a></p>
-            {% endif %}
+            {% for cs in fiche.carteSources %}
+                <p><a class="m-link" href="{{ cs.source.url }}" target="_blank" rel="noopener"><span class="m-link__label">{{ cs.source.titre }}{% if cs.source.editeur %} ({{ cs.source.editeur }}){% endif %}</span></a></p>
+            {% endfor %}
             <button class="bouton" data-gain="5" data-cle="fiche-{{ fiche.id }}" style="margin-top:.8rem;justify-self:start;">J'ai découvert (+5 jetons)</button>
             <p style="margin-top:1rem;"><a class="m-link" href="{{ path('visite') }}"><span class="m-link__label">Retour à la visite</span></a></p>
         </div>
