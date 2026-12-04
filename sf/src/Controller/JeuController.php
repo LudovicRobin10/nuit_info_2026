@@ -31,7 +31,7 @@ class JeuController extends AbstractController
     ) {
     }
 
-    #[Route('/jeu', name: 'jeu')]
+    #[Route('/casse-brick', name: 'jeu')]
     public function index(Request $request): Response
     {
         $salles = [];
@@ -48,7 +48,7 @@ class JeuController extends AbstractController
         ]);
     }
 
-    #[Route('/jeu/{id}', name: 'jeu_salle', requirements: ['id' => '\d+'])]
+    #[Route('/casse-brick/{id}', name: 'jeu_salle', requirements: ['id' => '\d+'])]
     public function salle(int $id, Request $request): Response
     {
         $categorie = $this->categories->find($id) ?? throw $this->createNotFoundException();
