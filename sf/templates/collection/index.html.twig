@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ma collection — Musée{% endblock %}
+
+{% block body %}
+    <section class="section-musee section-musee--sombre">
+        <h1 class="m-text-4">Ma collection</h1>
+        {% if cartes is not empty %}
+            <p class="m-text" style="margin-bottom:2rem;">
+                {{ cartes|length }} carte{{ cartes|length == 1 ? '' : 's' }} collectionnée{{ cartes|length == 1 ? '' : 's' }}.
+            </p>
+            <div class="grille">
+                {% for f in cartes %}
+                    {% include '_components/_card.html.twig' with {f: f} %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="m-text" style="margin-bottom:2rem;">Votre collection est encore vide.</p>
+            <a class="m-btn" href="{{ path('visite') }}">
+                <span class="m-btn__label">Découvrir les cartes</span>
+            </a>
+        {% endif %}
+    </section>
+{% endblock %}
