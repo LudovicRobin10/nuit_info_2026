@@ -1,0 +1,131 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Salle Sport — Boutique Decathlon{% endblock %}
+
+{% block body %}
+{# ── Hero vitrine ── #}
+<section class="boutique-hero">
+    <div class="boutique-hero__glow"></div>
+    <div class="boutique-hero__content">
+        <h1 class="boutique-hero__title">
+            <span>LA BOUTIQUE</span>
+            <em>SPORT</em>
+        </h1>
+        <p class="m-text" style="color:var(--color-2);max-width:36em;">Bienvenue dans la salle sport du musée. Chaque produit s'adapte à vous : fiche rapide ou exploration détaillée, discours débutant ou expert, mode épuré ou audio.</p>
+    </div>
+    <div class="boutique-hero__scroll-hint">
+        <span></span>
+        DÉCOUVRIR
+    </div>
+</section>
+
+{# ── Marquee sport ── #}
+<div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+        {% for p in produits %}
+        <span>{{ p.marque }} · {{ p.nom }}</span>
+        {% endfor %}
+        {% for p in produits %}
+        <span>{{ p.marque }} · {{ p.nom }}</span>
+        {% endfor %}
+    </div>
+</div>
+
+{# ── Statistiques ── #}
+<section class="section-musee section-musee--sombre" style="position:relative;">
+    <span class="scroll-glyph" style="font-size:8rem;left:5%;top:12%;" data-scroll-float="1.2">◆</span>
+    <span class="scroll-glyph" style="font-size:10rem;right:6%;bottom:10%;" data-scroll-float="1.5">+</span>
+    <div class="stats-row" data-scroll-slide="up">
+        <div class="stats-row__item">
+            <div class="stats-row__number">{{ produits|length }}</div>
+            <div class="stats-row__label">Produits exposés</div>
+        </div>
+        <div class="stats-row__item">
+            <div class="stats-row__number">{{ nbMarques }}</div>
+            <div class="stats-row__label">Marques</div>
+        </div>
+        <div class="stats-row__item">
+            <div class="stats-row__number">3</div>
+            <div class="stats-row__label">Modes d'affichage</div>
+        </div>
+    </div>
+</section>
+
+{# ── Grille produits exposés ── #}
+<section class="section-musee section-musee--accent boutique-expo" style="position:relative;">
+    <span class="scroll-glyph" style="font-size:12rem;right:3%;top:5%;" data-scroll-float="1">⬡</span>
+    <h2 data-scroll-slide="left"><em>Explorez</em> la collection</h2>
+
+    <div class="boutique-grid">
+        {% for p in produits %}
+        <a class="boutique-card carte" href="{{ path('produit', {slug: p.slug}) }}" style="--card-i:{{ loop.index0 }};">
+            <div class="boutique-card__visual">
+                {% if p.image %}
+                <img src="{{ p.image }}" alt="{{ p.nom }}" loading="lazy">
+                {% endif %}
+                <div class="boutique-card__overlay">
+                    <span class="boutique-card__badge">{{ p.type == 'riche' ? 'Fiche détaillée' : 'Achat rapide' }}</span>
+                </div>
+            </div>
+            <div class="boutique-card__body">
+                <span class="boutique-card__sport">{{ p.marque }}</span>
+                <h3>{{ p.nom }}</h3>
+                <div class="boutique-card__footer">
+                    <div class="boutique-card__price">
+                        <strong>{{ p.prix }}€</strong>
+                        {% if p.ancienPrix %}
+                        <s>{{ p.ancienPrix }}€</s>
+                        {% endif %}
+                    </div>
+                    {% if p.avis %}
+                    <div class="boutique-card__rating">★ {{ p.avis.notation }} <span>({{ p.avis.count }})</span></div>
+                    {% endif %}
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+{# ── Explication caméléon ── #}
+<section class="section-musee section-musee--clair" style="position:relative;">
+    <div class="boutique-explain" data-scroll-slide="up">
+        <h2 style="color:var(--color-1);">La fiche <em style="color:var(--color-4);">caméléon</em></h2>
+        <div class="boutique-explain__grid">
+            <div class="boutique-explain__item">
+                <span class="boutique-explain__icon">🎓</span>
+                <h3>Débutant / Expert</h3>
+                <p>Le discours s'adapte à votre niveau : conseils simples ou spécifications techniques pointues.</p>
+            </div>
+            <div class="boutique-explain__item">
+                <span class="boutique-explain__icon">✨</span>
+                <h3>Mode épuré</h3>
+                <p>Retirez le superflu pour ne garder que l'essentiel : photo, prix, taille, achat.</p>
+            </div>
+            <div class="boutique-explain__item">
+                <span class="boutique-explain__icon">🔊</span>
+                <h3>Mode audio</h3>
+                <p>La description est lue à haute voix, adaptée à votre profil. Accessibilité avant tout.</p>
+            </div>
+            <div class="boutique-explain__item">
+                <span class="boutique-explain__icon">📐</span>
+                <h3>Guide personnalisé</h3>
+                <p>Renseignez vos mensurations : taille idéale, accessoires compatibles, conseils d'entretien.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ── CTA ── #}
+<section class="section-musee section-musee--sombre" style="text-align:center;">
+    <div data-scroll-slide="up" style="display:grid;gap:1.2rem;justify-items:center;">
+        <span class="m-text-2" style="color:var(--color-4);">Description produit caméléon</span>
+        <h2>Chaque produit, <em>votre</em> expérience</h2>
+        <p class="m-text" style="color:var(--color-2);max-width:32em;">Choisissez un produit ci-dessus et découvrez comment la fiche s'adapte automatiquement à sa nature et à votre profil.</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="{{ asset('css/produit.css') }}">
+{% endblock %}

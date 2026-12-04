@@ -1,0 +1,57 @@
+{
+  "freshness": {"loaderUpdateDate": "2026-11-16T10:00:00.000Z", "expiryDate": null},
+  "supermodelId": "325702",
+  "availableColors": [
+    {"channels": ["APP","WEB"], "values": [{"id": "88", "label": "kaki", "hexa": "#5B6B4A"}]},
+    {"channels": ["APP","WEB"], "values": [{"id": "14", "label": "bleu glacier", "hexa": "#6BA3BE"}]}
+  ],
+  "availableOnline": true,
+  "brandId": "1050",
+  "brandLabel": "QUECHUA",
+  "brandLogoId": "75200",
+  "brandLogoUrl": "https://contents.mediadecathlon.com/b75200/k$logo/picture.jpg",
+  "brandType": "passion",
+  "careSymbols": [],
+  "catchline": "Envie d'une escapade nature en famille ? Notre tente 2 Seconds Easy est prête en un clin d'œil : dépliez, c'est monté ! Fraîche et spacieuse pour 3 personnes, elle vous accompagne pour vos week-ends camping.",
+  "categories": [],
+  "categoriesNames": ["Tentes", "Camping", "Tentes instantanées"],
+  "description": "<p>La tente 2 SECONDS EASY 3 personnes a été conçue pour le campeur occasionnel recherchant une tente facile à monter et à démonter. Son système breveté de déploiement instantané vous permet de l'installer en quelques secondes seulement.</p>",
+  "designedFor": "Le campeur occasionnel recherchant une tente facile à monter et à démonter pour des séjours en camping jusqu'à 3 personnes.",
+  "functionalities": [
+    {"functionalityTitle": "MONTAGE INSTANTANÉ 2 SECONDS", "functionalityValue": "Grâce au système breveté 2 Seconds, votre tente se déplie instantanément. Il vous suffit de retirer la housse et de lancer la tente en l'air : elle se déploie d'elle-même.\n\nLe remontage est tout aussi simple grâce au système de pliage guidé par des repères de couleurs."},
+    {"functionalityTitle": "OBSCURITÉ & FRAÎCHEUR", "functionalityValue": "Le tissu Fresh&Black bloque 99% de la lumière et réduit la chaleur intérieure. Profitez d'un sommeil prolongé même en plein été.\n\nTempérature intérieure réduite de 17°C par rapport à une tente classique."},
+    {"functionalityTitle": "IMPERMÉABILITÉ", "functionalityValue": "Double-toit en polyester enduit PU avec coutures étanchées.\nSchmerber : 2000mm (résiste à une forte averse de 1h).\n\nSol en polyéthylène 120g/m² soudé et remontant, pour une protection totale contre l'humidité."},
+    {"functionalityTitle": "VENTILATION", "functionalityValue": "2 aérations hautes et basses assurent une bonne circulation de l'air et réduisent la condensation intérieure.\n\nLa chambre en moustiquaire intégrale assure une ventilation optimale tout en vous protégeant des insectes."},
+    {"functionalityTitle": "ESPACE & CONFORT", "functionalityValue": "Dimensions chambre : 190 x 180 cm, hauteur 104 cm.\n3 places de couchage.\n1 abside de rangement pour vos chaussures et petit matériel.\n\n2 poches intérieures de rangement."}
+  ],
+  "guarantee": "2 ans",
+  "models": [
+    {
+      "availableOnline": true,
+      "modelId": "8670001",
+      "colors": [{"label": "kaki", "hexa": "#5B6B4A"}],
+      "composition": "Double-toit: 100% Polyester enduit PU. Chambre: 100% Polyester. Sol: 100% Polyéthylène. Arceaux: Fibre de verre.",
+      "medias": {
+        "images": {
+          "product": [
+            {"url": "/img/produits/tente.avif"}
+          ]
+        }
+      },
+      "skus": [
+        {"skuId": "4867001", "size": "3 places", "price": 149.99, "previousPrice": null, "availableOnline": true, "currency": "EUR", "discountRate": null}
+      ]
+    }
+  ],
+  "productBenefits": [
+    {"productBenefitId": "301", "productBenefitLabel": "facilité de montage", "productBenefitValue": "Montage instantané breveté 2 Seconds — dépliez, c'est prêt", "productBenefitPicto": "82700"},
+    {"productBenefitId": "302", "productBenefitLabel": "obscurité", "productBenefitValue": "Tissu Fresh&Black — bloque 99% de la lumière, réduit la chaleur de 17°C", "productBenefitPicto": "82701"},
+    {"productBenefitId": "303", "productBenefitLabel": "imperméabilité", "productBenefitValue": "Double-toit 2000mm Schmerber — coutures étanchées", "productBenefitPicto": "82702"},
+    {"productBenefitId": "304", "productBenefitLabel": "capacité", "productBenefitValue": "3 personnes — 190 x 180 cm, hauteur 104 cm", "productBenefitPicto": "82703"}
+  ],
+  "productOrigin": "Conçu en France, fabriqué en Chine",
+  "reviews": {"notation": 4.3, "count": 2847},
+  "sports": [{"label": "Camping"}],
+  "url": "/tente-de-camping-2-seconds-easy-3-personnes",
+  "webLabel": "Tente de camping instantanée 2 SECONDS EASY — Fresh&Black — 3 personnes"
+}

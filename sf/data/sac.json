@@ -1,0 +1,59 @@
+{
+  "freshness": {"loaderUpdateDate": "2026-11-16T10:00:00.000Z", "expiryDate": null},
+  "supermodelId": "308566",
+  "availableColors": [
+    {"channels": ["APP","WEB"], "values": [{"id": "1", "label": "noir", "hexa": "#1C1C1C"}]},
+    {"channels": ["APP","WEB"], "values": [{"id": "55", "label": "bleu marine", "hexa": "#1B2A4A"}]},
+    {"channels": ["APP","WEB"], "values": [{"id": "88", "label": "kaki", "hexa": "#5B6B4A"}]}
+  ],
+  "availableOnline": true,
+  "brandId": "1051",
+  "brandLabel": "QUECHUA",
+  "brandLogoId": "75200",
+  "brandLogoUrl": "https://contents.mediadecathlon.com/b75200/k$logo/picture.jpg",
+  "brandType": "passion",
+  "careSymbols": [
+    {"careSymbolId": "30", "careSymbolLabel": "Laver à la main avec une éponge et de l'eau savonneuse.", "careSymbolPicto": "82550"},
+    {"careSymbolId": "31", "careSymbolLabel": "Sécher à l'air libre à l'ombre.", "careSymbolPicto": "82551"}
+  ],
+  "catchline": "Un sac à dos confortable et pratique pour vos randonnées à la journée. 20L de volume, dos ventilé et poches multiples : il porte l'essentiel sans peser.",
+  "categories": [],
+  "categoriesNames": ["Sacs à dos", "Randonnée", "Sacs à dos de randonnée"],
+  "climateImpactKgCO2e": 5.82,
+  "description": "<p>Le sac à dos NH Arpenaz 20L a été conçu pour le randonneur occasionnel souhaitant un sac léger, confortable et bien organisé pour ses sorties à la journée.</p>",
+  "designedFor": "Le randonneur occasionnel souhaitant un sac léger et confortable pour des randonnées à la journée.",
+  "functionalities": [
+    {"functionalityTitle": "CONFORT DE PORTAGE", "functionalityValue": "Dos ventilé en mesh 3D pour une bonne circulation de l'air.\nBretelles ergonomiques rembourrées.\nCeinture ventrale de stabilisation.\n\nPoids : 450g seulement."},
+    {"functionalityTitle": "RANGEMENT & ORGANISATION", "functionalityValue": "Volume : 20 litres\n1 compartiment principal avec accès zip intégral\n2 poches latérales en filet (gourdes)\n1 poche frontale zippée (téléphone, clés)\n1 poche intérieure zippée (valuables)\n\nPorte-bâtons élastiques."},
+    {"functionalityTitle": "RÉSISTANCE & DURABILITÉ", "functionalityValue": "Tissu principal en polyester 210D ripstop — résistant aux accrocs.\nFond renforcé en polyester 600D.\nZips SBS auto-réparants.\n\nGarantie 10 ans — réparable en atelier Decathlon."}
+  ],
+  "guarantee": "10 ans",
+  "models": [
+    {
+      "availableOnline": true,
+      "modelId": "8690001",
+      "colors": [{"label": "noir", "hexa": "#1C1C1C"}],
+      "composition": "Tissu principal: 100% Polyester 210D ripstop. Fond: 100% Polyester 600D. Dos: 100% Polyester mesh.",
+      "medias": {
+        "images": {
+          "product": [
+            {"url": "/img/produits/sac_dos.avif"}
+          ]
+        }
+      },
+      "skus": [
+        {"skuId": "4880001", "size": "20L", "price": 14.99, "previousPrice": null, "availableOnline": true, "currency": "EUR", "discountRate": null}
+      ]
+    }
+  ],
+  "productBenefits": [
+    {"productBenefitId": "501", "productBenefitLabel": "légèreté", "productBenefitValue": "450g seulement — dos ventilé mesh 3D — bretelles ergonomiques", "productBenefitPicto": "82720"},
+    {"productBenefitId": "502", "productBenefitLabel": "rangement", "productBenefitValue": "20L — 5 poches — porte-bâtons — accès zip intégral", "productBenefitPicto": "82721"},
+    {"productBenefitId": "503", "productBenefitLabel": "durabilité", "productBenefitValue": "Polyester ripstop 210D — fond 600D renforcé — garantie 10 ans", "productBenefitPicto": "82722"}
+  ],
+  "productOrigin": "Conçu en France, fabriqué au Vietnam",
+  "reviews": {"notation": 4.61, "count": 9432},
+  "sports": [{"label": "Randonnée"}],
+  "url": "/sac-a-dos-de-randonnee-nh-arpenaz-20l",
+  "webLabel": "Sac à dos de randonnée NH Arpenaz 20L"
+}

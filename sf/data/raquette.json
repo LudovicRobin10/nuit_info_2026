@@ -1,0 +1,61 @@
+{
+  "freshness": {"loaderUpdateDate": "2026-11-16T10:00:00.000Z", "expiryDate": null},
+  "supermodelId": "306244",
+  "availableColors": [
+    {"channels": ["APP","WEB"], "values": [{"id": "42", "label": "noir / orange", "hexa": "#2D2D2D"}]},
+    {"channels": ["APP","WEB"], "values": [{"id": "43", "label": "bleu / blanc", "hexa": "#1A5276"}]}
+  ],
+  "availableOnline": true,
+  "brandId": "1180",
+  "brandLabel": "ARTENGO",
+  "brandLogoId": "75210",
+  "brandLogoUrl": "https://contents.mediadecathlon.com/b75210/k$logo/picture.jpg",
+  "brandType": "passion",
+  "careSymbols": [
+    {"careSymbolId": "50", "careSymbolLabel": "Éviter l'exposition prolongée au soleil et à la chaleur.", "careSymbolPicto": "82600"},
+    {"careSymbolId": "51", "careSymbolLabel": "Nettoyer avec un chiffon humide.", "careSymbolPicto": "82601"}
+  ],
+  "catchline": "Progresser en tennis sans se ruiner ? La TR 990 Power allie puissance et contrôle avec son cadre en graphite et son plan de cordage optimisé. Idéale du club au tournoi.",
+  "categories": [],
+  "categoriesNames": ["Raquettes de tennis", "Tennis", "Sports de raquette"],
+  "description": "<p>La raquette TR 990 Power a été conçue pour le joueur de tennis de niveau intermédiaire à confirmé recherchant de la puissance et du contrôle. Cadre 100% graphite, tamis 645 cm², équilibre en tête.</p>",
+  "designedFor": "Le joueur de tennis de niveau intermédiaire à confirmé recherchant puissance et contrôle.",
+  "functionalities": [
+    {"functionalityTitle": "CADRE 100% GRAPHITE", "functionalityValue": "Le cadre en graphite offre un excellent rapport rigidité/poids. Il procure une bonne restitution d'énergie à l'impact pour plus de puissance dans vos frappes.\n\nPoids non cordée : 285g.\nÉquilibre : 320mm (légèrement en tête)."},
+    {"functionalityTitle": "TAMIS 645 CM² — ZONE DE FRAPPE OPTIMALE", "functionalityValue": "Le tamis de 645 cm² (100 sq.in) offre une zone de frappe tolérante tout en conservant un bon contrôle.\n\nPlan de cordage 16x19 : bon compromis entre puissance (cordes espacées) et contrôle (densité suffisante)."},
+    {"functionalityTitle": "CONFORT DE JEU", "functionalityValue": "Le profil du cadre intègre une technologie de réduction des vibrations qui préserve votre bras et votre coude.\n\nManche profilé ergonomique avec grip absorbant anti-transpiration.\n\nLivrée cordée, prête à jouer."},
+    {"functionalityTitle": "CHOISIR SA TAILLE DE MANCHE", "functionalityValue": "Grip 1 : petites mains (tour de main < 100mm)\nGrip 2 : mains moyennes (100-105mm)\nGrip 3 : grandes mains (106-110mm)\nGrip 4 : très grandes mains (> 110mm)\n\nAstuce : insérez l'index de l'autre main entre vos doigts et la paume. S'il passe juste, c'est la bonne taille."}
+  ],
+  "guarantee": "2 ans",
+  "models": [
+    {
+      "availableOnline": true,
+      "modelId": "8680001",
+      "colors": [{"label": "noir / orange", "hexa": "#2D2D2D"}],
+      "composition": null,
+      "medias": {
+        "images": {
+          "product": [
+            {"url": "/img/produits/raquette.avif"}
+          ]
+        }
+      },
+      "skus": [
+        {"skuId": "4870001", "size": "Grip 1", "price": 79.99, "previousPrice": 99.99, "availableOnline": true, "currency": "EUR", "discountRate": 20},
+        {"skuId": "4870002", "size": "Grip 2", "price": 79.99, "previousPrice": 99.99, "availableOnline": true, "currency": "EUR", "discountRate": 20},
+        {"skuId": "4870003", "size": "Grip 3", "price": 79.99, "previousPrice": 99.99, "availableOnline": true, "currency": "EUR", "discountRate": 20},
+        {"skuId": "4870004", "size": "Grip 4", "price": 79.99, "previousPrice": 99.99, "availableOnline": false, "currency": "EUR", "discountRate": 20}
+      ]
+    }
+  ],
+  "productBenefits": [
+    {"productBenefitId": "401", "productBenefitLabel": "puissance", "productBenefitValue": "Cadre graphite 285g — équilibre en tête 320mm — restitution d'énergie optimale", "productBenefitPicto": "82710"},
+    {"productBenefitId": "402", "productBenefitLabel": "contrôle", "productBenefitValue": "Tamis 645 cm² — plan de cordage 16x19 — tolérance et précision", "productBenefitPicto": "82711"},
+    {"productBenefitId": "403", "productBenefitLabel": "confort", "productBenefitValue": "Technologie anti-vibrations — grip ergonomique absorbant", "productBenefitPicto": "82712"}
+  ],
+  "productOrigin": "Conçu en France, fabriqué en Chine",
+  "reviews": {"notation": 4.52, "count": 1203},
+  "sports": [{"label": "Tennis"}],
+  "url": "/raquette-de-tennis-tr-990-power",
+  "webLabel": "Raquette de tennis TR 990 Power — Graphite 285g"
+}
