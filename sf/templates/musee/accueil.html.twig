@@ -127,12 +127,29 @@
     </div>
 </section>
 
+{# --- Challenges --- #}
+<section class="section-musee section-musee--sombre" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);position:relative;">
+    <span class="scroll-glyph" style="font-size:7rem;left:4%;top:12%;opacity:.1;" data-scroll-float="1.2">◇</span>
+    <div data-scroll-slide="left" style="display:grid;gap:1.2rem;align-content:center;">
+        <span class="m-text-2" style="color:var(--color-4);">Défi Cyberg</span>
+        <h2 style="margin-bottom:0;">Assistant <em>MCP</em></h2>
+        <p class="m-text">L'IA interroge le musée via le protocole Model Context Protocol. 4 outils, 2 actions réelles.</p>
+        <a class="m-btn" href="{{ path('mcp_playground') }}" style="justify-self:start;"><span class="m-btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><span class="m-btn__label">Essayer l'assistant</span></a>
+    </div>
+    <div data-scroll-slide="right" style="display:grid;gap:1.2rem;align-content:center;">
+        <span class="m-text-2" style="color:var(--color-4);">Casino</span>
+        <h2 style="margin-bottom:0;">Roue de la <em>fortune</em></h2>
+        <p class="m-text">Misez vos jetons et tentez de décrocher le jackpot. Gains réels, risques réels.</p>
+        <a class="m-btn" href="{{ path('casino') }}" style="justify-self:start;"><span class="m-btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><span class="m-btn__label">Tenter ma chance</span></a>
+    </div>
+</section>
+
 {# --- Footer --- #}
 <footer class="footer-musee">
     <p class="footer-musee__word" aria-hidden="true">Musée</p>
     <div class="footer-musee__cols">
         <div><h3>Explorer</h3><ul><li><a href="{{ path('visite') }}">Visite chronologique</a></li><li><a href="{{ path('galerie') }}">Galerie 3D</a></li><li><a href="{{ path('jeu') }}">Casse-briques</a></li></ul></div>
-        <div><h3>Défis</h3><ul><li>Capgemini — Casse-briques</li><li>BGH — Contrôle</li><li>Decathlon — Produit</li></ul></div>
+        <div><h3>Défis</h3><ul><li>Capgemini — Casse-briques</li><li>BGH — Contrôle</li><li>Decathlon — Produit</li><li><a href="{{ path('mcp_playground') }}">Cyberg — MCP</a></li></ul></div>
         <div><h3>Équipe</h3><ul><li>Ludovic</li><li>Liliane</li><li>Bertrand</li><li>Modou</li></ul></div>
         <div><h3>Projet</h3><ul><li>Nuit de l'Info 2026</li><li>ClaudeAvecUneMoustache</li><li>Symfony 7.4</li></ul></div>
     </div>

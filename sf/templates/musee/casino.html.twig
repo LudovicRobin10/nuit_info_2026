@@ -1,12 +1,83 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Casino — Musée{% endblock %}
+{% block title %}Casino des souvenirs — Musée 2046{% endblock %}
 
 {% block body %}
-<section class="page-sombre" style="text-align:center;min-height:60vh;display:grid;place-content:center;gap:1.5rem;">
-    <h1>Casino des souvenirs</h1>
-    <p class="m-text-5">Roue de la fortune et « vrai ou bluff »</p>
-    <p class="m-text" style="max-width:28rem;margin:0 auto;">Misez vos jetons pour tester vos connaissances sur les grandes inventions de l'humanité.</p>
-    <span class="m-text-2" style="color:var(--color-4);">Bientôt disponible</span>
+{# ══════ HERO ══════ #}
+<section class="section-musee section-musee--sombre casino-hero">
+    <div class="casino-hero__glow"></div>
+    <span class="scroll-glyph" style="font-size:6rem;left:6%;top:15%;opacity:.12;" data-scroll-float="1.2">◆</span>
+    <span class="scroll-glyph" style="font-size:8rem;right:5%;bottom:10%;opacity:.1;" data-scroll-float="1.5">+</span>
+    <div class="casino-hero__content" data-scroll-slide="up">
+        <span class="casino-badge">Roue de la fortune</span>
+        <h1 class="casino-hero__title">
+            <span>CASINO DES</span>
+            <em>SOUVENIRS</em>
+        </h1>
+        <p class="m-text" style="color:var(--color-2);max-width:32em;">Misez 5 jetons et tentez votre chance. La roue peut rapporter jusqu'à 50 jetons.</p>
+    </div>
 </section>
+
+{# ══════ ROUE ══════ #}
+<section class="section-musee section-musee--accent casino-main" style="position:relative;">
+    <span class="scroll-glyph" style="font-size:12rem;right:3%;top:5%;opacity:.08;" data-scroll-float="1">⬡</span>
+
+    <div class="casino-layout">
+        <div class="casino-wheel-wrap">
+            <div class="casino-pointer">
+                <svg viewBox="0 0 30 40" width="30" height="40"><polygon points="15,0 0,40 30,40" fill="var(--color-4)"/></svg>
+            </div>
+            <canvas id="casino-wheel" width="400" height="400"></canvas>
+        </div>
+
+        <div class="casino-panel">
+            <div class="casino-balance">
+                <span class="casino-balance__label">Votre solde</span>
+                <span class="casino-balance__value" id="casino-balance">{{ app.session.get('token_balance', 0) }}</span>
+                <span class="casino-balance__unit">jetons</span>
+            </div>
+
+            <div class="casino-cost">Mise : <strong>5 jetons</strong> par tour</div>
+
+            <button class="bouton casino-spin-btn" id="casino-spin" data-csrf="{{ csrf_token('casino_spin') }}">
+                Tourner la roue
+            </button>
+
+            <div class="casino-result" id="casino-result" aria-live="polite"></div>
+
+            <div class="casino-history" id="casino-history">
+                <span class="casino-history__title">Historique</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ══════ REGLES ══════ #}
+<section class="section-musee section-musee--sombre" style="position:relative;">
+    <div data-scroll-slide="up" style="max-width:50rem;margin:0 auto;text-align:center;">
+        <h2><em>Règles</em> du jeu</h2>
+        <div class="casino-rules">
+            <div class="casino-rule">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <h3>Misez 5 jetons</h3>
+                <p>Chaque tour coûte 5 jetons prélevés de votre solde.</p>
+            </div>
+            <div class="casino-rule">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+                <h3>La roue tourne</h3>
+                <p>12 segments : 0, 2, 5, 10, 15, 25 ou le jackpot 50 !</p>
+            </div>
+            <div class="casino-rule">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                <h3>Récoltez vos gains</h3>
+                <p>Les jetons gagnés sont crédités instantanément sur votre solde.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="{{ asset('css/casino.css') }}">
+<script src="{{ asset('js/casino.js') }}" defer></script>
 {% endblock %}
