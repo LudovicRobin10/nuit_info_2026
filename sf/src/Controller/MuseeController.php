@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Enum\Rarete;
+use App\Enum\StatutVerification;
 use App\Repository\CarteRepository;
 use App\Repository\CategorieRepository;
 use App\Repository\CollectionRepository;
@@ -18,23 +19,65 @@ use Symfony\Component\Routing\Attribute\Route;
 class MuseeController extends AbstractController
 {
     #[Route('/', name: 'accueil')]
-    public function accueil(): Response
+    public function accueil(CarteRepository $cartes, CategorieRepository $categories): Response
     {
-        return $this->render('musee/accueil.html.twig');
+        $fiches = $cartes->findChronologie();
+        return $this->render('musee/accueil.html.twig', [
+            'nbFiches' => count($fiches),
+            'categories' => $categories->findBy([], ['libelle' => 'ASC']),
+        ]);
     }
 
     #[Route('/visite', name: 'visite')]
-    public function visite(CarteRepository $cartes, CategorieRepository $categories): Response
-    {
+    public function visite(
+        Request $request,
+        CarteRepository $cartes,
+        CategorieRepository $categories,
+    ): Response {
         $fiches = $cartes->findChronologie();
         $annees = array_values(array_unique(array_map(fn ($c) => $c->getAnnee(), $fiches)));
+        $listeCategories = $categories->findBy([], ['libelle' => 'ASC']);
+        $filtres = [
+            'categorie' => $this->getQueryString($request, 'categorie'),
+            'rarete' => $this->getQueryString($request, 'rarete'),
+            'statut' => $this->getQueryString($request, 'statut'),
+            'annee' => $this->getQueryString($request, 'annee'),
+            'recherche' => substr($this->getQueryString($request, 'recherche'), 0, 100),
+        ];
+
+        $filtres['categorie'] = in_array(
+            $filtres['categorie'],
+            array_map(static fn ($categorie) => $categorie->getLibelle(), $listeCategories),
+            true,
+        ) ? $filtres['categorie'] : '';
+        $filtres['rarete'] = in_array(
+            $filtres['rarete'],
+            array_map(static fn (Rarete $rarete) => $rarete->value, Rarete::cases()),
+            true,
+        ) ? $filtres['rarete'] : '';
+        $filtres['statut'] = in_array(
+            $filtres['statut'],
+            array_map(static fn (StatutVerification $statut) => $statut->value, StatutVerification::cases()),
+            true,
+        ) ? $filtres['statut'] : '';
+        $filtres['annee'] = in_array($filtres['annee'], array_map('strval', $annees), true)
+            ? $filtres['annee']
+            : '';
 
         return $this->render('musee/visite.html.twig', [
             'fiches' => $fiches,
-            'categories' => $categories->findBy([], ['libelle' => 'ASC']),
+            'categories' => $listeCategories,
             'raretes' => Rarete::cases(),
             'annees' => $annees,
+            'filtres' => $filtres,
         ]);
+    }
+
+    private function getQueryString(Request $request, string $key): string
+    {
+        $value = $request->query->all()[$key] ?? '';
+
+        return is_string($value) ? trim($value) : '';
     }
 
     #[Route('/fiche/{id}', name: 'fiche', requirements: ['id' => '\d+'])]
