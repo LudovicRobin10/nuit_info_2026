@@ -303,14 +303,8 @@ const CINEMATIC_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="no
 const LOGO_MARK = '<svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><polygon points="35.84,35.84 220.16,35.84 161.18,87.14 94.82,87.14" fill="oklch(0.985 0.004 80)"/><polygon points="35.84,35.84 94.82,87.14 94.82,153.5 35.84,220.16" fill="oklch(0.995 0.002 80)"/><polygon points="220.16,35.84 161.18,87.14 161.18,153.5 220.16,220.16" fill="oklch(0.995 0.002 80)"/><polygon points="35.84,220.16 220.16,220.16 161.18,153.5 94.82,153.5" fill="oklch(0.78 0.065 68)"/><rect x="94.82" y="87.14" width="66.36" height="66.36" fill="oklch(0.985 0.004 80)"/><line x1="35.84" y1="35.84" x2="94.82" y2="87.14" stroke="oklch(0.16 0.01 270)" stroke-width="4.84"/><line x1="220.16" y1="35.84" x2="161.18" y2="87.14" stroke="oklch(0.16 0.01 270)" stroke-width="4.84"/><line x1="35.84" y1="220.16" x2="94.82" y2="153.5" stroke="oklch(0.16 0.01 270)" stroke-width="4.84"/><line x1="220.16" y1="220.16" x2="161.18" y2="153.5" stroke="oklch(0.16 0.01 270)" stroke-width="4.84"/><rect x="94.82" y="87.14" width="66.36" height="66.36" fill="none" stroke="oklch(0.16 0.01 270)" stroke-width="5.76"/><rect x="35.84" y="35.84" width="184.32" height="184.32" fill="none" stroke="oklch(0.16 0.01 270)" stroke-width="6.91"/></svg>';
 
 function buildUi() {
-	// Top centre: "Made with OpenVGal".
-	const badge = document.createElement('a');
-	badge.id = 'ovg-made-with';
-	badge.href = 'https://openvgal.com';
-	badge.target = '_blank';
-	badge.rel = 'noopener';
-	badge.innerHTML = LOGO_MARK + '<span>Réalisé avec OpenVGal</span>';
-	document.body.appendChild(badge);
+	// Musée : badge « Made with OpenVGal » retiré à la demande de l'équipe
+	// (licence MIT : seule la notice de copyright dans le code est requise).
 
 	// Bottom right: help, prev/next, cinematic, volume.
 	const controls = document.createElement('div');
@@ -527,8 +521,8 @@ function loadOverlay() {
 
     const promise = cdnUrl
         ? fetchText(cdnUrl).then(html => initOverlay(html, cdnBase + '/core/'))
-            .catch(() => fetchText('overlay.html?v=fr2').then(html => initOverlay(html)))
-        : fetchText('overlay.html?v=fr2').then(html => initOverlay(html));
+            .catch(() => fetchText('overlay.html?v=fr3').then(html => initOverlay(html)))
+        : fetchText('overlay.html?v=fr3').then(html => initOverlay(html));
 
     promise.catch(e => console.warn('Failed to load overlay:', e));
 }

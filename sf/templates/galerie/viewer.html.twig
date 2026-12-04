@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+{# Moteur 3D : OpenVGal (https://github.com/lbartworks/openvgal), © LB Artworks, sous licence MIT. #}
+<!-- Galerie 3D propulsée par OpenVGal (github.com/lbartworks/openvgal), © LB Artworks, licence MIT. -->
 <html lang="fr">
  <head>
     <meta charset="utf-8">
@@ -603,7 +605,7 @@
     // Load overlay.js: local first, CDN fallback
     (function() {
         var s = document.createElement('script');
-        s.src = 'overlay.js?v=fr2';
+        s.src = 'overlay.js?v=fr3';
         s.onerror = function() {
             if (typeof cdn_base !== 'undefined' && cdn_base) {
                 var f = document.createElement('script');
@@ -614,19 +616,19 @@
         document.body.appendChild(s);
     })();
     </script>
-    <script src='openvgal-viewer.js?v=fr2'></script>
+    <script src='openvgal-viewer.js?v=fr3'></script>
     <script>
     // Tour recorder: on for every gallery, including the generator's preview iframe.
     // Loaded from the CDN so ZIP-hosted galleries get it too; local copy is the fallback (dev).
     {
         var tr = document.createElement('script');
         var trCdn = (typeof cdn_base !== 'undefined' && cdn_base) ? cdn_base : '';
-        tr.src = trCdn ? trCdn + '/core/tour-recorder.js' : 'tour-recorder.js?v=fr2';
+        tr.src = trCdn ? trCdn + '/core/tour-recorder.js' : 'tour-recorder.js?v=fr3';
         tr.onerror = function () {
             if (!trCdn) return;
             trCdn = '';
             var local = document.createElement('script');
-            local.src = 'tour-recorder.js?v=fr2';
+            local.src = 'tour-recorder.js?v=fr3';
             document.body.appendChild(local);
         };
         document.body.appendChild(tr);

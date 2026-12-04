@@ -72,23 +72,35 @@ document.querySelectorAll('[data-buy-card]').forEach((button) => {
   const val = (id) => (document.getElementById(id)?.value ?? '').trim();
   const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const compteur = document.getElementById('filtres-compteur');
+  // Texte de recherche normalisé calculé une seule fois par carte (et non à chaque frappe)
+  const cartes = [...document.querySelectorAll('.carte')].map((c) => ({
+    c,
+    q: norm(c.textContent + ' ' + (c.dataset.recherche ?? '')),
+  }));
   const appliquer = () => {
     const cat = val('filtre'), rar = val('filtre-rarete'), st = val('filtre-statut');
     const an = val('filtre-annee');
     const q = norm(val('filtre-texte'));
     let n = 0;
-    document.querySelectorAll('.carte').forEach((c) => {
-      const ok = (!cat || c.dataset.categorie === cat)
-        && (!rar || c.dataset.rarete === rar)
-        && (!st || c.dataset.statut === st)
-        && (!an || c.dataset.annee === an)
-        && (!q || norm(c.textContent + ' ' + (c.dataset.recherche ?? '')).includes(q));
-      c.hidden = !ok;
+    cartes.forEach((it) => {
+      const d = it.c.dataset;
+      const ok = (!cat || d.categorie === cat)
+        && (!rar || d.rarete === rar)
+        && (!st || d.statut === st)
+        && (!an || d.annee === an)
+        && (!q || it.q.includes(q));
+      if (it.c.hidden === ok) it.c.hidden = !ok; // ne touche au DOM que si l'état change
       if (ok) n++;
     });
     if (compteur) compteur.textContent = n + (n > 1 ? ' réussites affichées' : ' réussite affichée');
   };
-  champs.forEach((el) => el.addEventListener('input', appliquer));
+  // Les listes appliquent tout de suite ; la saisie texte est temporisée (150 ms)
+  let minuteur;
+  champs.forEach((el) => el.addEventListener('input', () => {
+    clearTimeout(minuteur);
+    if (el.id === 'filtre-texte') minuteur = setTimeout(appliquer, 150);
+    else appliquer();
+  }));
   document.getElementById('filtre-reset')?.addEventListener('click', () => {
     champs.forEach((el) => { el.value = ''; });
     appliquer();

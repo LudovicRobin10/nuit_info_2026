@@ -17,7 +17,8 @@ class AppFixtures extends Fixture
     /**
      * Idempotent : avec `doctrine:fixtures:load --append`, les catégories (par libellé),
      * les sources (par URL) et les cartes (par titre + année) déjà en base sont réutilisées
-     * ou ignorées. Seules les nouvelles entrées des JSON sont ajoutées.
+     * ou complétées. Seules les nouvelles entrées des JSON sont ajoutées : nouvelles cartes,
+     * et nouvelles sources (par URL) rattachées aux cartes déjà en base.
      */
     public function load(ObjectManager $manager): void
     {
@@ -54,8 +55,11 @@ class AppFixtures extends Fixture
                         $row['categorie'], $row['titre'], basename($file)
                     ));
 
-                // Carte déjà chargée (même titre, même année) : on ne la duplique pas
-                if ($manager->getRepository(Carte::class)->findOneBy(['titre' => $row['titre'], 'annee' => (int) $row['annee']]) !== null) {
+                // Carte déjà chargée (même titre, même année) : on ne la duplique pas,
+                // mais on lui rattache les sources du JSON qu'elle n'a pas encore.
+                $existante = $manager->getRepository(Carte::class)->findOneBy(['titre' => $row['titre'], 'annee' => (int) $row['annee']]);
+                if ($existante !== null) {
+                    $this->completerSources($manager, $existante, $row['sources'] ?? [], $sources);
                     continue;
                 }
 
@@ -94,6 +98,44 @@ class AppFixtures extends Fixture
         }
 
         $manager->flush();
+    }
+
+    /**
+     * Ajoute à une carte existante les sources du JSON absentes (comparaison par URL),
+     * sans jamais en retirer. Si des sources ont été ajoutées, le statut est recalculé
+     * avec la même règle que pour une nouvelle carte (au moins 2 sources).
+     *
+     * @param array<string, Source> $sources cache des sources par URL
+     */
+    private function completerSources(ObjectManager $manager, Carte $carte, array $lignes, array &$sources): void
+    {
+        $urlsLiees = [];
+        foreach ($carte->getCarteSources() as $cs) {
+            $urlsLiees[$cs->getSource()->getUrl()] = true;
+        }
+
+        $ajout = false;
+        foreach ($lignes as $s) {
+            if (isset($urlsLiees[$s['url']])) {
+                continue;
+            }
+            $source = $sources[$s['url']] ??= $this->creerSource($manager, $s);
+            $carte->addSource(
+                $source,
+                $s['extrait'] ?? null,
+                isset($s['dateVerification']) ? new \DateTimeImmutable($s['dateVerification']) : null
+            );
+            $urlsLiees[$s['url']] = true;
+            $ajout = true;
+        }
+
+        if ($ajout) {
+            $carte->setStatutVerification(
+                count($carte->getCarteSources()) >= 2
+                    ? StatutVerification::VERIFIE
+                    : StatutVerification::A_VERIFIER
+            );
+        }
     }
 
     private function creerSource(ObjectManager $manager, array $s): Source

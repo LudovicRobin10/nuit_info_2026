@@ -1,0 +1,688 @@
+[
+  {
+    "titre": "Lancement de Vélib' à Paris",
+    "resume": "Le premier grand service de vélos en libre-service d'Europe démarre à Paris avec des milliers de vélos.",
+    "description": "Le 15 juillet 2007, Paris lance Vélib', un réseau de vélos en libre-service accessible jour et nuit. Dès la première semaine, du 15 au 22 juillet, il enregistre environ 349 000 locations. Le système inspire ensuite de nombreuses villes dans le monde.",
+    "annee": 2007,
+    "dateEvenement": "2007-07-15",
+    "lieu": "Paris, France",
+    "image": "/img/cartes/station-velib-universite-paris-dauphine.jpg",
+    "rarete": "commune",
+    "valeurJetons": 10,
+    "categorie": "Transports et infrastructures",
+    "sources": [
+      {
+        "titre": "Vélib'",
+        "url": "https://en.wikipedia.org/wiki/V%C3%A9lib%27",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "349.000 utilisateurs de Vélib' pour sa première semaine de mise en service",
+        "url": "https://www.banquedesterritoires.fr/349000-utilisateurs-de-velib-pour-sa-premiere-semaine-de-mise-en-service",
+        "editeur": "Banque des Territoires",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Record du monde de vitesse sur rail : 574,8 km/h",
+    "resume": "Une rame TGV spéciale établit le record du monde de vitesse pour un train sur rail classique.",
+    "description": "Le 3 avril 2007, la rame d'essai V150 de la SNCF, d'Alstom et de RFF atteint 574,8 km/h sur la LGV Est européenne, dans la Marne. Ce record pour un train à roues sur rail tient toujours.",
+    "annee": 2007,
+    "dateEvenement": "2007-04-03",
+    "lieu": "LGV Est européenne, Marne, France",
+    "image": "/img/cartes/tgv-world-speed-record-574-km-per-hour-cropped.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Transports et infrastructures",
+    "sources": [
+      {
+        "titre": "574,8 km/h : nouveau record du monde établi à 13h13 le 3 avril 2007",
+        "url": "https://www.alstom.com/fr/press-releases-news/2007/4/574-8-km-h-nouveau-record-du-monde-etabli-a-13h13-le-3-avril-2007-20070403",
+        "editeur": "Alstom",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "TGV breaks rail speed record",
+        "url": "https://www.aljazeera.com/news/2007/4/7/tgv-breaks-rail-speed-record",
+        "editeur": "Al Jazeera",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Ouverture du tunnel de base du Saint-Gothard",
+    "resume": "Le plus long tunnel ferroviaire du monde, 57 km sous les Alpes, est inauguré en Suisse.",
+    "description": "Le 1er juin 2016, la Suisse inaugure le tunnel de base du Saint-Gothard après 17 ans de travaux. Long de 57 km, c'est le tunnel ferroviaire le plus long et le plus profond du monde. Il crée une ligne de plaine à travers les Alpes et favorise le transport des marchandises par le rail plutôt que par la route.",
+    "annee": 2016,
+    "dateEvenement": "2016-06-01",
+    "lieu": "Erstfeld – Bodio, Suisse",
+    "image": "/img/cartes/sbb-gotthard-base-tunnel-gbt-29814272146.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Transports et infrastructures",
+    "sources": [
+      {
+        "titre": "Opening of the Gotthard base tunnel",
+        "url": "https://www.admin.ch/gov/en/start/documentation/media-releases.msg-id-61956.html",
+        "editeur": "Conseil fédéral suisse",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Gotthard Base Tunnel",
+        "url": "https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Ouverture du pont Hong Kong – Zhuhai – Macao",
+    "resume": "Le plus long ouvrage de franchissement maritime du monde relie Hong Kong, Macao et la Chine continentale.",
+    "description": "Le 24 octobre 2018, le pont Hong Kong – Zhuhai – Macao ouvre à la circulation. L'ensemble de 55 km combine des ponts, des îles artificielles et un tunnel sous-marin de 6,7 km qui laisse passer les navires. Il réduit fortement le temps de trajet entre les deux rives de l'estuaire de la rivière des Perles.",
+    "annee": 2018,
+    "dateEvenement": "2018-10-24",
+    "lieu": "Delta de la rivière des Perles, Chine",
+    "image": "/img/cartes/hong-kongzhuhaimacau-bridge-01.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Transports et infrastructures",
+    "sources": [
+      {
+        "titre": "Bridge starts running Oct 24",
+        "url": "https://www.news.gov.hk/eng/2018/10/20181019/20181019_201647_654.html",
+        "editeur": "Gouvernement de Hong Kong (news.gov.hk)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Hong Kong–Zhuhai–Macau Bridge",
+        "url": "https://en.wikipedia.org/wiki/Hong_Kong%E2%80%93Zhuhai%E2%80%93Macau_Bridge",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Mise en service de l'Elizabeth line à Londres",
+    "resume": "La nouvelle ligne ferroviaire Crossrail traverse Londres d'est en ouest en souterrain.",
+    "description": "Le 24 mai 2022, l'Elizabeth line, issue du chantier Crossrail, ouvre au public. Elle relie l'ouest et l'est de Londres par de nouveaux tunnels et dessert le centre en quelques minutes. C'est l'un des plus grands projets d'infrastructure d'Europe.",
+    "annee": 2022,
+    "dateEvenement": "2022-05-24",
+    "lieu": "Londres, Royaume-Uni",
+    "image": "/img/cartes/elizabeth-line-class-345-at-reading.jpg",
+    "rarete": "commune",
+    "valeurJetons": 10,
+    "categorie": "Transports et infrastructures",
+    "sources": [
+      {
+        "titre": "All aboard the transformational Elizabeth line",
+        "url": "https://tfl.gov.uk/info-for/media/press-releases/2022/may/all-aboard-the-transformational-elizabeth-line",
+        "editeur": "Transport for London",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Cheaper tickets and quicker journeys as part government funded Elizabeth line officially opens",
+        "url": "https://www.gov.uk/government/news/cheaper-tickets-and-quicker-journeys-as-part-government-funded-elizabeth-line-officially-opens",
+        "editeur": "Department for Transport (GOV.UK)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Tunnel du Fehmarn Belt entre Danemark et Allemagne",
+    "resume": "Projet annoncé : le plus long tunnel immergé du monde doit relier le Danemark et l'Allemagne sous la mer Baltique.",
+    "description": "Projet annoncé : Le tunnel du Fehmarn Belt, long d'environ 18 km, est construit en éléments de béton immergés entre Rødby et l'île allemande de Fehmarn. Prévue à l'origine pour 2029, son ouverture a pris au moins deux ans de retard ; l'achèvement est désormais attendu vers 2031, la route avant le rail. Les dates restent des objectifs, pas des faits.",
+    "annee": 2031,
+    "dateEvenement": null,
+    "lieu": "Fehmarn Belt, mer Baltique",
+    "image": "/img/cartes/fehmern-belt-fixed-link-construction-51315769064.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Transports et infrastructures",
+    "sources": [
+      {
+        "titre": "World's Longest Immersed Tunnel Passes Milestone, But Faces Delays",
+        "url": "https://www.enr.com/articles/63168-worlds-longest-immersed-tunnel-passes-milestone-but-faces-delays",
+        "editeur": "Engineering News-Record",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Fehmarnbelt tunnel",
+        "url": "https://en.wikipedia.org/wiki/Fehmarn_Belt_fixed_link",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Chūō Shinkansen : le train à lévitation Tokyo – Nagoya",
+    "resume": "Projet annoncé : un train à sustentation magnétique doit relier Tokyo et Nagoya à plus de 500 km/h.",
+    "description": "Projet annoncé : La compagnie JR Central construit le Chūō Shinkansen, une ligne à lévitation magnétique supraconductrice entre Tokyo et Nagoya. Prévue pour 2027, sa mise en service a été repoussée : elle n'est pas attendue avant 2034 ou 2035. Les dates restent des objectifs, pas des faits.",
+    "annee": 2035,
+    "dateEvenement": null,
+    "lieu": "Tokyo – Nagoya, Japon",
+    "image": "/img/cartes/series-l0.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Transports et infrastructures",
+    "sources": [
+      {
+        "titre": "Chuo Shinkansen completion delayed until 2034",
+        "url": "https://railwaygazette.com/infrastructure/chuo-shinkansen-completion-delayed-until-2034/66398.article",
+        "editeur": "Railway Gazette International",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Chūō Shinkansen",
+        "url": "https://en.wikipedia.org/wiki/Ch%C5%AB%C5%8D_Shinkansen",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Ouverture de la Réserve mondiale de semences du Svalbard",
+    "resume": "Une « arche de Noé » des cultures ouvre dans le permafrost arctique pour sauvegarder les semences du monde.",
+    "description": "Le 26 février 2008, la Norvège inaugure la Réserve mondiale de semences du Svalbard, creusée dans une montagne près de Longyearbyen. Elle conserve en double des millions d'échantillons de semences venus de banques génétiques du monde entier, pour protéger la diversité des cultures en cas de catastrophe.",
+    "annee": 2008,
+    "dateEvenement": "2008-02-26",
+    "lieu": "Longyearbyen, Svalbard, Norvège",
+    "image": "/img/cartes/svalbard-global-seed-vault-panoramio.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Agriculture et alimentation",
+    "sources": [
+      {
+        "titre": "Arctic Seed Vault Opens Doors for 100 Million Seeds",
+        "url": "https://www.croptrust.org/news-events/news/arctic-seed-vault-opens-doors-for-100-million-seeds-1/",
+        "editeur": "Crop Trust",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Svalbard Global Seed Vault",
+        "url": "https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Premier blé résistant à la sécheresse autorisé",
+    "resume": "L'Argentine devient le premier pays à approuver un blé génétiquement modifié tolérant à la sécheresse.",
+    "description": "En octobre 2020, l'Argentine autorise le blé HB4, développé par l'entreprise Bioceres avec des chercheurs du CONICET. Il porte un gène de tournesol qui l'aide à mieux supporter la sécheresse. C'est une première mondiale, mais sa commercialisation dépend aussi de l'accord des pays importateurs.",
+    "annee": 2020,
+    "dateEvenement": null,
+    "lieu": "Argentine",
+    "image": "/img/cartes/sunset-over-the-wheat-field-featured.jpg",
+    "rarete": "commune",
+    "valeurJetons": 10,
+    "categorie": "Agriculture et alimentation",
+    "sources": [
+      {
+        "titre": "Argentina first country to approve GMO wheat",
+        "url": "https://aa.com.tr/en/americas/argentina-first-country-to-approve-gmo-wheat/2000679",
+        "editeur": "Anadolu Agency",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Première autorisation de viande cultivée",
+    "resume": "Singapour devient le premier pays à autoriser la vente de viande cultivée à partir de cellules animales.",
+    "description": "Le 2 décembre 2020, l'agence alimentaire de Singapour autorise l'entreprise Eat Just à vendre du poulet cultivé en laboratoire à partir de cellules, sans abattage d'animaux. C'est la première autorisation de ce type au monde.",
+    "annee": 2020,
+    "dateEvenement": "2020-12-02",
+    "lieu": "Singapour",
+    "image": "/img/cartes/good-meat-cultivated-chicken-pasta-dish.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Agriculture et alimentation",
+    "sources": [
+      {
+        "titre": "Singapore becomes first country to approve sale of lab-grown meat",
+        "url": "https://www.rnz.co.nz/news/world/431961/singapore-becomes-first-country-to-approve-sale-of-lab-grown-meat",
+        "editeur": "RNZ (Reuters)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Eat Just Inc. gets approval in Singapore for lab-grown chicken",
+        "url": "https://www.foodsafetynews.com/2020/12/eat-just-inc-gets-approval-in-singapore-for-lab-grown-chicken/",
+        "editeur": "Food Safety News",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Prix Nobel de la paix au Programme alimentaire mondial",
+    "resume": "Le PAM des Nations unies est récompensé pour sa lutte contre la faim, utilisée comme arme de guerre.",
+    "description": "Le 9 octobre 2020, le comité Nobel attribue le prix Nobel de la paix au Programme alimentaire mondial (PAM), la plus grande organisation humanitaire de lutte contre la faim. Il salue son action pour empêcher que la faim soit utilisée comme arme dans les conflits.",
+    "annee": 2020,
+    "dateEvenement": "2020-10-09",
+    "lieu": "Oslo, Norvège",
+    "image": "/img/cartes/world-food-programme-distribution-centre-8494412879.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Agriculture et alimentation",
+    "sources": [
+      {
+        "titre": "UN World Food Programme wins 2020 Nobel Peace Prize, as hunger mounts",
+        "url": "https://news.un.org/en/node/1075012",
+        "editeur": "ONU Info (UN News)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "2020 Nobel Peace Prize",
+        "url": "https://en.wikipedia.org/wiki/2020_Nobel_Peace_Prize",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Le riz doré autorisé à la culture aux Philippines",
+    "resume": "Les Philippines sont le premier pays à autoriser la culture commerciale d'un riz enrichi en provitamine A.",
+    "description": "En juillet 2021, les Philippines délivrent un permis de biosécurité pour la culture commerciale du riz doré, un riz génétiquement modifié riche en bêta-carotène. Il vise à réduire les carences en vitamine A, qui touchent surtout les enfants. La décision reste contestée par des organisations environnementales.",
+    "annee": 2021,
+    "dateEvenement": "2021-07-21",
+    "lieu": "Philippines",
+    "image": "/img/cartes/golden-rice.jpg",
+    "rarete": "commune",
+    "valeurJetons": 10,
+    "categorie": "Agriculture et alimentation",
+    "sources": [
+      {
+        "titre": "Philippines approves GMO 'golden rice' for commercial production",
+        "url": "https://philstar.com/business/agriculture/2021/07/23/2114637/philippines-approves-gmo-golden-rice-commercial-production",
+        "editeur": "Philstar (AFP)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Philippines approves commercial use of genetically engineered Golden Rice",
+        "url": "https://www.gmanetwork.com/news/scitech/science/800840/philippines-approves-commercial-use-of-genetically-engineered-golden-rice/story/",
+        "editeur": "GMA News (Reuters)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Objectif « Faim zéro » des Nations unies",
+    "resume": "Projet annoncé : les pays de l'ONU se sont engagés à éliminer la faim dans le monde d'ici 2030.",
+    "description": "Projet annoncé : Adopté en 2015, l'objectif de développement durable n° 2 vise à éliminer la faim et à garantir à tous une alimentation sûre et suffisante d'ici 2030. Les Nations unies jugent les progrès trop lents pour atteindre cet objectif à temps. La date reste un objectif, pas un fait.",
+    "annee": 2030,
+    "dateEvenement": null,
+    "lieu": "Monde",
+    "image": "/img/cartes/harvest-4.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Agriculture et alimentation",
+    "sources": [
+      {
+        "titre": "Goal 2 | Department of Economic and Social Affairs",
+        "url": "https://sdgs.un.org/goals/goal2",
+        "editeur": "Nations unies (UN DESA)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Sustainable Development Goal 2",
+        "url": "https://en.wikipedia.org/wiki/Sustainable_Development_Goal_2",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Convention relative aux droits des personnes handicapées",
+    "resume": "L'ONU adopte le premier traité des droits humains du XXIe siècle, consacré aux personnes handicapées.",
+    "description": "Le 13 décembre 2006, l'Assemblée générale des Nations unies adopte la Convention relative aux droits des personnes handicapées. Elle garantit leur égalité, leur accessibilité et leur pleine participation à la société, et entre en vigueur en 2008.",
+    "annee": 2006,
+    "dateEvenement": "2006-12-13",
+    "lieu": "New York, États-Unis",
+    "image": "/img/cartes/hasan-mahmud-speech-at-un-convention-on-rights-of-persons-with-disabil.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Paix et droits humains",
+    "sources": [
+      {
+        "titre": "Convention on the Rights of Persons with Disabilities",
+        "url": "https://en.wikipedia.org/wiki/Convention_on_the_Rights_of_Persons_with_Disabilities",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Interdiction des armes à sous-munitions",
+    "resume": "Plus de cent États adoptent à Dublin un traité interdisant les bombes à sous-munitions.",
+    "description": "Le 30 mai 2008, la conférence diplomatique de Dublin adopte la Convention sur les armes à sous-munitions. Elle interdit l'usage, la production et le stockage de ces armes qui tuent des civils longtemps après les conflits. Elle entre en vigueur le 1er août 2010.",
+    "annee": 2008,
+    "dateEvenement": "2008-05-30",
+    "lieu": "Dublin, Irlande",
+    "image": "/img/cartes/stop-cluster-bombs-march.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Paix et droits humains",
+    "sources": [
+      {
+        "titre": "Convention on Cluster Munitions, Dublin, 30 May 2008",
+        "url": "https://legal.un.org/avl/ha/ccm/ccm.html",
+        "editeur": "Nations unies (Audiovisual Library of International Law)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Convention on Cluster Munitions",
+        "url": "https://en.wikipedia.org/wiki/Convention_on_Cluster_Munitions",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Adoption du Traité sur le commerce des armes",
+    "resume": "L'Assemblée générale de l'ONU adopte le premier traité mondial encadrant le commerce des armes classiques.",
+    "description": "Le 2 avril 2013, l'Assemblée générale des Nations unies adopte le Traité sur le commerce des armes par 154 voix pour. Il interdit les transferts d'armes qui pourraient servir à commettre des génocides, des crimes contre l'humanité ou des violations graves des droits humains.",
+    "annee": 2013,
+    "dateEvenement": "2013-04-02",
+    "lieu": "New York, États-Unis",
+    "image": "/img/cartes/instrument-of-ratification-for-the-arms-trade-treaty-13449016555.jpg",
+    "rarete": "commune",
+    "valeurJetons": 10,
+    "categorie": "Paix et droits humains",
+    "sources": [
+      {
+        "titre": "Arms Trade Treaty",
+        "url": "https://en.wikipedia.org/wiki/Arms_Trade_Treaty",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Special Report: UN General Assembly Adopts Arms Trade Treaty In Overwhelming Vote",
+        "url": "https://www.armscontrol.org/act/2013-05/features/special-report-un-general-assembly-adopts-arms-trade-treaty-overwhelming-vote",
+        "editeur": "Arms Control Association",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Prix Nobel de la paix à Malala Yousafzai et Kailash Satyarthi",
+    "resume": "Deux défenseurs du droit des enfants à l'éducation sont récompensés, dont la plus jeune lauréate de l'histoire.",
+    "description": "Le 10 octobre 2014, le prix Nobel de la paix est attribué à la Pakistanaise Malala Yousafzai, 17 ans, et à l'Indien Kailash Satyarthi pour leur combat contre l'oppression des enfants et pour le droit de tous à l'éducation. Malala devient la plus jeune lauréate d'un prix Nobel.",
+    "annee": 2014,
+    "dateEvenement": "2014-10-10",
+    "lieu": "Oslo, Norvège",
+    "image": "/img/cartes/malala-yousafzai-2015.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Paix et droits humains",
+    "sources": [
+      {
+        "titre": "Malala and Satyarthi awarded Nobel Prize",
+        "url": "https://www.aljazeera.com/news/2014/10/10/malala-and-satyarthi-awarded-nobel-prize",
+        "editeur": "Al Jazeera",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "2014 Nobel Peace Prize",
+        "url": "https://en.wikipedia.org/wiki/2014_Nobel_Peace_Prize",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Accord de paix entre la Colombie et les FARC",
+    "resume": "Après plus de cinquante ans de conflit, le gouvernement colombien et la guérilla des FARC signent la paix.",
+    "description": "Le 24 novembre 2016, le président Juan Manuel Santos et le chef des FARC signent à Bogota un accord de paix révisé, après le rejet d'une première version par référendum en octobre. Il met fin à plus d'un demi-siècle de conflit armé et prévoit le désarmement de la guérilla.",
+    "annee": 2016,
+    "dateEvenement": "2016-11-24",
+    "lieu": "Bogota, Colombie",
+    "image": "/img/cartes/firma-de-acuerdo-de-paz-colombia-29327306823.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Paix et droits humains",
+    "sources": [
+      {
+        "titre": "Colombia government, FARC sign revised peace agreement",
+        "url": "https://dailysabah.com/americas/2016/11/24/colombia-government-farc-sign-revised-peace-agreement",
+        "editeur": "Daily Sabah",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Colombian peace process",
+        "url": "https://en.wikipedia.org/wiki/Colombian_peace_process",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Entrée en vigueur du traité d'interdiction des armes nucléaires",
+    "resume": "Pour la première fois, un traité international interdit complètement les armes nucléaires.",
+    "description": "Le 22 janvier 2021, le Traité sur l'interdiction des armes nucléaires entre en vigueur après sa 50e ratification. Il interdit de fabriquer, détenir ou utiliser ces armes. Les puissances nucléaires ne l'ont pas signé, mais il en fait une norme de droit international pour les États parties.",
+    "annee": 2021,
+    "dateEvenement": "2021-01-22",
+    "lieu": "New York, États-Unis",
+    "image": "/img/cartes/prohibition-of-nuclear-weapons-philippines-un-signing.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Paix et droits humains",
+    "sources": [
+      {
+        "titre": "Landmark anti-nuclear treaty enters into force",
+        "url": "https://www.aljazeera.com/news/2021/1/22/landmark-anti-nuclear-treaty-enters-into-force",
+        "editeur": "Al Jazeera",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Treaty on the Prohibition of Nuclear Weapons",
+        "url": "https://en.wikipedia.org/wiki/Treaty_on_the_Prohibition_of_Nuclear_Weapons",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Les mausolées de Tombouctou reconstruits",
+    "resume": "Détruits en 2012, les mausolées des saints de Tombouctou sont rebâtis par des maçons locaux avec l'UNESCO.",
+    "description": "Le 4 février 2016, une cérémonie traditionnelle reconsacre les mausolées de Tombouctou, au Mali, détruits par des groupes armés en 2012. Ils ont été reconstruits à l'identique en terre crue par les maçons de la ville, avec l'appui de l'UNESCO.",
+    "annee": 2016,
+    "dateEvenement": "2016-02-04",
+    "lieu": "Tombouctou, Mali",
+    "image": "/img/cartes/djinguereber-mosque-timbuktu.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Patrimoine et culture",
+    "sources": [
+      {
+        "titre": "Timbuktu: 900-year-old ceremony re-consecrates mausoleums destroyed by armed groups",
+        "url": "https://news.un.org/en/story/2016/02/521602-timbuktu-900-year-old-ceremony-re-consecrates-mausoleums-destroyed-armed-groups",
+        "editeur": "ONU Info (UN News)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "How UNESCO and Local Masons Rebuilt Timbuktu's Ancestral Heritage",
+        "url": "https://artsandculture.google.com/story/7AVBmAckZTsuqQ",
+        "editeur": "UNESCO World Heritage (Google Arts & Culture)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Inauguration de l'Elbphilharmonie de Hambourg",
+    "resume": "La nouvelle salle de concert de Hambourg, perchée sur un ancien entrepôt du port, ouvre ses portes.",
+    "description": "Le 11 janvier 2017, l'Elbphilharmonie est inaugurée à Hambourg par un concert de gala. Conçue par les architectes Herzog & de Meuron au-dessus d'un ancien entrepôt portuaire, elle devient l'une des salles de concert les plus remarquées au monde.",
+    "annee": 2017,
+    "dateEvenement": "2017-01-11",
+    "lieu": "Hambourg, Allemagne",
+    "image": "/img/cartes/elbphilharmonie-with-kaiserkai-promenade-viewed-from-hafencity.jpg",
+    "rarete": "commune",
+    "valeurJetons": 10,
+    "categorie": "Patrimoine et culture",
+    "sources": [
+      {
+        "titre": "The Hamburg Elbphilarmonie opens its doors with a stunning concert",
+        "url": "https://www.euronews.com/2017/01/12/the-hamburg-elbphilarmonie-opens-its-doors-with-a-stunning-concert",
+        "editeur": "Euronews",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "The Opening of Hamburg's Elbphilharmonie (January 11, 2017)",
+        "url": "https://germanhistorydocs.org/en/a-new-germany-1990-2023/the-opening-of-hamburgs-elbphilharmonie-january-11-2017",
+        "editeur": "German History in Documents and Images",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Ouverture du Louvre Abu Dhabi",
+    "resume": "Premier musée universel du monde arabe, le Louvre Abu Dhabi ouvre ses portes au public.",
+    "description": "Inauguré le 8 novembre 2017 et ouvert au public le 11 novembre, le Louvre Abu Dhabi naît d'un accord entre la France et les Émirats arabes unis. Sous le dôme dessiné par Jean Nouvel, il présente des œuvres de toutes les civilisations.",
+    "annee": 2017,
+    "dateEvenement": "2017-11-11",
+    "lieu": "Abou Dabi, Émirats arabes unis",
+    "image": "/img/cartes/louvre-abu-dhabi-01.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Patrimoine et culture",
+    "sources": [
+      {
+        "titre": "Louvre Abu Dhabi to open on 11 November",
+        "url": "https://www.theartnewspaper.com/2017/09/06/louvre-abu-dhabi-to-open-on-11-november",
+        "editeur": "The Art Newspaper",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Louvre Abu Dhabi",
+        "url": "https://en.wikipedia.org/wiki/Louvre_Abu_Dhabi",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Réouverture de Notre-Dame de Paris",
+    "resume": "Cinq ans après l'incendie, la cathédrale restaurée rouvre ses portes au monde entier.",
+    "description": "Le 7 décembre 2024, l'archevêque de Paris frappe trois fois aux portes de Notre-Dame pour marquer sa réouverture, cinq ans après l'incendie d'avril 2019. Le chantier de restauration a mobilisé des centaines d'artisans pour rebâtir la charpente, la voûte et la flèche.",
+    "annee": 2024,
+    "dateEvenement": "2024-12-07",
+    "lieu": "Paris, France",
+    "image": "/img/cartes/facade-de-la-cathedrale-notre-dame-de-paris-2025.jpg",
+    "rarete": "legendaire",
+    "valeurJetons": 100,
+    "categorie": "Patrimoine et culture",
+    "sources": [
+      {
+        "titre": "PHOTOS: An archbishop's knock heralds Notre Dame's reopening as world leaders look on",
+        "url": "https://www.pbs.org/newshour/world/photos-an-archbishops-knock-heralds-notre-dames-reopening-as-world-leaders-look-on",
+        "editeur": "PBS NewsHour (AP)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Cinq ans après, Notre-Dame de Paris rouvre ses portes",
+        "url": "https://www.paris.fr/pages/cinq-ans-apres-notre-dame-de-paris-s-apprete-a-rouvrir-ses-portes-29209",
+        "editeur": "Ville de Paris",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Inauguration du Grand Musée égyptien",
+    "resume": "Près des pyramides de Gizeh, le plus grand musée consacré à une seule civilisation est inauguré.",
+    "description": "Le 1er novembre 2025, l'Égypte inaugure officiellement le Grand Musée égyptien, près des pyramides de Gizeh, après deux décennies de travaux. Il présente pour la première fois l'ensemble du trésor de Toutânkhamon.",
+    "annee": 2025,
+    "dateEvenement": "2025-11-01",
+    "lieu": "Gizeh, Égypte",
+    "image": "/img/cartes/grand-egyptian-museum-2025.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Patrimoine et culture",
+    "sources": [
+      {
+        "titre": "Egypt unveils Grand Egyptian Museum dedicated to its ancient civilisation",
+        "url": "https://www.aljazeera.com/news/2025/11/1/egypt-unveils-grand-egyptian-museum-dedicated-to-its-ancient-civilisation",
+        "editeur": "Al Jazeera",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Grand Egyptian Museum",
+        "url": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
+        "editeur": "Wikipedia (Wikimedia Foundation)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Achèvement de la tour de Jésus-Christ de la Sagrada Família",
+    "resume": "La tour centrale de la basilique de Gaudí est achevée, 144 ans après le début du chantier.",
+    "description": "Le 20 février 2026, la pose du bras supérieur de la croix achève la tour de Jésus-Christ, la plus haute de la Sagrada Família de Barcelone, l'année du centenaire de la mort de Gaudí. D'autres tours et la façade de la Gloire restent à construire.",
+    "annee": 2026,
+    "dateEvenement": "2026-02-20",
+    "lieu": "Barcelone, Espagne",
+    "image": "/img/cartes/barcelona-carrer-de-provenca-view-se-on-tower-of-the-virgin-under-cons.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Patrimoine et culture",
+    "sources": [
+      {
+        "titre": "Central tower of Barcelona's Sagrada Família completed",
+        "url": "https://www.vaticannews.va/en/church/news/2026-02/basilica-sagrada-familia-cross-completed-tower-of-jesus-christ.html",
+        "editeur": "Vatican News",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Gaudí's Sagrada Família finally shakes off its 'incompletable' tag, as Pope prepares to inaugurate its tallest tower",
+        "url": "https://www.theartnewspaper.com/2026/06/04/gaudis-sagrada-familia-finally-shakes-off-its-incompletable-tag-as-pope-prepares-to-inaugurate-tallest-and-final-tower",
+        "editeur": "The Art Newspaper",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  }
+]
