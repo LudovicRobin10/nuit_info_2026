@@ -3,6 +3,7 @@
 namespace App\Service;
 
 use App\Entity\TokenWallet;
+use App\Entity\User;
 use App\Repository\TokenWalletRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -25,7 +26,7 @@ class TokenService
     {
         $user = $this->security->getUser();
         if ($user instanceof UserInterface) {
-            return $this->wallets->find($user->getUserIdentifier())?->getBalance() ?? 0;
+            return $this->wallets->findForUserIdentifier($user->getUserIdentifier())?->getBalance() ?? 0;
         }
 
         return $this->getSessionBalance();
@@ -65,7 +66,7 @@ class TokenService
 
         $user = $this->security->getUser();
         if ($user instanceof UserInterface) {
-            $wallet = $this->wallets->find($user->getUserIdentifier());
+            $wallet = $this->wallets->findForUserIdentifier($user->getUserIdentifier());
             if ($wallet === null) {
                 throw new \DomainException('Insufficient token balance.');
             }
@@ -89,15 +90,41 @@ class TokenService
 
     private function getOrCreateWallet(UserInterface $user): TokenWallet
     {
-        $identifier = $user->getUserIdentifier();
-        $wallet = $this->wallets->find($identifier);
-
-        if ($wallet === null) {
-            $wallet = new TokenWallet($identifier);
-            $this->entityManager->persist($wallet);
+        if (!$user instanceof User) {
+            throw new \LogicException('The authenticated user must be an App\Entity\User.');
         }
 
+        $wallet = $user->getTokenWallet() ?? $this->wallets->findForUserIdentifier($user->getUserIdentifier());
+
+        if ($wallet === null) {
+            $wallet = new TokenWallet();
+            $this->entityManager->persist($wallet);
+        }
+        $user->setTokenWallet($wallet);
+
         return $wallet;
+    }
+
+    public function transferSessionBalanceToUser(User $user): void
+    {
+        $session = $this->getSession();
+        $balance = $this->getSessionBalance();
+        if ($balance === 0) {
+            return;
+        }
+
+        $this->entityManager->wrapInTransaction(function () use ($user, $balance): void {
+            $wallet = $this->wallets->findForUpdate($user->getUserIdentifier()) ?? $user->getTokenWallet();
+            if ($wallet === null) {
+                $wallet = new TokenWallet();
+                $this->entityManager->persist($wallet);
+            }
+
+            $user->setTokenWallet($wallet);
+            $wallet->addTokens($balance);
+        });
+
+        $session->remove(self::SESSION_KEY);
     }
 
     private function getSessionBalance(): int

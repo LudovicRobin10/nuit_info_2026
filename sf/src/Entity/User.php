@@ -37,14 +37,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?string $pseudo = '';
 
-    #[ORM\Column]
+    #[ORM\Column(nullable: true)]
     private ?string $avatar = null;
 
     #[ORM\OneToOne(mappedBy: 'user', targetEntity: Collection::class, cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $collection;
 
     #[ORM\OneToOne(mappedBy: 'user', targetEntity: TokenWallet::class, cascade: ['persist', 'remove'], orphanRemoval: true)]
-    private Collection $tokenWallet;
+    private ?TokenWallet $tokenWallet = null;
 
     public function __construct(string $email)
     {
@@ -109,7 +109,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getPseudo(): ?string
     {
-        return $this->pseudo;
+        return $this->pseudo ?? $this->email;
     }
 
     public function setPseudo(?string $pseudo): void
@@ -132,13 +132,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->collection;
     }
 
-    public function getTokenWallet(): Collection
+    public function getTokenWallet(): ?TokenWallet
     {
         return $this->tokenWallet;
     }
 
-    public function setTokenWallet(Collection $tokenWallet): void
+    public function setTokenWallet(?TokenWallet $tokenWallet): void
     {
         $this->tokenWallet = $tokenWallet;
+        if ($tokenWallet !== null) {
+            $tokenWallet->setUser($this);
+        }
     }
 }

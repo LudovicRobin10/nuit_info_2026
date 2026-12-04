@@ -19,7 +19,7 @@ class CollectionServiceTest extends TestCase
     public function testBuyingCardDebitsWalletAddsCardAndRecordsPurchase(): void
     {
         [$user, $carte] = $this->createUserAndCard(7);
-        $wallet = new TokenWallet($user->getUserIdentifier());
+        $wallet = $this->createWallet($user);
         $wallet->addTokens(20);
         $wallets = $this->createMock(TokenWalletRepository::class);
         $wallets->expects(self::once())
@@ -52,7 +52,7 @@ class CollectionServiceTest extends TestCase
     public function testInsufficientBalanceDoesNotAddCardOrCreatePurchase(): void
     {
         [$user, $carte] = $this->createUserAndCard(7);
-        $wallet = new TokenWallet($user->getUserIdentifier());
+        $wallet = $this->createWallet($user);
         $wallet->addTokens(3);
         $wallets = $this->createStub(TokenWalletRepository::class);
         $wallets->method('findForUpdate')->willReturn($wallet);
@@ -82,7 +82,7 @@ class CollectionServiceTest extends TestCase
     {
         [$user, $carte] = $this->createUserAndCard(7);
         $user->getCollection()->addCarte($carte);
-        $wallet = new TokenWallet($user->getUserIdentifier());
+        $wallet = $this->createWallet($user);
         $wallet->addTokens(20);
         $wallets = $this->createStub(TokenWalletRepository::class);
         $wallets->method('findForUpdate')->willReturn($wallet);
@@ -128,5 +128,13 @@ class CollectionServiceTest extends TestCase
         $carte->setValeurJetons($price);
 
         return [$user, $carte];
+    }
+
+    private function createWallet(User $user): TokenWallet
+    {
+        $wallet = new TokenWallet();
+        $user->setTokenWallet($wallet);
+
+        return $wallet;
     }
 }
