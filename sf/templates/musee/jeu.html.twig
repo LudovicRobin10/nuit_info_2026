@@ -1,15 +1,43 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Casse-briques — Musée{% endblock %}
+{% block title %}Casse-briques — Choisissez une salle{% endblock %}
 
 {% block body %}
-<section class="page-sombre" style="text-align:center;">
-    <h1>Brisez l'oubli</h1>
-    <p class="m-text" style="margin-bottom:1rem;">Flèches, souris ou doigt pour déplacer la raquette.</p>
-    <canvas id="jeu" width="480" height="320" aria-label="Jeu de casse-briques"></canvas>
-    <p id="message" class="m-text" aria-live="polite" style="margin-top:1rem;min-height:1.5em;"></p>
-    <button class="m-btn" id="demarrer" style="margin:1rem auto;"><span class="m-btn__label">Jouer</span></button>
+<section class="hall-musee">
+    <div class="hall-musee__plafond"></div>
+    <div class="hall-musee__sol"></div>
+
+    <div class="hall-musee__contenu">
+        <h1 class="hall-musee__titre">Brisez le <em>brouillard</em> de l'oubli</h1>
+        <p class="hall-musee__desc">Chaque salle du musée est menacée. Cassez les briques pour révéler les inventions et sauver la mémoire de l'humanité.</p>
+
+        <div class="hall-musee__portes">
+            {% for salle in salles %}
+            <a class="porte-musee" href="{{ path('jeu_salle', {id: salle.id}) }}">
+                <div class="porte-musee__cadre">
+                    <div class="porte-musee__spot"></div>
+                    <div class="porte-musee__bois">
+                        <div class="porte-musee__panneau porte-musee__panneau--haut"></div>
+                        <div class="porte-musee__panneau porte-musee__panneau--bas"></div>
+                        <div class="porte-musee__poignee"></div>
+                    </div>
+                    {% if salle.id in sallesSauvees %}
+                        <span class="porte-musee__badge">Sauvée</span>
+                    {% endif %}
+                </div>
+                <div class="porte-musee__plaque">
+                    <span class="porte-musee__plaque-num">Salle {{ salle.id }}</span>
+                    <h2>{{ salle.nom }}</h2>
+                    <p>{{ salle.sousTitre }}</p>
+                    <span class="porte-musee__inventions">{{ salle.nbCartes }} invention{{ salle.nbCartes > 1 ? 's' : '' }} à sauver</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <p class="hall-musee__lien">
+            <a href="/galerie/viewer.html">Explorer la galerie 3D &rarr;</a>
+        </p>
+    </div>
 </section>
 {% endblock %}
-
-{% block scripts %}<script src="{{ asset('js/casse-briques.js') }}"></script>{% endblock %}

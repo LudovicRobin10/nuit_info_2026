@@ -464,6 +464,28 @@ function openArtworkSheet(idx) {
 		fields.append(row);
 	});
 	fields.hidden = !rows.length;
+
+	// Bouton "Sauver cette salle" vers le casse-briques
+	let playBtn = document.getElementById('ovg-sheet-play');
+	if (!playBtn) {
+		playBtn = document.createElement('a');
+		playBtn.id = 'ovg-sheet-play';
+		playBtn.textContent = '\u{1F3AE} Sauver cette salle — Casse-briques';
+		playBtn.style.cssText = 'display:block;margin:16px 0 8px;padding:12px 20px;background:#eab12f;color:#0a0e17;font-weight:700;font-size:0.9rem;text-align:center;text-decoration:none;border-radius:6px;letter-spacing:0.03em;transition:background 0.2s;';
+		playBtn.onmouseover = function() { this.style.background = '#f6d97c'; };
+		playBtn.onmouseout = function() { this.style.background = '#eab12f'; };
+		document.getElementById('ovg-sheet-body').appendChild(playBtn);
+	}
+	const salleMap = { 'salle1_2006_2016': 1, 'salle2_2017_2026': 2 };
+	const salleId = salleMap[current_gallery] || null;
+	if (salleId) {
+		const title = pose.meta.title || '';
+		playBtn.href = '/jeu/' + salleId + (title ? '?titre=' + encodeURIComponent(title) : '');
+		playBtn.hidden = false;
+	} else {
+		playBtn.hidden = true;
+	}
+
 	document.getElementById('ovg-sheet-body').scrollTop = 0;
 	document.body.classList.add('ovg-sheet-open');
 	if (audienceMode) {

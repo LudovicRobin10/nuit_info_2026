@@ -16,7 +16,7 @@ final class Version20261203211438 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('CREATE TABLE token_wallet (owner_identifier VARCHAR(255) NOT NULL, balance INT NOT NULL, PRIMARY KEY(owner_identifier), CONSTRAINT chk_token_wallet_balance CHECK (balance >= 0))');
+        $this->addSql('CREATE TABLE token_wallet (owner_identifier VARCHAR(255) NOT NULL, balance INT NOT NULL DEFAULT 0, PRIMARY KEY(owner_identifier), CONSTRAINT chk_token_wallet_balance CHECK (balance >= 0))');
     }
 
     public function down(Schema $schema): void

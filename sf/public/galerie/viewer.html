@@ -793,6 +793,20 @@
             info.appendChild(countEl);
 
             card.appendChild(info);
+
+            // Bouton casse-briques
+            var salleMap = { 'salle1_2006_2016': 1, 'salle2_2017_2026': 2 };
+            if (salleMap[galleryName]) {
+                var playLink = document.createElement('a');
+                playLink.href = '/jeu/' + salleMap[galleryName];
+                playLink.textContent = '🎮 Sauver cette salle';
+                playLink.style.cssText = 'display:block;margin:0 14px 14px;padding:10px;background:#eab12f;color:#0a0e17;font-weight:700;font-size:0.8rem;text-align:center;text-decoration:none;border-radius:6px;transition:background 0.2s;';
+                playLink.onmouseover = function() { this.style.background = '#f6d97c'; };
+                playLink.onmouseout = function() { this.style.background = '#eab12f'; };
+                playLink.onclick = function(e) { e.stopPropagation(); };
+                card.appendChild(playLink);
+            }
+
             grid.appendChild(card);
         }
     }

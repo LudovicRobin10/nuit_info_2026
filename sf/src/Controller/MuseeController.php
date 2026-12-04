@@ -40,9 +40,4 @@ class MuseeController extends AbstractController
         return $this->render('musee/casino.html.twig');
     }
 
-    #[Route('/jeu', name: 'jeu')]
-    public function jeu(): Response
-    {
-        return $this->render('musee/jeu.html.twig');
-    }
 }

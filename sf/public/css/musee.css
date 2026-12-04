@@ -584,17 +584,6 @@ select:hover, select:focus { border-color: var(--or); }
     letter-spacing: .05em;
 }
 
-/* --- Canvas / Jeu --- */
-canvas {
-    display: block;
-    width: 100%;
-    max-width: 640px;
-    margin: 1.5rem auto;
-    background: var(--carte);
-    border: 1px solid var(--bord);
-    touch-action: none;
-}
-
 /* --- Stats row (Ciao-style) --- */
 .stats-row {
     display: grid;
