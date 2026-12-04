@@ -1,0 +1,17 @@
+{# Gabarit générique : fiches sans champ de nature #}
+{% if p.fonctionnalites %}
+<section id="caracteristiques" class="cam-bloc" aria-labelledby="t-carac">
+    <h2 id="t-carac">Caractéristiques</h2>
+    <div class="cam-fonctions">
+        {% for f in p.fonctionnalites %}
+        <details class="cam-details" data-ouvrir-expert {% if loop.first %}open{% endif %}>
+            <summary>{{ f.titre }}</summary>
+            {% for para in f.texte|split("\n\n") %}<p>{{ para|nl2br }}</p>{% endfor %}
+        </details>
+        {% endfor %}
+    </div>
+    {% set comp = (p.modeles|first).composition ?? null %}
+    {% if comp %}<p><strong>Composition :</strong> {{ comp }}</p>{% endif %}
+    {% if p.sports %}<ul class="cam-puces">{% for s in p.sports %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+</section>
+{% endif %}

@@ -1,0 +1,65 @@
+{# Gabarit « textile » (chaussettes) : résistance, terrain, composition, impact carbone #}
+{% set renforts = p.structuration['zones renforcées'] ?? [] %}
+
+<section id="resistance" class="cam-bloc" aria-labelledby="t-resistance">
+    <h2 id="t-resistance">Résistance &amp; confort</h2>
+    <div class="cam-cartes">
+        {% if renforts %}
+        <div class="cam-carte">
+            <h3 class="cam-h3">Zones renforcées</h3>
+            <ul class="cam-puces">{% for r in renforts %}<li>{{ r|replace({'renforts ': ''})|capitalize }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        {% for f in p.fonctionnalites %}
+        <div class="cam-carte">
+            <h3 class="cam-h3">{{ f.titre }}</h3>
+            <p>{{ f.texte|nl2br }}</p>
+        </div>
+        {% endfor %}
+        {% set comp = (p.modeles|first).composition ?? null %}
+        {% if comp %}
+        <div class="cam-carte">
+            <h3 class="cam-h3">Composition</h3>
+            <p>{{ comp|replace({'Chaussettes: ': ''}) }}</p>
+        </div>
+        {% endif %}
+    </div>
+    <dl class="cam-specs pour-expert">
+        {% for k, v in p.structuration %}{% if k != 'niveau de pratique' %}<div><dt>{{ k|capitalize }}</dt><dd>{{ v|map(x => x|trim)|join(', ') }}</dd></div>{% endif %}{% endfor %}
+    </dl>
+</section>
+
+<section id="terrain" class="cam-bloc" aria-labelledby="t-terrain">
+    <h2 id="t-terrain">Sur le terrain</h2>
+    {% set intensite = p.structuration['intensité'] ?? [] %}
+    {% if intensite or p.niveaux %}
+    <p class="cam-lead">
+        {% if p.niveaux %}Niveau : <strong>{{ p.niveaux|join(', ') }}</strong>{% endif %}
+        {% if intensite %} · Intensité : <strong>{{ intensite|join(', ') }}</strong>{% endif %}
+    </p>
+    {% endif %}
+    {% if p.sports %}
+    <h3 class="cam-h3">Sports indiqués par la fiche ({{ p.sports|length }})</h3>
+    <ul class="cam-puces">{% for s in p.sports %}<li>{{ s }}</li>{% endfor %}</ul>
+    {% endif %}
+</section>
+
+{% if p.impact %}
+<section id="impact" class="cam-bloc" aria-labelledby="t-impact">
+    <h2 id="t-impact">Impact carbone</h2>
+    <p class="cam-chiffre">{{ p.impact.total|number_format(2, ',', ' ') }} <span>kg CO₂e</span></p>
+    <p class="cam-aide">Total indiqué par la fiche pour l'article. Détail par poste :</p>
+    <ul class="cam-barres">
+        {% for poste in p.impact.postes %}
+        <li>
+            <span class="cam-barres__label">{{ poste.label }}</span>
+            <span class="cam-barres__piste" aria-hidden="true"><span style="width: {{ poste.pct }}%;"></span></span>
+            <span class="cam-barres__val">{{ poste.valeur|number_format(3, ',', ' ') }} kg</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% if (p.impact.somme - p.impact.total)|abs > 0.01 %}
+    <p class="cam-aide">Note : la somme des postes fournis ({{ p.impact.somme|number_format(2, ',', ' ') }} kg) ne correspond pas au total ; nous affichons les valeurs telles quelles.</p>
+    {% endif %}
+</section>
+{% endif %}

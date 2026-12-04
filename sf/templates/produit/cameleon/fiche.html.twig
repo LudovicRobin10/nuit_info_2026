@@ -1,0 +1,338 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ p.nom }} — Salle Sport — Musée 2046{% endblock %}
+
+{% macro prix(v) %}{{ v is null ? '—' : v|number_format(2, ',', ' ') ~ ' €' }}{% endmacro %}
+{% import _self as m %}
+
+{% block body %}
+{% set modele = p.modeles|filter(mo => mo.disponible)|first|default(p.modeles|first) %}
+{% set sku = modele ? modele.skus|filter(s => s.enLigne or s.magasins > 0)|first|default(modele.skus|first) : null %}
+{% set expertDefaut = p.profilDefaut == 'expert' %}
+
+<article class="cam cam--{{ p.gabarit }}" id="cameleon"
+         data-gabarit="{{ p.gabarit }}" data-profil="{{ p.profilDefaut }}" data-profil-defaut="{{ p.profilDefaut }}"
+         aria-labelledby="cam-titre">
+
+    {# ───────── Cartel d'exposition ───────── #}
+    <header class="cam-hero">
+        <nav class="cam-fil m-text-2" aria-label="Fil d'Ariane">
+            <ol>
+                <li><a href="{{ path('accueil') }}">Musée</a></li>
+                <li><a href="{{ path('salle_sport') }}">Salle Sport</a></li>
+                <li aria-current="page">Objet {{ numero }} / {{ total }}</li>
+            </ol>
+        </nav>
+
+        <div class="cam-hero__grille">
+            <div class="cam-galeries">
+                {% for mo in p.modeles %}
+                <figure class="cam-galerie" data-modele="{{ mo.id }}" {% if mo.id != modele.id %}hidden{% endif %}>
+                    {% set imgs = mo.images|slice(0, 8) %}
+                    {% if imgs is empty %}
+                    <div class="cam-galerie__vide">Pas de photo dans la fiche</div>
+                    {% else %}
+                    <img class="cam-galerie__principale" src="{{ imgs|first }}" alt="{{ mo.nom ?: p.nom }}, vue 1 sur {{ imgs|length }}" width="800" height="800" {% if mo.id == modele.id %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+                    {% if imgs|length > 1 %}
+                    <div class="cam-galerie__vignettes" role="group" aria-label="Autres vues">
+                        {% for img in imgs %}
+                        <button type="button" class="cam-vignette" data-src="{{ img }}" data-alt="{{ mo.nom ?: p.nom }}, vue {{ loop.index }} sur {{ imgs|length }}" aria-label="Vue {{ loop.index }} sur {{ imgs|length }}" {% if loop.first %}aria-current="true"{% endif %}>
+                            <img src="{{ img }}" alt="" loading="lazy" width="64" height="64">
+                        </button>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% endif %}
+                    <figcaption class="visually-hidden">{{ mo.couleur }}</figcaption>
+                </figure>
+                {% endfor %}
+            </div>
+
+            <div class="cam-cartel">
+                <p class="cam-cartel__kicker m-text-2">Les objets de la réussite du sport pour tous</p>
+                <h1 id="cam-titre" class="cam-cartel__titre">{{ p.nom }}</h1>
+                <p class="cam-cartel__gabarit m-text-2">
+                    Gabarit {{ {'textile': 'textile', 'mobilite': 'mobilité', 'generique': 'simplifié'}[p.gabarit] }}{% if p.natureGroupe %}, choisi d'après la nature « {{ p.natureGroupe }} »{% endif %}
+                </p>
+
+                <dl class="cam-cartel__infos">
+                    {% if p.marque %}<div><dt>Marque</dt><dd>{{ p.marque }}</dd></div>{% endif %}
+                    {% if p.nature %}<div><dt>Objet</dt><dd>{{ p.nature }}</dd></div>{% endif %}
+                    {% if p.niveaux %}<div><dt>Niveau de pratique</dt><dd>{{ p.niveaux|join(', ') }}</dd></div>{% endif %}
+                    {% if p.genres %}<div><dt>Pour</dt><dd>{{ p.genres|join(', ') }}</dd></div>{% endif %}
+                    {% if p.avis %}
+                    <div><dt>Avis clients</dt>
+                        <dd><span class="cam-etoiles" aria-hidden="true" style="--note: {{ p.avis.notation }};">★★★★★</span>
+                            {{ p.avis.notation|number_format(1, ',') }} / 5 <span class="cam-discret">({{ p.avis.count|number_format(0, ',', ' ') }} avis)</span></dd>
+                    </div>
+                    {% endif %}
+                </dl>
+
+                <p class="cam-prix" aria-live="polite">
+                    <span class="cam-prix__valeur" data-prix-affiche>{{ m.prix(sku.prix ?? null) }}</span>
+                    {% if sku and sku.ancienPrix %}
+                    <s class="cam-prix__ancien"><span class="visually-hidden">au lieu de </span>{{ m.prix(sku.ancienPrix) }}</s>
+                    {% endif %}
+                    {% if p.gabarit == 'textile' and sku and sku.prixUnitaire %}
+                    <span class="cam-prix__unite">{{ p.conditionnement ?: 'lot' }} · soit <span data-prix-unitaire>{{ m.prix(sku.prixUnitaire) }}</span> la paire</span>
+                    {% endif %}
+                </p>
+                {% if sku and sku.messages %}<p class="cam-badge">{{ sku.messages|join(' · ') }}</p>{% endif %}
+            </div>
+        </div>
+    </header>
+
+    {# ───────── Barre « confort de lecture » ───────── #}
+    <div class="cam-outils" role="region" aria-label="Adapter la fiche">
+        <div class="cam-outils__ligne">
+            <fieldset class="cam-segment">
+                <legend>Discours</legend>
+                <label><input type="radio" name="cam-profil" value="debutant" {% if not expertDefaut %}checked{% endif %}><span>Débutant</span></label>
+                <label><input type="radio" name="cam-profil" value="expert" {% if expertDefaut %}checked{% endif %}><span>Expert</span></label>
+            </fieldset>
+            <button type="button" class="cam-outil" data-bascule="epure" aria-pressed="false">Lecture épurée</button>
+            <div class="cam-groupe" role="group" aria-label="Taille du texte">
+                <button type="button" class="cam-outil" data-texte="-1" aria-label="Réduire le texte">A−</button>
+                <output class="cam-outil__val" data-texte-val aria-live="polite">100 %</output>
+                <button type="button" class="cam-outil" data-texte="1" aria-label="Agrandir le texte">A+</button>
+            </div>
+            <button type="button" class="cam-outil" data-bascule="lisible" aria-pressed="false">Police lisible</button>
+            <button type="button" class="cam-outil" data-bascule="contraste" aria-pressed="false">Contraste renforcé</button>
+            <div class="cam-groupe" role="group" aria-label="Synthèse audio">
+                <button type="button" class="cam-outil" data-audio="lire">▶ Écouter le résumé</button>
+                <button type="button" class="cam-outil" data-audio="stop" disabled>■ Stop</button>
+                <label class="cam-outil cam-outil--select">Vitesse
+                    <select data-audio-vitesse>
+                        <option value="0.8">lente</option>
+                        <option value="1" selected>normale</option>
+                        <option value="1.25">rapide</option>
+                    </select>
+                </label>
+            </div>
+        </div>
+        <p class="cam-outils__note m-text-2">
+            Profil proposé d'après le niveau de pratique de la fiche ({{ p.niveaux ? p.niveaux|join(', ') : 'non renseigné' }}) · règle locale, sans IA.
+        </p>
+        <p class="visually-hidden" role="status" data-annonce></p>
+    </div>
+
+    <nav class="cam-sommaire" aria-label="Sur cette fiche">
+        <ul class="m-text-2">
+            <li><a href="#essentiel">L'essentiel</a></li>
+            <li><a href="#choisir">Choisir</a></li>
+            {% if p.gabarit == 'mobilite' %}
+            <li><a href="#cotes">Géométrie</a></li>
+            <li><a href="#composants">Composants</a></li>
+            <li><a href="#terrain">Terrain</a></li>
+            <li><a href="#accessoires">Accessoires</a></li>
+            {% elseif p.gabarit == 'textile' %}
+            <li><a href="#resistance">Résistance</a></li>
+            <li><a href="#terrain">Terrain</a></li>
+            {% if p.impact %}<li><a href="#impact">Impact carbone</a></li>{% endif %}
+            {% endif %}
+            <li><a href="#durer">Faire durer</a></li>
+        </ul>
+    </nav>
+
+    <div class="cam-corps">
+
+        {# ───────── L'essentiel ───────── #}
+        <section id="essentiel" class="cam-bloc" aria-labelledby="t-essentiel">
+            <h2 id="t-essentiel">L'essentiel</h2>
+            {% if p.concuPour %}
+            <p class="cam-concu"><strong>Conçu pour :</strong> {{ p.concuPour }}</p>
+            {% endif %}
+            <div class="pour-debutant">
+                {% for para in p.accroche|split("\n")|filter(l => l|trim) %}<p class="cam-lead">{{ para }}</p>{% endfor %}
+            </div>
+            {% if p.description|striptags|trim|lower != p.concuPour|trim|lower %}<div class="pour-expert cam-description">{{ p.description|striptags('<p><br><strong><em><ul><li>')|raw }}</div>{% endif %}
+
+            {% if p.benefices %}
+            <h3 class="cam-h3">Ce que l'objet vous apporte</h3>
+            <ul class="cam-benefices">
+                {% for b in p.benefices %}
+                <li><strong>{{ b.label|capitalize }}</strong><span>{{ b.valeur }}</span></li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </section>
+
+        {# ───────── Choisir (couleur, taille, prix, disponibilité) ───────── #}
+        <section id="choisir" class="cam-bloc" aria-labelledby="t-choisir">
+            <h2 id="t-choisir">Choisir {{ p.gabarit == 'textile' ? 'son lot' : (p.gabarit == 'mobilite' ? 'sa taille de cadre' : '') }}</h2>
+
+            {% if p.modeles|length > 1 %}
+            <fieldset class="cam-couleurs">
+                <legend>Coloris</legend>
+                {% for mo in p.modeles %}
+                <label class="cam-couleur{% if not mo.disponible %} cam-couleur--indispo{% endif %}">
+                    <input type="radio" name="cam-modele" value="{{ mo.id }}" {% if mo.id == modele.id %}checked{% endif %}>
+                    <span class="cam-couleur__pastille" style="background: {{ mo.hexa }};" aria-hidden="true"></span>
+                    <span>{{ mo.couleur }}{% if not mo.disponible %} <em>(indisponible)</em>{% endif %}</span>
+                </label>
+                {% endfor %}
+            </fieldset>
+            {% elseif modele %}
+            <p><strong>Coloris :</strong> {{ modele.couleur }}</p>
+            {% endif %}
+
+            {# Guide des tailles intelligent #}
+            {% if p.gabarit == 'mobilite' and p.guideTailles.plages %}
+            <form class="cam-guide" data-guide="velo" data-plages="{{ p.guideTailles.plages|json_encode }}" novalidate>
+                <h3 class="cam-h3">Guide des tailles</h3>
+                <label for="g-taille">Votre taille (cm)</label>
+                <div class="cam-guide__ligne">
+                    <input id="g-taille" name="taille" type="number" inputmode="numeric" min="120" max="220" autocomplete="off" aria-describedby="g-taille-aide">
+                    <button type="submit" class="cam-btn">Trouver ma taille</button>
+                </div>
+                <p id="g-taille-aide" class="cam-aide">Plages issues de la fiche : {% for pl in p.guideTailles.plages %}{{ pl.taille }} {{ pl.min }}–{{ pl.max }} cm{{ not loop.last ? ' · ' }}{% endfor %}.</p>
+                <div class="cam-guide__resultat" role="status" aria-live="polite" data-guide-resultat></div>
+                <template data-conseil>{{ p.guideTailles.conseils|join(' ') }}</template>
+            </form>
+            {% elseif p.gabarit == 'textile' %}
+            <form class="cam-guide" data-guide="pointure" novalidate>
+                <h3 class="cam-h3">Guide des tailles</h3>
+                <label for="g-pointure">Votre pointure</label>
+                <div class="cam-guide__ligne">
+                    <input id="g-pointure" name="pointure" type="number" inputmode="numeric" min="20" max="55" autocomplete="off">
+                    <button type="submit" class="cam-btn">Trouver ma taille</button>
+                </div>
+                <div class="cam-guide__resultat" role="status" aria-live="polite" data-guide-resultat></div>
+            </form>
+            {% endif %}
+
+            {% for mo in p.modeles %}
+            <fieldset class="cam-tailles" data-modele="{{ mo.id }}" {% if mo.id != modele.id %}hidden disabled{% endif %}>
+                <legend>Taille{% if p.modeles|length > 1 %} — {{ mo.couleur }}{% endif %}</legend>
+                <div class="cam-tailles__grille">
+                    {% for s in mo.skus %}
+                    {% set dispo = s.enLigne or s.magasins > 0 %}{% set premier = mo.skus|filter(x => x.enLigne or x.magasins > 0)|first %}
+                    <label class="cam-taille{% if not dispo %} cam-taille--indispo{% endif %}">
+                        <input type="radio" name="cam-taille-{{ mo.id }}" value="{{ s.taille }}"
+                               data-prix="{{ s.prix }}" data-ancien="{{ s.ancienPrix }}" data-quantite="{{ s.quantite }}" data-unitaire="{{ s.prixUnitaire }}"
+                               {% if not dispo %}disabled{% endif %} {% if premier and premier.taille == s.taille %}checked{% endif %}>
+                        <span class="cam-taille__nom">{{ s.taille }}</span>
+                        <span class="cam-taille__dispo">
+                            {% if not dispo %}Indisponible{% else %}{{ s.enLigne ? 'En ligne' : 'Hors ligne' }}{% if s.magasins %} · {{ s.magasins }} magasin{{ s.magasins > 1 ? 's' }}{% endif %}{% endif %}
+                        </span>
+                    </label>
+                    {% endfor %}
+                </div>
+                {% set d = (mo.skus|first).delais %}
+                {% if d %}
+                <p class="cam-aide">{% for l in d %}{{ l.type }} en {{ l.heures }} h{{ l.cout is not null ? ' (' ~ (l.cout == 0 ? 'gratuit' : m.prix(l.cout)) ~ ')' }}{{ not loop.last ? ' · ' }}{% endfor %}</p>
+                {% endif %}
+            </fieldset>
+            {% endfor %}
+
+            {% if p.gabarit == 'textile' and sku and sku.quantite %}
+            <div class="cam-lots" data-lots>
+                <h3 class="cam-h3">Combien de lots ?</h3>
+                <div class="cam-lots__ligne">
+                    <button type="button" class="cam-btn cam-btn--carre" data-lots-pas="-1" aria-label="Un lot de moins">−</button>
+                    <label class="visually-hidden" for="nb-lots">Nombre de lots</label>
+                    <input id="nb-lots" type="number" min="1" max="20" value="1" inputmode="numeric">
+                    <button type="button" class="cam-btn cam-btn--carre" data-lots-pas="1" aria-label="Un lot de plus">+</button>
+                </div>
+                <p role="status" aria-live="polite" data-lots-resultat></p>
+                <p class="cam-aide">Calcul fait avec le prix et le nombre de paires du lot indiqués dans la fiche, sans remise ajoutée.</p>
+            </div>
+            {% endif %}
+
+            {% if p.gabarit == 'mobilite' and sku and sku.finRemise %}
+            <p class="cam-aide">Prix barré valable jusqu'au {{ sku.finRemise|date('d/m/Y') }} (date de la fiche).</p>
+            {% endif %}
+        </section>
+
+        {% if p.gabarit == 'mobilite' %}
+            {% include 'produit/cameleon/_mobilite.html.twig' %}
+        {% elseif p.gabarit == 'textile' %}
+            {% include 'produit/cameleon/_textile.html.twig' %}
+        {% else %}
+            {% include 'produit/cameleon/_generique.html.twig' %}
+        {% endif %}
+
+        {# ───────── Faire durer : garantie, réparabilité, entretien ───────── #}
+        <section id="durer" class="cam-bloc" aria-labelledby="t-durer">
+            <h2 id="t-durer">Faire durer l'objet <span class="cam-sous">seconde vie &amp; réparabilité</span></h2>
+            <div class="cam-cartes">
+                {% if p.garantieAns or p.garantieDetail %}
+                <div class="cam-carte">
+                    <h3 class="cam-h3">Garantie</h3>
+                    {% if p.garantieAns %}<p class="cam-chiffre">{{ p.garantieAns }} an{{ p.garantieAns > 1 ? 's' }}</p>{% endif %}
+                    {% if p.garantieDetail %}<p>{{ p.garantieDetail }}</p>{% endif %}
+                </div>
+                {% endif %}
+                {% if p.piecesDetachees or p.notice %}
+                <div class="cam-carte">
+                    <h3 class="cam-h3">Réparer</h3>
+                    {% if p.piecesDetachees %}<p>La fiche référence un catalogue de <strong>pièces détachées</strong> pour ce modèle.</p>{% endif %}
+                    {% if p.notice %}<p><a class="cam-lien" href="{{ p.notice }}" target="_blank" rel="noopener">Notice d'utilisation (PDF, nouvel onglet)</a></p>{% endif %}
+                </div>
+                {% endif %}
+                {% if p.entretien or p.symboles or p.conseilEntretien %}
+                <div class="cam-carte">
+                    <h3 class="cam-h3">Entretenir</h3>
+                    <ul class="cam-liste">
+                        {% for e in p.entretien %}<li>{{ e }}</li>{% endfor %}
+                        {% for s in p.symboles %}<li class="pour-expert">{{ s }}</li>{% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                {% if p.conseilStockage %}
+                <div class="cam-carte">
+                    <h3 class="cam-h3">Ranger</h3>
+                    <ul class="cam-liste">{% for l in p.conseilStockage %}<li>{{ l }}</li>{% endfor %}</ul>
+                </div>
+                {% endif %}
+            </div>
+            {% if p.testsLabo %}
+            <details class="cam-details">
+                <summary>Comment l'objet a été testé</summary>
+                {% for l in p.testsLabo %}<p>{{ l }}</p>{% endfor %}
+            </details>
+            {% endif %}
+        </section>
+
+        {# ───────── Suggestions de la salle (règle locale : sport commun) ───────── #}
+        {% if suggestions %}
+        <section id="aussi" class="cam-bloc cam-zone-secondaire" aria-labelledby="t-aussi">
+            <h2 id="t-aussi">Dans la même salle</h2>
+            <p class="cam-aide">Suggestion du musée : objets exposés qui partagent un sport avec celui-ci.</p>
+            <ul class="cam-suggestions">
+                {% for s in suggestions %}
+                <li>
+                    <a href="{{ path('produit_cameleon', {slug: s.slug}) }}">
+                        {% if s.image %}<img src="{{ s.image }}" alt="" loading="lazy" width="96" height="96">{% endif %}
+                        <span><strong>{{ s.nom }}</strong><br><span class="cam-discret">{{ s.sport }} · {{ m.prix(s.prix) }}</span></span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <footer class="cam-provenance">
+            <p>
+                {% if p.officielle %}Source : fiche produit Decathlon fournie pour le défi (<code>data/{{ p.slug }}.json</code>{% if p.misAJour %}, mise à jour du {{ p.misAJour|date('d/m/Y') }}{% endif %}).
+                {% else %}Fiche sans champ « nature » : gabarit simplifié (<code>data/{{ p.slug }}.json</code>).{% endif %}
+                Les textes marqués « règle locale » ou « suggestion » sont produits par le site, sans IA.
+            </p>
+            <nav class="cam-voisins" aria-label="Objets voisins">
+                <a class="m-link" href="{{ path('produit_cameleon', {slug: precedent}) }}" rel="prev">← Objet précédent</a>
+                <a class="m-link" href="{{ path('salle_sport') }}">Retour à la Salle Sport</a>
+                <a class="m-link" href="{{ path('produit_cameleon', {slug: suivant}) }}" rel="next">Objet suivant →</a>
+            </nav>
+        </footer>
+    </div>
+
+    {# Textes pour la synthèse vocale, composés à partir de la fiche #}
+    <template data-audio-texte="debutant">{{ p.nom }}. {{ m.prix(sku.prix ?? null) }}. {% if p.concuPour %}Conçu pour {{ p.concuPour }}. {% endif %}{{ p.accroche|replace({"\n": ' '}) }} {% for b in p.benefices %}{{ b.label }} : {{ b.valeur }}. {% endfor %}{% if p.garantieAns %}Garantie {{ p.garantieAns }} an{{ p.garantieAns > 1 ? 's' }}. {% endif %}</template>
+    <template data-audio-texte="expert">{{ p.nom }}. {{ m.prix(sku.prix ?? null) }}. {{ p.description|striptags|replace({"\n": ' '}) }} {% for b in p.benefices %}{{ b.label }} : {{ b.valeur }}. {% endfor %}{% if p.restriction %}{{ p.restriction }}. {% endif %}{% if p.garantieAns %}Garantie {{ p.garantieAns }} an{{ p.garantieAns > 1 ? 's' }}. {% endif %}{{ p.garantieDetail }}</template>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="{{ asset('css/cameleon.css') }}">
+<script src="{{ asset('js/cameleon.js') }}" defer></script>
+{% endblock %}

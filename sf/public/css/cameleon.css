@@ -1,0 +1,256 @@
+/* ── Fiche produit caméléon — Salle Sport (défi Decathlon) ──
+   Reprend la palette du musée (--color-*) ; contrastes vérifiés : texte foncé (#0d1f2b) sur fond clair,
+   texte clair (#f8f4ee) sur fond foncé, le jaune (#eab12f) n'est utilisé comme texte que sur fond foncé. */
+
+.cam {
+    --cam-echelle: 1;
+    --cam-fond: var(--color-3);
+    --cam-texte: var(--color-1);
+    --cam-doux: #3d4f5a;          /* 8,4:1 sur --color-3 */
+    --cam-trait: #c5bba9;
+    --cam-carte: #fff;
+    --cam-accent: #0b5c74;        /* 7,1:1 sur blanc, pour liens et sélections */
+    --cam-mesure: 72ch;
+    background: var(--cam-fond);
+    color: var(--cam-texte);
+}
+.cam .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ── Cartel / en-tête ── */
+.cam-hero {
+    background: var(--color-1);
+    color: var(--color-3);
+    padding: calc(88px + 1.5rem) var(--space-1) clamp(2rem, 5vw, 4rem);
+}
+.cam-fil ol { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0 0 1.5rem; }
+.cam-fil li + li::before { content: '/'; margin-right: .4rem; opacity: .6; }
+.cam-fil a { color: var(--color-3); }
+.cam-fil [aria-current] { color: var(--color-4); }
+.cam-hero__grille {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start;
+}
+.cam-galerie { margin: 0; }
+.cam-galerie__principale { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; display: block; }
+.cam-galerie__vide { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--color-6); }
+.cam-galerie__vignettes { display: flex; gap: .5rem; margin-top: .75rem; overflow-x: auto; padding: 4px; }
+.cam-vignette { flex: 0 0 auto; width: 64px; height: 64px; padding: 2px; background: #fff; border: 2px solid transparent; cursor: pointer; }
+.cam-vignette img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cam-vignette[aria-current="true"] { border-color: var(--color-4); }
+.cam-cartel { border-left: 3px solid var(--color-4); padding-left: clamp(16px, 2.5vw, 32px); }
+.cam-cartel__kicker { color: var(--color-4); margin: 0 0 .75rem; }
+.cam-cartel__titre { font-family: var(--font-1); font-weight: 900; font-size: clamp(1.7rem, 3.2vw, 2.8rem); line-height: 1.08; margin: 0 0 .5rem; }
+.cam-cartel__gabarit { opacity: .85; margin: 0 0 1.5rem; }
+.cam-cartel__infos { display: grid; gap: .6rem; margin: 0 0 1.5rem; }
+.cam-cartel__infos div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; border-bottom: 1px solid color-mix(in srgb, var(--color-3) 18%, transparent); padding-bottom: .5rem; }
+.cam-cartel__infos dt { font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
+.cam-cartel__infos dd { margin: 0; }
+.cam-etoiles { --pct: calc(var(--note) / 5 * 100%); background: linear-gradient(90deg, var(--color-4) var(--pct), color-mix(in srgb, var(--color-3) 30%, transparent) var(--pct)); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .1em; }
+.cam-hero .cam-discret { color: inherit; opacity: .85; }
+.cam-prix { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin: 0; }
+.cam-prix__valeur { font-family: var(--font-1); font-weight: 900; font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--color-4); }
+.cam-prix__ancien { opacity: .8; }
+.cam-prix__unite { width: 100%; font-size: .95rem; }
+.cam-badge { display: inline-block; margin: .75rem 0 0; padding: .25rem .7rem; background: var(--color-4); color: var(--color-1); font-weight: 700; font-size: .85rem; }
+
+/* ── Barre d'outils ── */
+.cam-outils {
+    position: sticky; top: 64px; z-index: 50;
+    background: var(--color-7); color: var(--color-3);
+    padding: .6rem var(--space-1);
+    border-bottom: 3px solid var(--color-4);
+}
+.cam-outils__ligne { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.cam-outils__note { max-width: 1200px; margin: .4rem auto 0; opacity: .85; font-size: .7rem; }
+.cam-segment { display: flex; border: 1px solid var(--color-6); padding: 0; margin: 0; }
+.cam-segment legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cam-segment label { position: relative; }
+.cam-segment input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.cam-segment span { display: block; padding: .45rem .9rem; font-size: .8125rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.cam-segment input:checked + span { background: var(--color-4); color: var(--color-1); }
+.cam-segment input:focus-visible + span { outline: 3px solid var(--color-3); outline-offset: -3px; }
+.cam-groupe { display: inline-flex; align-items: center; gap: .25rem; }
+.cam-outil {
+    display: inline-flex; align-items: center; gap: .35rem; min-height: 40px;
+    padding: .4rem .8rem; border: 1px solid var(--color-6); background: transparent; color: var(--color-3);
+    font: 600 .8125rem/1 var(--font-2); letter-spacing: .04em; cursor: pointer;
+}
+.cam-outil:hover { border-color: var(--color-4); }
+.cam-outil[aria-pressed="true"] { background: var(--color-4); color: var(--color-1); border-color: var(--color-4); }
+.cam-outil:disabled { opacity: .55; cursor: not-allowed; }
+.cam-outil__val { min-width: 3.5em; text-align: center; font-size: .8125rem; }
+.cam-outil--select select { background: var(--color-1); color: var(--color-3); border: 1px solid var(--color-6); padding: .2rem; font: inherit; }
+.cam-outils :focus-visible { outline: 3px solid var(--color-4); outline-offset: 2px; }
+
+/* ── Sommaire ── */
+.cam-sommaire { max-width: 1200px; margin: 0 auto; padding: 1rem var(--space-1) 0; }
+.cam-sommaire ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; margin: 0; }
+.cam-sommaire a { color: var(--cam-accent); font-weight: 700; }
+
+/* ── Corps ── */
+.cam-corps { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-1) var(--space-2); font-size: calc(1.0625rem * var(--cam-echelle)); line-height: 1.6; }
+.cam-bloc { padding: clamp(2rem, 5vw, 3.5rem) 0; border-bottom: 1px solid var(--cam-trait); scroll-margin-top: 150px; }
+.cam-bloc h2 { font-family: var(--font-1); font-weight: 900; font-size: 2.1em; line-height: 1.1; margin: 0 0 1.25rem; }
+.cam-sous { display: block; font: 600 .4em/1.4 var(--font-2); letter-spacing: .1em; text-transform: uppercase; color: var(--cam-doux); margin-top: .4rem; }
+.cam-h3 { font-family: var(--font-1); font-weight: 700; font-size: 1.2em; margin: 1.5rem 0 .6rem; }
+.cam-carte > .cam-h3:first-child, .cam-accessoires .cam-h3 { margin-top: 0; }
+.cam-lead { font-size: 1.2em; max-width: var(--cam-mesure); }
+.cam-concu { max-width: var(--cam-mesure); padding: .75rem 1rem; background: var(--color-5); border-left: 4px solid var(--color-1); }
+.cam-description { max-width: var(--cam-mesure); }
+.cam-aide { color: var(--cam-doux); font-size: .9em; max-width: var(--cam-mesure); }
+.cam-discret { color: var(--cam-doux); font-size: .9em; }
+.cam a:not(.m-link):not(.cam-outil) { color: var(--cam-accent); }
+.cam-hero a { color: var(--color-3) !important; }
+.cam-lien { font-weight: 700; }
+.cam-chiffre { font-family: var(--font-1); font-weight: 900; font-size: 2.2em; line-height: 1; margin: .2rem 0 .6rem; }
+.cam-chiffre span { font-size: .45em; font-weight: 700; }
+
+.cam-benefices { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+.cam-benefices li { background: var(--cam-carte); border-top: 4px solid var(--color-4); padding: 1rem; display: grid; gap: .3rem; }
+
+.cam-cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.cam-carte { background: var(--cam-carte); padding: 1.25rem; border: 1px solid var(--cam-trait); margin: 0; }
+.cam-liste { margin: 0; padding-left: 1.2em; }
+.cam-puces { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.cam-puces li { padding: .25rem .7rem; border: 1px solid var(--color-1); border-radius: 99px; font-size: .9em; }
+.cam-specs { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0 1.5rem; margin: 1rem 0 0; }
+.cam-specs div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--cam-trait); }
+.cam-specs dt { color: var(--cam-doux); }
+.cam-specs dd { margin: 0; font-weight: 700; text-align: right; }
+
+/* ── Formulaires ── */
+.cam input[type="number"], .cam select:not(.cam-outils select) {
+    font: inherit; padding: .5rem .7rem; border: 2px solid var(--color-1); background: #fff; color: var(--color-1); min-height: 44px; width: 8em;
+}
+.cam input:focus-visible, .cam button:focus-visible, .cam summary:focus-visible, .cam a:focus-visible, .cam .cam-tableau:focus-visible { outline: 3px solid var(--cam-accent); outline-offset: 3px; }
+.cam-btn { font: 700 .95em/1 var(--font-1); min-height: 44px; padding: .6rem 1.1rem; background: var(--color-1); color: var(--color-3); border: 2px solid var(--color-1); cursor: pointer; }
+.cam-btn:hover { background: var(--cam-accent); border-color: var(--cam-accent); }
+.cam-btn--carre { width: 44px; padding: 0; font-size: 1.3em; }
+.cam-guide { background: var(--cam-carte); border: 1px solid var(--cam-trait); padding: 1.25rem; margin: 1rem 0 1.5rem; max-width: 40rem; }
+.cam-guide .cam-h3 { margin-top: 0; }
+.cam-guide label { display: block; font-weight: 700; margin-bottom: .3rem; }
+.cam-guide__ligne, .cam-lots__ligne { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.cam-guide__resultat:not(:empty) { margin-top: 1rem; padding: .75rem 1rem; background: var(--color-5); border-left: 4px solid var(--cam-accent); }
+
+.cam-couleurs, .cam-tailles, .cam-filtres { border: 0; padding: 0; margin: 0 0 1.25rem; }
+.cam-couleurs legend, .cam-tailles legend, .cam-filtres legend { font-weight: 700; margin-bottom: .5rem; padding: 0; }
+.cam-couleurs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cam-couleur, .cam-taille, .cam-filtres label {
+    position: relative; display: inline-flex; align-items: center; gap: .5rem; cursor: pointer;
+    padding: .5rem .8rem; border: 2px solid var(--cam-trait); background: #fff; min-height: 44px;
+}
+.cam-couleur input, .cam-taille input, .cam-filtres input { accent-color: var(--cam-accent); margin: 0; }
+.cam-couleur:has(input:checked), .cam-taille:has(input:checked), .cam-filtres label:has(input:checked) { border-color: var(--cam-accent); box-shadow: inset 0 0 0 1px var(--cam-accent); background: #eef6f8; }
+.cam-couleur:has(input:focus-visible), .cam-taille:has(input:focus-visible), .cam-filtres label:has(input:focus-visible) { outline: 3px solid var(--cam-accent); outline-offset: 2px; }
+.cam-couleur__pastille { width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 1px solid var(--color-1); }
+.cam-couleur--indispo em, .cam-taille--indispo { color: var(--cam-doux); }
+.cam-tailles__grille { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cam-taille { flex-direction: column; align-items: flex-start; gap: .1rem; min-width: 7.5rem; }
+.cam-taille input { position: absolute; top: .6rem; right: .6rem; }
+.cam-taille__nom { font-weight: 900; font-family: var(--font-1); font-size: 1.15em; }
+.cam-taille__dispo { font-size: .8em; }
+.cam-taille--indispo { border-style: dashed; cursor: not-allowed; }
+.cam-taille--indispo .cam-taille__nom { text-decoration: line-through; }
+.cam-filtres { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* ── Tableau des cotes ── */
+.cam-tableau { overflow-x: auto; }
+.cam-tableau table { border-collapse: collapse; width: 100%; min-width: 36rem; background: #fff; }
+.cam-tableau caption { text-align: left; color: var(--cam-doux); font-size: .9em; padding-bottom: .5rem; }
+.cam-tableau th, .cam-tableau td { padding: .6rem .8rem; border-bottom: 1px solid var(--cam-trait); text-align: left; }
+.cam-tableau thead th { background: var(--color-1); color: var(--color-3); }
+.cam-tableau tbody th { font-weight: 600; }
+.cam-tableau .cam-col-active { background: var(--color-4); color: var(--color-1); font-weight: 800; }
+.cam-tableau thead .cam-col-active { background: var(--color-4); color: var(--color-1); }
+
+.cam-details { border: 1px solid var(--cam-trait); background: #fff; margin: 0 0 .5rem; }
+.cam-details summary { cursor: pointer; padding: .85rem 1rem; font-weight: 700; font-family: var(--font-1); }
+.cam-details > :not(summary) { padding: 0 1rem; max-width: var(--cam-mesure); }
+.cam-details[open] summary { border-bottom: 1px solid var(--cam-trait); margin-bottom: .75rem; }
+.cam-lexique { background: var(--color-5); padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+.cam-lexique .cam-h3 { margin-top: 0; }
+.cam-lexique dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .75rem 1.5rem; margin: 0; }
+.cam-lexique dt { font-weight: 800; }
+.cam-lexique dd { margin: 0; }
+
+.cam-champs { display: flex; flex-wrap: wrap; gap: .75rem; }
+.cam-champs label { display: grid; gap: .3rem; font-weight: 600; }
+.cam-jauge { height: .8rem; background: var(--color-5); margin: 1rem 0 .5rem; border: 1px solid var(--cam-trait); }
+.cam-jauge span { display: block; height: 100%; width: 0; background: var(--cam-accent); transition: width .2s; }
+.cam-charge--depasse .cam-jauge span { background: #a4161a; }
+.cam-charge--depasse [data-charge-resultat] { color: #a4161a; font-weight: 700; }
+.cam-check { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.cam-check label { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; }
+.cam-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--cam-accent); margin-top: .2rem; }
+
+.cam-accessoires { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+.cam-accessoires li { background: #fff; border: 1px solid var(--cam-trait); padding: 1.1rem; }
+.cam-accessoires blockquote { margin: 0; border-left: 3px solid var(--color-4); padding-left: .8rem; }
+.cam-accessoires blockquote p { margin: 0 0 .3rem; font-style: italic; }
+.cam-ref { display: inline-block; font: 600 .7em/1.3 var(--font-2); background: var(--color-1); color: var(--color-3); padding: .15rem .45rem; vertical-align: middle; }
+
+.cam-barres { list-style: none; padding: 0; display: grid; gap: .6rem; max-width: 40rem; }
+.cam-barres li { display: grid; grid-template-columns: 8rem 1fr 6.5rem; gap: .75rem; align-items: center; }
+.cam-barres__piste { height: 1rem; background: var(--color-5); }
+.cam-barres__piste span { display: block; height: 100%; background: var(--color-1); min-width: 2px; }
+.cam-barres__val { text-align: right; font-variant-numeric: tabular-nums; }
+
+.cam-lots { margin-top: .5rem; }
+.cam-lots input { width: 5em; text-align: center; }
+
+.cam-suggestions { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.cam-suggestions a { display: flex; gap: 1rem; align-items: center; background: #fff; border: 1px solid var(--cam-trait); padding: .75rem 1rem; text-decoration: none; color: var(--color-1) !important; }
+.cam-suggestions img { width: 96px; height: 96px; object-fit: contain; }
+
+.cam-provenance { padding-top: 2rem; color: var(--cam-doux); font-size: .9em; }
+.cam-voisins { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+.cam-voisins .m-link { color: var(--cam-accent); }
+
+/* ── Discours débutant / expert ── */
+.cam[data-profil="debutant"] .pour-expert { display: none; }
+.cam[data-profil="expert"] .pour-debutant { display: none; }
+
+/* ── Lecture épurée : une colonne, l'essentiel, pas d'animation ── */
+.cam--epure .cam-galerie__vignettes,
+.cam--epure .cam-sommaire,
+.cam--epure .cam-zone-secondaire,
+.cam--epure .cam-tableau caption,
+.cam--epure .cam-outils__note,
+.cam--epure .cam-specs,
+.cam--epure #composants,
+.cam--epure #impact .cam-aide,
+.cam--epure .cam-lexique { display: none; }
+.cam--epure .cam-hero__grille { grid-template-columns: minmax(0, 1fr); max-width: var(--cam-mesure); }
+.cam--epure .cam-galerie__principale { max-width: 20rem; }
+.cam--epure .cam-corps { max-width: calc(var(--cam-mesure) + 2 * var(--space-1)); }
+.cam--epure .cam-cartes, .cam--epure .cam-benefices, .cam--epure .cam-accessoires { grid-template-columns: minmax(0, 1fr); }
+.cam--epure * { animation: none !important; transition: none !important; }
+
+/* ── Police lisible : sans empattement, espacements élargis ── */
+.cam--lisible .cam-corps, .cam--lisible .cam-cartel {
+    font-family: Verdana, Tahoma, 'Segoe UI', sans-serif;
+    letter-spacing: .03em; word-spacing: .12em; line-height: 1.8;
+}
+.cam--lisible .cam-bloc h2, .cam--lisible .cam-h3, .cam--lisible .cam-cartel__titre { font-family: Verdana, Tahoma, sans-serif; letter-spacing: 0; }
+.cam--lisible p { text-align: left; }
+
+/* ── Contraste renforcé ── */
+.cam--contraste { --cam-fond: #fff; --cam-texte: #000; --cam-doux: #000; --cam-trait: #000; --cam-accent: #0033cc; }
+.cam--contraste .cam-hero, .cam--contraste .cam-outils { background: #000; }
+.cam--contraste .cam-carte, .cam--contraste .cam-details, .cam--contraste .cam-guide, .cam--contraste .cam-accessoires li { border-width: 2px; }
+.cam--contraste .cam-concu, .cam--contraste .cam-lexique, .cam--contraste .cam-guide__resultat:not(:empty) { background: #fff; border: 2px solid #000; }
+.cam--contraste .cam-prix__valeur, .cam--contraste .cam-cartel__kicker { color: #ffd400; }
+.cam--contraste .cam-tableau .cam-col-active { background: #ffd400; color: #000; }
+
+@media (max-width: 800px) {
+    .cam-hero__grille { grid-template-columns: minmax(0, 1fr); }
+    .cam-cartel__infos div { grid-template-columns: 1fr; gap: .1rem; }
+    .cam-outils { position: static; }
+    .cam-barres li { grid-template-columns: 6rem 1fr 5.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cam *, .cam *::before { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
