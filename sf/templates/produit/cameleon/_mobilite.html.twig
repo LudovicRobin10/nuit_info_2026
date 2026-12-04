@@ -1,0 +1,119 @@
+{# Gabarit « mobilité » (vélo) : géométrie, composants, terrain, charge, accessoires #}
+{% set tailles = [] %}
+{% for c in p.cotes %}{% for t in c.valeurs|keys %}{% if t not in tailles %}{% set tailles = tailles|merge([t]) %}{% endif %}{% endfor %}{% endfor %}
+
+<section id="cotes" class="cam-bloc" aria-labelledby="t-cotes">
+    <h2 id="t-cotes">Géométrie &amp; cotes par taille</h2>
+    <p class="pour-debutant cam-aide">Entrez votre taille dans le guide plus haut : la colonne de votre taille s'allume. Passez en mode Expert pour tout le détail.</p>
+    {% if p.cotes %}
+    <div class="cam-tableau" role="region" aria-labelledby="cap-cotes" tabindex="0">
+        <table data-cotes>
+            <caption id="cap-cotes">Valeurs relevées dans le texte de la fiche, pour chaque taille de cadre</caption>
+            <thead>
+                <tr><th scope="col">Cote</th>{% for t in tailles %}<th scope="col" data-col="{{ t }}">{{ t }}</th>{% endfor %}</tr>
+            </thead>
+            <tbody>
+                {% for c in p.cotes %}
+                <tr>
+                    <th scope="row">{{ c.label }}</th>
+                    {% for t in tailles %}<td data-col="{{ t }}">{{ c.valeurs[t] ?? '—' }}</td>{% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    {% if p.specs %}
+    <h3 class="cam-h3">Fiche technique</h3>
+    <dl class="cam-specs">
+        {% for k, v in p.specs %}<div><dt>{{ k|capitalize }}</dt><dd>{{ v|join(', ') }}</dd></div>{% endfor %}
+    </dl>
+    {% endif %}
+</section>
+
+<section id="composants" class="cam-bloc" aria-labelledby="t-composants">
+    <h2 id="t-composants">Composants</h2>
+    <div class="pour-debutant cam-lexique">
+        <h3 class="cam-h3">Les mots de la fiche, expliqués</h3>
+        <p class="cam-aide">Lexique rédigé par l'équipe du musée (définitions générales, hors fiche Decathlon).</p>
+        <dl>
+            <div><dt>Mono plateau 1x12</dt><dd>Un seul plateau à l'avant et 12 pignons à l'arrière : une seule manette pour changer de vitesse.</dd></div>
+            <div><dt>Cassette 11/44</dt><dd>Les pignons arrière vont de 11 à 44 dents : le grand pignon aide dans les fortes montées.</dd></div>
+            <div><dt>Freins à disque hydrauliques</dt><dd>Le freinage passe par un liquide : effort réduit au levier, efficace sous la pluie.</dd></div>
+            <div><dt>Tubeless</dt><dd>Pneu monté sans chambre à air, avec un liquide qui colmate les petites crevaisons.</dd></div>
+            <div><dt>Fourche carbone</dt><dd>La pièce qui tient la roue avant, ici en fibre de carbone : légère et rigide.</dd></div>
+        </dl>
+    </div>
+    <div class="cam-fonctions">
+        {% for f in p.fonctionnalites %}
+        {% if 'taille' not in f.titre|lower %}
+        <details class="cam-details" data-ouvrir-expert {% if loop.index <= 2 %}open{% endif %}>
+            <summary>{{ f.titre }}</summary>
+            {% for para in f.texte|split("\n\n") %}<p>{{ para|nl2br }}</p>{% endfor %}
+        </details>
+        {% endif %}
+        {% endfor %}
+    </div>
+</section>
+
+<section id="terrain" class="cam-bloc" aria-labelledby="t-terrain">
+    <h2 id="t-terrain">Mise en situation terrain</h2>
+    <div class="cam-cartes">
+        {% if p.terrains %}
+        <div class="cam-carte">
+            <h3 class="cam-h3">Terrains de test</h3>
+            <ul class="cam-puces">{% for t in p.terrains %}<li>{{ t }}</li>{% endfor %}</ul>
+            {% if p.sports %}<p class="cam-aide">Pratiques : {{ p.sports|join(', ') }}.</p>{% endif %}
+        </div>
+        {% endif %}
+
+        {% if p.chargeMax %}
+        <form class="cam-carte cam-charge" data-charge="{{ p.chargeMax }}" novalidate>
+            <h3 class="cam-h3">Charge maximale : {{ p.chargeMax }} kg</h3>
+            <p class="cam-aide">{{ p.restriction }}</p>
+            <div class="cam-champs">
+                <label>Votre poids équipé (kg)<input type="number" name="cycliste" min="0" max="250" inputmode="numeric"></label>
+                <label>Bagages (kg)<input type="number" name="bagages" min="0" max="100" value="0" inputmode="numeric"></label>
+            </div>
+            <div class="cam-jauge" aria-hidden="true"><span data-charge-barre></span></div>
+            <p role="status" aria-live="polite" data-charge-resultat></p>
+        </form>
+        {% endif %}
+
+        <div class="cam-carte">
+            <h3 class="cam-h3">Avant chaque sortie</h3>
+            <p class="cam-aide">Check-list composée à partir des conseils de la fiche.</p>
+            <ul class="cam-check">
+                <li><label><input type="checkbox"> Vérifier la pression des pneus (chambre à air : 2,5 à 3,5 bar)</label></li>
+                <li><label><input type="checkbox"> Vérifier l'efficacité des freins</label></li>
+                <li><label><input type="checkbox"> Après un terrain boueux ou poussiéreux : nettoyer, sans jet haute pression</label></li>
+                <li><label><input type="checkbox"> Après lavage : sécher et lubrifier la transmission</label></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+{% if p.accessoires %}
+<section id="accessoires" class="cam-bloc" aria-labelledby="t-accessoires">
+    <h2 id="t-accessoires">Accessoires recommandés</h2>
+    <p class="cam-aide">Extraits du texte de la fiche par mots-clés (règle locale). Les références sont celles que cite Decathlon.</p>
+    <fieldset class="cam-filtres" data-filtres>
+        <legend>Votre projet</legend>
+        <label><input type="radio" name="usage" value="" checked> Tout voir</label>
+        <label><input type="radio" name="usage" value="bikepacking"> Voyage / bikepacking</label>
+        <label><input type="radio" name="usage" value="boue"> Chemins boueux</label>
+        <label><input type="radio" name="usage" value="tubeless"> Passer en tubeless</label>
+        <label><input type="radio" name="usage" value="quotidien"> Trajets du quotidien</label>
+        <label><input type="radio" name="usage" value="route"> Rouler vite</label>
+    </fieldset>
+    <ul class="cam-accessoires" aria-live="polite">
+        {% for a in p.accessoires %}
+        <li data-usages="{{ a.usages|join(' ') }}">
+            <h3 class="cam-h3">{{ a.nom }}{% if a.ref %} <span class="cam-ref">réf. {{ a.ref }}</span>{% endif %}</h3>
+            <blockquote><p>{{ a.extrait|trim('- ') }}</p><footer class="cam-discret">Fiche, « {{ a.source }} »</footer></blockquote>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
