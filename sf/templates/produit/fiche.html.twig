@@ -1,0 +1,236 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ produit.nom }} — Decathlon{% endblock %}
+
+{% block body %}
+<section class="produit produit--{{ produit.type }}" id="produit-page" data-type="{{ produit.type }}">
+
+    {# ── Barre d'outils caméléon ── #}
+    <div class="produit__toolbar">
+        <div class="produit__toolbar-inner">
+            <button type="button" class="produit__tool" id="toggle-profil" aria-pressed="false" title="Basculer débutant / expert">
+                <span class="produit__tool-icon">🎓</span>
+                <span class="produit__tool-label" data-label-off="Débutant" data-label-on="Expert">Débutant</span>
+            </button>
+            <button type="button" class="produit__tool" id="toggle-clean" aria-pressed="false" title="Mode épuré">
+                <span class="produit__tool-icon">✨</span>
+                <span class="produit__tool-label">Mode épuré</span>
+            </button>
+            <button type="button" class="produit__tool" id="toggle-audio" title="Lire la description">
+                <span class="produit__tool-icon">🔊</span>
+                <span class="produit__tool-label">Audio</span>
+            </button>
+        </div>
+    </div>
+
+    {# ── En-tête produit ── #}
+    <div class="produit__hero">
+        <div class="produit__gallery">
+            {% for img in produit.images[:6] %}
+            <img
+                src="{{ img }}"
+                alt="{{ produit.nom }}"
+                class="produit__img{% if loop.first %} produit__img--active{% endif %}"
+                loading="{{ loop.first ? 'eager' : 'lazy' }}"
+                data-index="{{ loop.index0 }}"
+            >
+            {% endfor %}
+            {% if produit.images|length > 1 %}
+            <div class="produit__thumbs">
+                {% for img in produit.images[:6] %}
+                <button type="button" class="produit__thumb{% if loop.first %} produit__thumb--active{% endif %}" data-index="{{ loop.index0 }}">
+                    <img src="{{ img }}" alt="" loading="lazy">
+                </button>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="produit__info">
+            {% if produit.logoUrl %}
+            <img src="{{ produit.logoUrl }}" alt="{{ produit.marque }}" class="produit__brand-logo">
+            {% endif %}
+            <span class="produit__brand">{{ produit.marque }}</span>
+            <h1 class="produit__title">{{ produit.nom }}</h1>
+
+            {# Avis #}
+            {% if produit.avis %}
+            <div class="produit__rating">
+                <span class="produit__stars" style="--rating: {{ produit.avis.notation }};" aria-label="{{ produit.avis.notation }} sur 5">★★★★★</span>
+                <span>{{ produit.avis.notation }}/5</span>
+                <span class="produit__rating-count">({{ produit.avis.count }} avis)</span>
+            </div>
+            {% endif %}
+
+            {# Prix #}
+            <div class="produit__price-block">
+                <span class="produit__price">{{ produit.prix }}€</span>
+                {% if produit.ancienPrix %}
+                <s class="produit__old-price">{{ produit.ancienPrix }}€</s>
+                <span class="produit__discount">-{{ produit.remise }}%</span>
+                {% endif %}
+            </div>
+
+            {# Accroche — débutant #}
+            <p class="produit__catchline profil-debutant" data-audio-text>{{ produit.accroche }}</p>
+
+            {# Description technique — expert #}
+            <div class="produit__desc-expert profil-expert" data-audio-text>{{ produit.description|raw }}</div>
+
+            {# Couleurs #}
+            {% if produit.couleurs|length > 1 %}
+            <div class="produit__colors">
+                <span class="produit__label">Couleur :</span>
+                {% for c in produit.couleurs %}
+                <button type="button" class="produit__color-swatch{% if loop.first %} produit__color-swatch--active{% endif %}" style="background:{{ c.hexa }};" title="{{ c.label }}" aria-label="{{ c.label }}"></button>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {# Tailles #}
+            <div class="produit__sizes">
+                <span class="produit__label">Taille :</span>
+                <div class="produit__size-grid">
+                    {% for t in produit.tailles %}
+                    <button type="button" class="produit__size{% if not t.disponible %} produit__size--out{% endif %}{% if loop.first and t.disponible %} produit__size--active{% endif %}" {% if not t.disponible %}disabled{% endif %}>{{ t.label }}</button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {# CTA #}
+            <button type="button" class="produit__cta">Ajouter au panier</button>
+
+            {# Bénéfices clés #}
+            {% if produit.benefices %}
+            <div class="produit__benefits">
+                {% for b in produit.benefices %}
+                <div class="produit__benefit">
+                    <strong>{{ b.productBenefitLabel }}</strong>
+                    <span>{{ b.productBenefitValue }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {# ── Fonctionnalités détaillées (type riche uniquement) ── #}
+    {% if produit.type == 'riche' %}
+    <div class="produit__section produit__fonctionnalites zone-cleanable">
+        <h2>Caractéristiques techniques</h2>
+        <div class="produit__func-grid">
+            {% for fn in produit.fonctionnalites %}
+            <details class="produit__func" {% if loop.index <= 3 %}open{% endif %}>
+                <summary>
+                    <strong>{{ fn.functionalityTitle }}</strong>
+                </summary>
+                <div class="produit__func-body" data-audio-text>
+                    {{ fn.functionalityValue|nl2br }}
+                </div>
+            </details>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {# ── Composition (chaussettes) ── #}
+    {% if produit.composition %}
+    <div class="produit__section zone-cleanable">
+        <h2>Composition</h2>
+        <p>{{ produit.composition }}</p>
+    </div>
+    {% endif %}
+
+    {# ── Impact environnemental ── #}
+    {% if produit.impact %}
+    <div class="produit__section produit__impact zone-cleanable">
+        <h2>Impact environnemental</h2>
+        <div class="produit__impact-value">
+            <span class="produit__impact-number">{{ produit.impact }}</span>
+            <span>kg CO₂e</span>
+        </div>
+    </div>
+    {% endif %}
+
+    {# ── Guide & Écosystème ── #}
+    <div class="produit__section produit__guide">
+        <h2>Guide personnalisé</h2>
+        <p class="m-text profil-debutant">Renseignez vos mensurations pour trouver la taille idéale et découvrir les accessoires recommandés.</p>
+        <p class="m-text profil-expert">Sélectionnez vos paramètres pour un sizing précis et des recommandations d'équipement compatibles.</p>
+
+        <form class="produit__guide-form" id="guide-form">
+            <div class="produit__guide-fields">
+                <label>
+                    <span>Votre taille (cm)</span>
+                    <input type="number" id="guide-taille" min="140" max="210" placeholder="175">
+                </label>
+                {% if produit.slug == 'chaussettes' %}
+                <label>
+                    <span>Pointure</span>
+                    <input type="number" id="guide-pointure" min="35" max="50" placeholder="42">
+                </label>
+                {% endif %}
+                <label>
+                    <span>Niveau</span>
+                    <select id="guide-niveau">
+                        <option value="debutant">Débutant</option>
+                        <option value="intermediaire">Intermédiaire</option>
+                        <option value="expert">Expert</option>
+                    </select>
+                </label>
+            </div>
+            <button type="submit" class="produit__guide-btn">Voir mes recommandations</button>
+        </form>
+
+        <div class="produit__guide-results" id="guide-results" hidden>
+            <h3>Vos recommandations</h3>
+            <div id="guide-taille-result"></div>
+            <div id="guide-accessoires"></div>
+            <div id="guide-entretien"></div>
+        </div>
+    </div>
+
+    {# ── Avis filtrés par profil ── #}
+    {% if produit.avis %}
+    <div class="produit__section produit__reviews zone-cleanable">
+        <h2>Avis clients</h2>
+        <div class="produit__reviews-summary">
+            <span class="produit__reviews-big">{{ produit.avis.notation }}</span>
+            <span>/5</span>
+            <span class="produit__reviews-count">{{ produit.avis.count }} avis</span>
+        </div>
+        <p class="m-text profil-debutant">Les avis les plus utiles pour bien choisir :</p>
+        <p class="m-text profil-expert">Avis techniques détaillés :</p>
+        <div class="produit__reviews-list" id="reviews-list">
+            <p class="m-text">Chargement des avis…</p>
+        </div>
+    </div>
+    {% endif %}
+
+    {# ── Entretien & Garantie ── #}
+    <div class="produit__section produit__care zone-cleanable">
+        <h2>Entretien & Garantie</h2>
+        {% if produit.entretien %}
+        <div class="produit__care-symbols">
+            {% for s in produit.entretien %}
+            <div class="produit__care-item" title="{{ s.careSymbolLabel }}">
+                <span>{{ s.careSymbolLabel }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% if produit.garantie %}
+        <p><strong>Garantie :</strong> {{ produit.garantie }}</p>
+        {% endif %}
+    </div>
+
+    <p style="padding:2rem;text-align:center;">
+        <a class="m-link" href="{{ path('salle_sport') }}"><span class="m-link__label">← Retour à la Salle Sport</span></a>
+    </p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="{{ asset('css/produit.css') }}">
+<script src="{{ asset('js/produit.js') }}" defer></script>
+{% endblock %}
