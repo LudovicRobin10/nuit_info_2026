@@ -27,10 +27,7 @@ class CollectionServiceTest extends TestCase
             ->with($user->getUserIdentifier())
             ->willReturn($wallet);
         $collections = $this->createMock(CollectionRepository::class);
-        $collections->expects(self::once())
-            ->method('containsCard')
-            ->with($user->getCollection(), $carte)
-            ->willReturn(false);
+        $collections->expects(self::never())->method('containsCard');
         $entityManager = $this->createMock(EntityManagerInterface::class);
         $entityManager->expects(self::once())
             ->method('wrapInTransaction')

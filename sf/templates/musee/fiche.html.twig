@@ -26,7 +26,27 @@
             {% for cs in fiche.carteSources %}
                 <p><a class="m-link" href="{{ cs.source.url }}" target="_blank" rel="noopener"><span class="m-link__label">{{ cs.source.titre }}{% if cs.source.editeur %} ({{ cs.source.editeur }}){% endif %}</span></a></p>
             {% endfor %}
+{#
             <button class="bouton" data-gain="5" data-cle="fiche-{{ fiche.id }}" style="margin-top:.8rem;justify-self:start;">J'ai découvert (+5 jetons)</button>
+#}
+            {% if cartePossedee %}
+                <p class="carte-possédée m-text-2" role="status">Vous possédez cette carte ! ✰</p>
+            {% elseif app.user %}
+                <div class="fiche-achat">
+                    <button
+                        class="bouton"
+                        type="button"
+                        data-buy-card
+                        data-url="{{ path('acheter_carte', {id: fiche.id}) }}"
+                        data-csrf-token="{{ csrf_token('acheter_carte_' ~ fiche.id) }}"
+                    >Acheter la carte ({{ fiche.valeurJetons }} jetons)</button>
+                    <p class="fiche-achat__status m-text" data-buy-status role="status" aria-live="polite"></p>
+                </div>
+            {% else %}
+                <p class="m-text">
+                    <a class="m-link" href="{{ path('app_login') }}">Connectez-vous pour acheter cette carte.</a>
+                </p>
+            {% endif %}
             <p style="margin-top:1rem;"><a class="m-link" href="{{ path('visite') }}"><span class="m-link__label">Retour à la visite</span></a></p>
         </div>
     </div>

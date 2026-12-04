@@ -49,6 +49,17 @@ class CollectionService
 
         $failure = null;
         $purchase = $this->entityManager->wrapInTransaction(function () use ($user, $carte, $collection, $price, &$failure): ?AchatCarte {
+            $this->collections->lockForUpdate($collection);
+
+            $alreadyOwned = $collection->getId() === null
+                ? $collection->hasCarte($carte)
+                : $this->collections->containsCard($collection, $carte);
+            if ($alreadyOwned) {
+                $failure = new \DomainException('This card is already in the collection.');
+
+                return null;
+            }
+
             $wallet = null;
 
             if ($price > 0) {
@@ -64,15 +75,6 @@ class CollectionService
 
                     return null;
                 }
-            }
-
-            if (
-                $collection->hasCarte($carte)
-                || $this->collections->containsCard($collection, $carte)
-            ) {
-                $failure = new \DomainException('This card is already in the collection.');
-
-                return null;
             }
 
             if ($wallet !== null) {

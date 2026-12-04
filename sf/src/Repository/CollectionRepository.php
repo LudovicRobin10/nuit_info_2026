@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Collection as UserCollection;
 use App\Entity\Carte;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\LockMode;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -32,5 +33,12 @@ class CollectionRepository extends ServiceEntityRepository
             ->setParameter('carteId', $carte->getId())
             ->getQuery()
             ->getSingleScalarResult() > 0;
+    }
+
+    public function lockForUpdate(UserCollection $collection): void
+    {
+        if ($collection->getId() !== null) {
+            $this->getEntityManager()->lock($collection, LockMode::PESSIMISTIC_WRITE);
+        }
     }
 }
