@@ -37,7 +37,8 @@
   }, { threshold: 0.1 });
 
   cards.forEach((card, i) => {
-    card.style.setProperty('--card-i', i);
+    // Décalage d'apparition plafonné (6 cartes max d'écart) : sinon la 140e carte attendait ~14 s.
+    card.style.setProperty('--card-i', i % 6);
     cardObserver.observe(card);
   });
 

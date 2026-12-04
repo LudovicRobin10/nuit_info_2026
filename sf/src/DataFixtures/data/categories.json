@@ -4,5 +4,9 @@
   {"libelle": "Physique", "description": "Particules, ondes et physique fondamentale", "couleur": "#8B5CF6", "icone": "atom"},
   {"libelle": "Technologie et IA", "description": "Numérique, intelligence artificielle et innovations", "couleur": "#F59E0B", "icone": "cpu"},
   {"libelle": "Climat et biodiversité", "description": "Accords, rapports et protection du vivant", "couleur": "#14B8A6", "icone": "leaf"},
-  {"libelle": "Énergie", "description": "Renouvelables, stockage, fusion et mobilité", "couleur": "#EF4444", "icone": "zap"}
+  {"libelle": "Énergie", "description": "Renouvelables, stockage, fusion et mobilité", "couleur": "#EF4444", "icone": "zap"},
+  {"libelle": "Transports et infrastructures", "description": "Trains, tunnels, ponts et mobilités partagées", "couleur": "#0EA5E9", "icone": "train-front"},
+  {"libelle": "Agriculture et alimentation", "description": "Semences, cultures, nouveaux aliments et lutte contre la faim", "couleur": "#84CC16", "icone": "wheat"},
+  {"libelle": "Paix et droits humains", "description": "Traités, accords de paix et droits fondamentaux", "couleur": "#EC4899", "icone": "handshake"},
+  {"libelle": "Patrimoine et culture", "description": "Musées, monuments restaurés et grands lieux de culture", "couleur": "#F97316", "icone": "landmark"}
 ]

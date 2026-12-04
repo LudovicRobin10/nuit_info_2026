@@ -53,7 +53,9 @@
         {% for f in fiches %}
         <a class="carte" href="{{ path('fiche', {id: f.id}) }}" data-categorie="{{ f.categorie.libelle }}" data-rarete="{{ f.rarete.value }}" data-statut="{{ f.statutVerification.value }}" data-annee="{{ f.annee }}" data-recherche="{{ f.resume }} {{ f.lieu }}">
             {% if f.image %}
-            <img src="{{ f.image }}" alt="{{ f.titre }}" class="carte-img" loading="lazy">
+            {# Vignette WebP légère (bin/generer-vignettes.php) ; repli sur l'original si absente #}
+            {% set vignette = f.image starts with '/img/' ? (f.image|replace({'/img/': '/img/vignettes/'})|split('.')|slice(0, -1)|join('.')) ~ '.webp' : f.image %}
+            <img src="{{ vignette }}" alt="{{ f.titre }}" class="carte-img" loading="lazy" decoding="async" width="640" height="200" onerror="this.onerror=null;this.src='{{ f.image|e('js') }}'">
             {% endif %}
             <div class="carte-body">
                 <strong>{{ f.annee }}</strong>
