@@ -1,0 +1,58 @@
+{% macro badge(statut) %}
+    {%- if statut.value == 'verifie' -%}
+        <span class="ctl-badge ctl-badge--ok">✔ Sources vérifiées</span>
+    {%- else -%}
+        <span class="ctl-badge ctl-badge--av">⚠ Sources à vérifier</span>
+    {%- endif -%}
+{% endmacro %}
+
+{% macro historique(decisions, avecCarte) %}
+    {% if decisions is empty %}
+        <p class="ctl-vide">Aucune décision enregistrée pour l'instant.</p>
+    {% else %}
+        <div class="ctl-table-wrap">
+        <table class="ctl-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    {% if avecCarte %}<th>Carte</th>{% endif %}
+                    <th>Par</th>
+                    <th>Cas rejoué</th>
+                    <th>Résultat initial → estimé</th>
+                    <th>Décision</th>
+                    <th>Motif</th>
+                    <th>Effet</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for d in decisions %}
+                <tr>
+                    <td>{{ d.creeLe|date('d/m/Y H:i', 'Europe/Paris') }}</td>
+                    {% if avecCarte %}<td><a href="{{ path('controle_carte', {id: d.carte.id}) }}">{{ d.carte.titre }}</a></td>{% endif %}
+                    <td>{{ d.auteur ? (d.auteur.pseudo|default('')|trim ?: d.auteur.userIdentifier) : 'Visiteur anonyme' }}</td>
+                    <td>{{ d.preuve.scenario|default(d.scenario) }}{% if d.simulation %} <small>(simulation)</small>{% endif %}</td>
+                    <td>{{ _self.badge(d.statutInitial) }} → {{ _self.badge(d.statutEstime) }}</td>
+                    <td><strong class="{{ d.choix.value == 'correction_acceptee' ? 'ctl-ok' : 'ctl-av' }}">{{ d.choix.libelle }}</strong></td>
+                    <td class="ctl-motif">« {{ d.motif }} »</td>
+                    <td>
+                        {% if d.choix.value == 'correction_acceptee' and not d.simulation %}Badge de la fiche modifié
+                        {% elseif d.simulation %}Aucun (simulation)
+                        {% else %}Badge inchangé, anomalie signalée{% endif %}
+                        <details>
+                            <summary>Voir la preuve</summary>
+                            <p>Règle actuelle : {{ d.preuve.regle_actuelle.sources_comptees }} source(s) comptée(s). Règle corrigée : {{ d.preuve.regle_corrigee.editeurs_independants }} confirmation(s) indépendante(s).</p>
+                            {% if d.preuve.alteration %}<p>{{ d.preuve.alteration }}</p>{% endif %}
+                            <ul>
+                            {% for s in d.preuve.sources %}
+                                <li>n°{{ s.n }} {{ s.titre }} — {{ s.raison }}</li>
+                            {% endfor %}
+                            </ul>
+                        </details>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    {% endif %}
+{% endmacro %}

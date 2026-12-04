@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+{% import 'controle/_macros.html.twig' as ctl %}
+
+{% block title %}Contrôle des sources — Data Detective{% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{{ asset('css/controle.css') }}">
+<section class="section-musee section-musee--sombre ctl">
+    <p class="m-text-2 ctl-sur">Data Detective</p>
+    <h1 class="ctl-h1">Peut-on faire confiance au badge « Sources vérifiées » ?</h1>
+    <p>Chaque fiche du musée affiche un badge. Il est calculé par une règle simple : <strong>au moins {{ seuil }} sources liées</strong>. Ce tableau de bord applique une règle plus exigeante (sources indépendantes, sans doublon, sans date incohérente) et montre où les deux ne sont pas d'accord.</p>
+
+    <div class="ctl-comparaison">
+        <div class="ctl-col">
+            <p class="ctl-col__titre">Affiché aujourd'hui</p>
+            <p class="ctl-chiffre">{{ verifieesAffichees }} <small>/ {{ total }} cartes vérifiées</small></p>
+        </div>
+        <div class="ctl-fleche" aria-hidden="true">→</div>
+        <div class="ctl-col ctl-col--corrige{{ verifieesAffichees != verifieesCorrigees ? ' is-change' : '' }}">
+            <p class="ctl-col__titre">Après correction</p>
+            <p class="ctl-chiffre">{{ verifieesCorrigees }} <small>/ {{ total }} cartes vérifiées</small></p>
+        </div>
+    </div>
+
+    <article class="ctl-bloc">
+        <h2 class="ctl-h2"><span>!</span> Anomalies détectées sur les données réelles ({{ anomalies|length }})</h2>
+        {% if anomalies is empty %}
+            <p class="ctl-vide">Aucune anomalie : tous les badges affichés résistent au contrôle.</p>
+        {% else %}
+            <ul class="ctl-liste">
+            {% for a in anomalies %}
+                <li><a href="{{ path('controle_carte', {id: a.carte.id}) }}"><strong>{{ a.carte.titre }}</strong></a> :
+                    {{ ctl.badge(a.analyse.affiche) }} → {{ ctl.badge(a.analyse.apres.statut) }}
+                    ({{ a.analyse.avant.nb }} sources, {{ a.analyse.apres.nb }} éditeur(s) indépendant(s))</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    </article>
+
+    <article class="ctl-bloc">
+        <h2 class="ctl-h2"><span>?</span> Cartes avec des sources (à contrôler et à rejouer)</h2>
+        <ul class="ctl-liste">
+        {% for a in cartesSourcees %}
+            <li><a href="{{ path('controle_carte', {id: a.carte.id}) }}">{{ a.carte.titre }}</a> — {{ a.analyse.avant.nb }} source(s) · {{ a.analyse.anomalie ? '⚠ anomalie' : '✔ cohérent' }}</li>
+        {% endfor %}
+        </ul>
+        <p class="ctl-note">Les {{ total - cartesSourcees|length }} autres cartes n'ont aucune source liée : elles sont « à vérifier », ce qui est juste.</p>
+    </article>
+
+    <article class="ctl-bloc" id="historique">
+        <h2 class="ctl-h2"><span>⏱</span> Historique de toutes les décisions</h2>
+        {{ ctl.historique(decisions, true) }}
+    </article>
+</section>
+{% endblock %}

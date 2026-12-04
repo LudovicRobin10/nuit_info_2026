@@ -1,0 +1,177 @@
+{% extends 'base.html.twig' %}
+{% import 'controle/_macros.html.twig' as ctl %}
+
+{% block title %}Peut-on faire confiance à ce statut ? — {{ carte.titre }}{% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{{ asset('css/controle.css') }}">
+<section class="section-musee section-musee--sombre ctl">
+    <p class="m-text-2 ctl-fil"><a href="{{ path('fiche', {id: carte.id}) }}">← Retour à la fiche</a> · <a href="{{ path('controle') }}">Tableau de bord du contrôle</a></p>
+    <p class="m-text-2 ctl-sur">Data Detective</p>
+    <h1 class="ctl-h1">Peut-on faire confiance à ce statut ?</h1>
+
+    <div class="ctl-resultat">
+        <div>
+            <p class="ctl-label">Le résultat contrôlé : le badge affiché sur la fiche</p>
+            <p class="ctl-carte">{{ carte.titre }} <small>({{ carte.annee }} · {{ carte.categorie.libelle }})</small></p>
+        </div>
+        <div class="ctl-resultat__badge">{{ ctl.badge(carte.statutVerification) }}</div>
+    </div>
+
+    <ol class="ctl-etapes" aria-label="Étapes du contrôle">
+        <li><a href="#etape-1">1. Comprendre le calcul</a></li>
+        <li><a href="#etape-2">2. Rejouer une incohérence</a></li>
+        <li><a href="#decision">3. Décider</a></li>
+        <li><a href="#historique">4. Historique</a></li>
+    </ol>
+
+    {# ---------------------------------------------------------------- ÉTAPE 1 #}
+    <article class="ctl-bloc" id="etape-1">
+        <h2 class="ctl-h2"><span>1</span> D'où vient ce résultat ?</h2>
+        <div class="ctl-regles">
+            <div class="ctl-regle">
+                <p class="ctl-label">Règle actuelle (celle qui affiche le badge)</p>
+                <p class="ctl-formule">Au moins <strong>{{ seuil }} sources liées</strong> à la carte → « Sources vérifiées ».<br>Sinon → « Sources à vérifier ».</p>
+                <p class="ctl-note">Elle compte les lignes, sans regarder ce qu'elles contiennent.</p>
+            </div>
+            <div class="ctl-regle ctl-regle--corrigee">
+                <p class="ctl-label">Règle corrigée proposée</p>
+                <p class="ctl-formule">Au moins <strong>{{ seuil }} confirmations indépendantes</strong> → « Sources vérifiées ».</p>
+                <ul class="ctl-liste">
+                    <li>Une source <strong>sans URL valide</strong> est écartée (donnée manquante).</li>
+                    <li>Une source <strong>publiée avant l'événement</strong> est écartée (date incohérente).</li>
+                    <li>Une source <strong>déjà listée</strong> (même page) est écartée (doublon).</li>
+                    <li>Deux sources du <strong>même éditeur</strong> ne comptent qu'une fois.</li>
+                </ul>
+            </div>
+        </div>
+
+        <p class="ctl-label" style="margin-top:1.5rem;">Les données sources de cette carte (en base)</p>
+        {% if carte.carteSources is empty %}
+            <p class="ctl-vide">Aucune source n'est liée à cette carte : 0 &lt; {{ seuil }}, le badge « Sources à vérifier » est donc juste.
+            Pour voir le contrôle à l'œuvre, ouvrez une carte vérifiée depuis le <a href="{{ path('controle') }}">tableau de bord</a>.</p>
+        {% else %}
+            <ul class="ctl-sources-brutes">
+            {% for cs in carte.carteSources %}
+                <li>
+                    <strong>n°{{ loop.index }}</strong>
+                    <a href="{{ cs.source.url }}" target="_blank" rel="noopener">{{ cs.source.titre }}</a>
+                    — éditeur : <strong>{{ cs.source.editeur ?: 'non renseigné' }}</strong>
+                    — publiée le : {{ cs.source.datePublication ? cs.source.datePublication|date('d/m/Y') : 'non renseigné' }}
+                    {% if cs.dateVerification %}— vérifiée le {{ cs.dateVerification|date('d/m/Y') }}{% endif %}
+                </li>
+            {% endfor %}
+            </ul>
+            <p class="ctl-note">Calcul actuel : {{ carte.carteSources|length }} source(s) liée(s) {{ carte.carteSources|length >= seuil ? '≥' : '<' }} {{ seuil }} → {{ ctl.badge(carte.carteSources|length >= seuil ? enum('App\\Enum\\StatutVerification').VERIFIE : enum('App\\Enum\\StatutVerification').A_VERIFIER) }}</p>
+        {% endif %}
+    </article>
+
+    {# ---------------------------------------------------------------- ÉTAPE 2 #}
+    <article class="ctl-bloc" id="etape-2">
+        <h2 class="ctl-h2"><span>2</span> Rejouer une incohérence</h2>
+        <p>Choisissez un cas. Les données sont modifiées <strong>en mémoire uniquement</strong> (rien n'est enregistré) pour montrer l'effet sur le résultat.</p>
+        <nav class="ctl-scenarios" aria-label="Cas à rejouer">
+            {% for code, s in scenarios %}
+                <a href="{{ path('controle_carte', {id: carte.id, scenario: code}) }}#etape-2"
+                   class="ctl-scenario{{ analyse.scenario == code ? ' is-actif' : '' }}"
+                   {% if analyse.scenario == code %}aria-current="true"{% endif %}>{{ s.titre }}</a>
+            {% endfor %}
+        </nav>
+
+        <p class="ctl-question">{{ analyse.question }}</p>
+        {% if analyse.alteration %}
+            <p class="ctl-alteration"><strong>Simulation :</strong> {{ analyse.alteration }}</p>
+        {% endif %}
+
+        {% if analyse.sources is not empty %}
+        <div class="ctl-table-wrap">
+        <table class="ctl-table">
+            <thead><tr><th>n°</th><th>Source</th><th>Éditeur</th><th>Publiée le</th><th>Verdict de la règle corrigée</th></tr></thead>
+            <tbody>
+            {% for s in analyse.sources %}
+                <tr class="{{ s.compte ? 'is-comptee' : 'is-ecartee' }}">
+                    <td>{{ s.n }}</td>
+                    <td>{{ s.titre }}<br><small class="ctl-url">{{ s.url }}</small>
+                        {% if s.simulee %}<br><span class="ctl-tag">Modifié par la simulation : {{ s.simulee }}</span>{% endif %}</td>
+                    <td>{{ s.editeur ?: '—' }}</td>
+                    <td>{{ s.datePublication ? s.datePublication|date('d/m/Y') : '—' }}</td>
+                    <td>{{ s.compte ? '✔' : '✘' }} {{ s.raison }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% endif %}
+
+        <div class="ctl-comparaison">
+            <div class="ctl-col">
+                <p class="ctl-col__titre">① Résultat initial</p>
+                <p class="ctl-col__sous">affiché aujourd'hui sur la fiche</p>
+                {{ ctl.badge(analyse.affiche) }}
+            </div>
+            <div class="ctl-fleche" aria-hidden="true">→</div>
+            <div class="ctl-col">
+                <p class="ctl-col__titre">② Règle actuelle</p>
+                <p class="ctl-col__sous">sur les données de ce cas</p>
+                <p class="ctl-chiffre">{{ analyse.avant.nb }} <small>source(s) comptée(s)</small></p>
+                {{ ctl.badge(analyse.avant.statut) }}
+                {% if analyse.regleActuelleTrompee %}<p class="ctl-alerte">La règle actuelle se laisse tromper.</p>{% endif %}
+            </div>
+            <div class="ctl-fleche" aria-hidden="true">→</div>
+            <div class="ctl-col ctl-col--corrige{{ analyse.anomalie ? ' is-change' : '' }}">
+                <p class="ctl-col__titre">③ Résultat estimé après correction</p>
+                <p class="ctl-col__sous">règle corrigée</p>
+                <p class="ctl-chiffre">{{ analyse.apres.nb }} <small>confirmation(s) indépendante(s)</small></p>
+                {{ ctl.badge(analyse.apres.statut) }}
+            </div>
+        </div>
+
+        <div class="ctl-verdict {{ analyse.anomalie ? 'is-anomalie' : 'is-ok' }}">
+            <p class="ctl-verdict__titre">{{ analyse.anomalie ? '⚠ Anomalie : le résultat initial ne résiste pas au contrôle' : '✔ Le résultat initial résiste au contrôle' }}</p>
+            <p class="ctl-label">Ce qui change</p>
+            <ul class="ctl-liste">
+                {% for phrase in analyse.changements %}<li>{{ phrase }}</li>{% endfor %}
+            </ul>
+        </div>
+    </article>
+
+    {# ---------------------------------------------------------------- ÉTAPE 3 #}
+    <article class="ctl-bloc" id="decision">
+        <h2 class="ctl-h2"><span>3</span> Votre décision</h2>
+        {% for message in app.flashes('controle_erreur') %}<p class="ctl-flash ctl-flash--erreur" role="alert">{{ message }}</p>{% endfor %}
+
+        {% if analyse.anomalie %}
+            <p>Correction proposée : passer le badge de {{ ctl.badge(analyse.affiche) }} à {{ ctl.badge(analyse.apres.statut) }}.</p>
+            {% if analyse.simulation %}
+                <p class="ctl-alteration">Vous décidez sur une <strong>simulation</strong> : votre choix et son motif seront enregistrés dans l'historique, mais la carte ne sera pas modifiée.</p>
+            {% endif %}
+            <form method="post" action="{{ path('controle_decision', {id: carte.id}) }}" class="ctl-form">
+                <input type="hidden" name="_token" value="{{ csrf_token('controle_' ~ carte.id) }}">
+                <input type="hidden" name="scenario" value="{{ analyse.scenario }}">
+                <label for="motif" class="ctl-label">Motif de votre décision (obligatoire, 10 caractères minimum)</label>
+                <textarea id="motif" name="motif" rows="3" minlength="10" maxlength="1000" required
+                    placeholder="Ex. : les deux sources viennent du CERN, il faut une confirmation extérieure (revue, autre laboratoire)."></textarea>
+                <div class="ctl-choix">
+                    <button class="bouton" type="submit" name="choix" value="correction_acceptee">Accepter la correction</button>
+                    <span class="ctl-note">{{ analyse.simulation ? 'Enregistre le choix (simulation : carte inchangée).' : 'Le badge de la fiche devient « ' ~ (analyse.apres.statut.value == 'verifie' ? 'Sources vérifiées' : 'Sources à vérifier') ~ ' ».' }}</span>
+                </div>
+                <div class="ctl-choix">
+                    <button class="bouton bouton--secondaire" type="submit" name="choix" value="laissee_a_verifier">Laisser « à vérifier »</button>
+                    <span class="ctl-note">Le badge ne change pas ; l'anomalie reste signalée pour un examen humain.</span>
+                </div>
+            </form>
+        {% else %}
+            <p class="ctl-vide">Rien à décider pour ce cas : le résultat affiché est cohérent avec la règle corrigée.
+            {% if analyse.scenario == 'reel' and carte.carteSources|length > 0 %}Essayez un des cas à rejouer ci-dessus pour voir la règle détecter une incohérence.{% endif %}</p>
+        {% endif %}
+    </article>
+
+    {# ---------------------------------------------------------------- ÉTAPE 4 #}
+    <article class="ctl-bloc" id="historique">
+        <h2 class="ctl-h2"><span>4</span> Historique des décisions sur cette carte</h2>
+        {% for message in app.flashes('controle_ok') %}<p class="ctl-flash ctl-flash--ok" role="status">{{ message }}</p>{% endfor %}
+        <p class="ctl-note">Chaque décision garde le choix, le motif, l'auteur, la date et la preuve telle qu'elle était au moment du choix.</p>
+        {{ ctl.historique(decisions, false) }}
+    </article>
+</section>
+{% endblock %}

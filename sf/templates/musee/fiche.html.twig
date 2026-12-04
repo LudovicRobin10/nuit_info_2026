@@ -22,6 +22,7 @@
             {% else %}
                 <span class="badge-futur">Sources à vérifier</span>
             {% endif %}
+            <a class="m-link" href="{{ path('controle_carte', {id: fiche.id}) }}" style="justify-self:start;font-size:.85rem;"><span class="m-link__label">🔎 Pourquoi ce statut ? Peut-on lui faire confiance ?</span></a>
             <p>{{ fiche.description }}</p>
             {% for cs in fiche.carteSources %}
                 <p><a class="m-link" href="{{ cs.source.url }}" target="_blank" rel="noopener"><span class="m-link__label">{{ cs.source.titre }}{% if cs.source.editeur %} ({{ cs.source.editeur }}){% endif %}</span></a></p>
