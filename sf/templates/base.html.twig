@@ -27,6 +27,7 @@
                 <div class="nav__user m-text-2">
                     {% if app.user %}
                         <span>{{ app.user.pseudo|default('')|trim ?: app.user.userIdentifier }}</span>
+                        <a href="{{ path('collection') }}">Ma collection</a>
                         <a href="{{ path('app_logout') }}">Déconnexion</a>
                     {% else %}
                         <a href="{{ path('app_login') }}">Connexion</a>

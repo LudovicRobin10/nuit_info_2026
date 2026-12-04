@@ -1,0 +1,10 @@
+<a class="carte" href="{{ path('fiche', {id: f.id}) }}" data-categorie="{{ f.categorie.libelle }}" data-rarete="{{ f.rarete.value }}" data-statut="{{ f.statutVerification.value }}" data-annee="{{ f.annee }}" data-recherche="{{ f.resume }} {{ f.lieu }}">
+    {% if f.image %}
+    <img src="{{ f.image }}" alt="{{ f.titre }}" class="carte-img" loading="lazy">
+    {% endif %}
+    <div class="carte-body">
+        <strong>{{ f.annee }}</strong>
+        <h2>{{ f.titre }}</h2>
+        <span>{{ f.categorie.libelle }} · {{ f.statutVerification.value == 'verifie' ? 'Vérifié' : 'À vérifier' }}</span>
+    </div>
+</a>
