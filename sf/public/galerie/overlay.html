@@ -1,13 +1,23 @@
 <div id="help-popup">
     <div class="language-buttons">
-        <button class="lang-button active" onclick="changeLanguage('eng')">ENG</button>
+        <button class="lang-button active" onclick="changeLanguage('fr')">FR</button>
+        <button class="lang-button" onclick="changeLanguage('eng')">ENG</button>
         <button class="lang-button" onclick="changeLanguage('spa')">SPA</button>
         <button class="lang-button" onclick="changeLanguage('jap')">JAP</button>
         <button class="lang-button" onclick="changeLanguage('cn')">CN</button>
     </div>
     
     <div class="help-content">
-        <div class="help-text eng active">
+        <div class="help-text fr active">
+            Vous pouvez vous déplacer dans la galerie de plusieurs façons :
+            <br><br>1) Sur un ordinateur, utilisez les flèches du clavier pour avancer et faites glisser la souris pour regarder autour de vous. Vous pouvez aussi faire glisser le joystick en bas de l'écran : haut/bas pour marcher, gauche/droite pour tourner ;
+            <div style="text-align:center;margin:10px 0 14px;"><img src="icons/keyboard_move.png" alt="Keyboard Movement" class="help-image"><img src="icons/keyboard_pan.png" alt="Keyboard Pan" class="help-image"><svg class="help-image" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Joystick"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="10" fill="currentColor" stroke="none"/><polyline points="28 13 32 9 36 13"/><polyline points="28 51 32 55 36 51"/><polyline points="13 28 9 32 13 36"/><polyline points="51 28 55 32 51 36"/></svg></div>
+            2) Sur un téléphone ou une tablette, faites glisser un doigt pour avancer et deux doigts pour tourner, ou utilisez le joystick de la même façon : haut/bas pour marcher, gauche/droite pour tourner. Plus vous le poussez loin, plus vous allez vite ;
+            <div style="text-align:center;margin:10px 0 14px;"><img src="icons/touch_move.png" alt="Touch Movement" class="help-image"><img src="icons/touch_pan.png" alt="Touch Pan" class="help-image"><svg class="help-image" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Joystick"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="10" fill="currentColor" stroke="none"/><polyline points="28 13 32 9 36 13"/><polyline points="28 51 32 55 36 51"/><polyline points="13 28 9 32 13 36"/><polyline points="51 28 55 32 51 36"/></svg></div>
+            3) Utilisez les boutons fléchés pour passer à l'œuvre précédente ou suivante, ou le bouton caméra pour une visite automatique. Cliquez sur une œuvre pour vous en approcher et afficher sa fiche.
+            <br><br>Pour entrer dans une salle, cliquez sur la porte correspondante.
+        </div>
+        <div class="help-text eng">
             You can move around the gallery in several ways:
             <br><br>1) On a computer, use the arrow keys to move and drag the mouse to look around. You can also drag the joystick at the bottom: up/down to walk, left/right to turn;
             <div style="text-align:center;margin:10px 0 14px;"><img src="icons/keyboard_move.png" alt="Keyboard Movement" class="help-image"><img src="icons/keyboard_pan.png" alt="Keyboard Pan" class="help-image"><svg class="help-image" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Joystick"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="10" fill="currentColor" stroke="none"/><polyline points="28 13 32 9 36 13"/><polyline points="28 51 32 55 36 51"/><polyline points="13 28 9 32 13 36"/><polyline points="51 28 55 32 51 36"/></svg></div>
@@ -45,5 +55,5 @@
         </div>
     </div>
     
-    <button class="close-button" onclick="toggleHelp()">Close</button>
+    <button class="close-button" onclick="toggleHelp()">Fermer</button>
 </div>

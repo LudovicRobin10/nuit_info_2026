@@ -320,12 +320,12 @@
 
 		var copy = (kind === 'LEGACY')
 			? {
-				title: 'This gallery needs to be regenerated',
-				body: 'It was built with an older version of OpenVGAL that is no longer supported. Recreate it with the current generator at openvgal.com/create.'
+				title: 'Cette galerie doit être régénérée',
+				body: 'Elle a été créée avec une ancienne version d’OpenVGAL qui n’est plus prise en charge.'
 			}
 			: {
-				title: 'The gallery template could not be loaded',
-				body: 'The template file is stale or corrupt. Try re-downloading the gallery; if the problem persists it may be a temporary content-delivery issue.'
+				title: 'Le modèle 3D de la salle n’a pas pu être chargé',
+				body: 'Le fichier du modèle est obsolète ou corrompu. Rechargez la page ; si le problème persiste, il peut s’agir d’un souci temporaire.'
 			};
 
 		var existing = document.getElementById('ovgal-error-overlay');
@@ -861,6 +861,6 @@
 		if (card) {
 			card.parentNode.style.display = 'flex';
 			card.style.color = '#d4d4d8';
-			card.textContent = 'The gallery could not be loaded. Check your connection and reload the page.';
+			card.textContent = 'La galerie n’a pas pu être chargée. Vérifiez votre connexion et rechargez la page.';
 		}
 	});

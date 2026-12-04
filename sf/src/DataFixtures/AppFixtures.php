@@ -14,10 +14,20 @@ class AppFixtures extends Fixture
 {
     private const DATA_DIR = __DIR__ . '/data';
 
+    /**
+     * Idempotent : avec `doctrine:fixtures:load --append`, les catégories (par libellé),
+     * les sources (par URL) et les cartes (par titre + année) déjà en base sont réutilisées
+     * ou ignorées. Seules les nouvelles entrées des JSON sont ajoutées.
+     */
     public function load(ObjectManager $manager): void
     {
         $categories = [];
         foreach ($this->readJson(self::DATA_DIR . '/categories.json') as $row) {
+            $existante = $manager->getRepository(Categorie::class)->findOneBy(['libelle' => $row['libelle']]);
+            if ($existante !== null) {
+                $categories[$row['libelle']] = $existante;
+                continue;
+            }
             $categorie = (new Categorie($row['libelle']))
                 ->setDescription($row['description'] ?? null)
                 ->setCouleur($row['couleur'] ?? null)
@@ -43,6 +53,11 @@ class AppFixtures extends Fixture
                         'Catégorie inconnue "%s" pour la carte "%s" (%s)',
                         $row['categorie'], $row['titre'], basename($file)
                     ));
+
+                // Carte déjà chargée (même titre, même année) : on ne la duplique pas
+                if ($manager->getRepository(Carte::class)->findOneBy(['titre' => $row['titre'], 'annee' => (int) $row['annee']]) !== null) {
+                    continue;
+                }
 
                 $carte = new Carte(
                     $row['titre'],
@@ -83,6 +98,11 @@ class AppFixtures extends Fixture
 
     private function creerSource(ObjectManager $manager, array $s): Source
     {
+        $existante = $manager->getRepository(Source::class)->findOneBy(['url' => $s['url']]);
+        if ($existante !== null) {
+            return $existante;
+        }
+
         $source = (new Source($s['titre'], $s['url']))->setEditeur($s['editeur'] ?? null);
         $manager->persist($source);
 

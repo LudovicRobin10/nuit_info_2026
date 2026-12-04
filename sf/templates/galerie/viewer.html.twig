@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Galerie 3D | Musée des réussites de l'humanité</title>
-	<meta name="description" content="Visite virtuelle en 3D du musée des réussites de l'humanité (2006-2026) : une salle par domaine, des œuvres issues de la base de cartes.">
+	<meta name="description" content="Visite virtuelle en 3D du musée des réussites de l'humanité (2006-2046) : une salle par domaine, des œuvres issues de la base de cartes.">
 	{# Les scripts, matériaux et gabarits 3D restent des assets statiques sous public/galerie :
 	   tous les chemins relatifs du moteur OpenVGal sont résolus depuis ce dossier. #}
 	<base href="{{ asset('galerie/') }}">
@@ -603,7 +603,7 @@
     // Load overlay.js: local first, CDN fallback
     (function() {
         var s = document.createElement('script');
-        s.src = 'overlay.js';
+        s.src = 'overlay.js?v=fr2';
         s.onerror = function() {
             if (typeof cdn_base !== 'undefined' && cdn_base) {
                 var f = document.createElement('script');
@@ -614,19 +614,19 @@
         document.body.appendChild(s);
     })();
     </script>
-    <script src='openvgal-viewer.js'></script>
+    <script src='openvgal-viewer.js?v=fr2'></script>
     <script>
     // Tour recorder: on for every gallery, including the generator's preview iframe.
     // Loaded from the CDN so ZIP-hosted galleries get it too; local copy is the fallback (dev).
     {
         var tr = document.createElement('script');
         var trCdn = (typeof cdn_base !== 'undefined' && cdn_base) ? cdn_base : '';
-        tr.src = trCdn ? trCdn + '/core/tour-recorder.js' : 'tour-recorder.js';
+        tr.src = trCdn ? trCdn + '/core/tour-recorder.js' : 'tour-recorder.js?v=fr2';
         tr.onerror = function () {
             if (!trCdn) return;
             trCdn = '';
             var local = document.createElement('script');
-            local.src = 'tour-recorder.js';
+            local.src = 'tour-recorder.js?v=fr2';
             document.body.appendChild(local);
         };
         document.body.appendChild(tr);

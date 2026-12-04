@@ -1,0 +1,1010 @@
+[
+  {
+    "titre": "Artemis III : répétition générale en orbite terrestre",
+    "resume": "Projet annoncé : la NASA prévoit pour mi-2027 un vol habité d'Orion en orbite basse pour tester l'amarrage avec les atterrisseurs lunaires.",
+    "description": "Projet annoncé : En février 2026, la NASA a remanié le programme Artemis : Artemis III devient un vol d'essai habité en orbite terrestre, visé pour mi-2027, où Orion doit s'amarrer aux prototypes d'atterrisseurs de SpaceX et Blue Origin. Le retour sur la Lune est reporté à la mission suivante. Les dates restent des objectifs, pas des faits.",
+    "annee": 2027,
+    "dateEvenement": null,
+    "lieu": "Orbite terrestre basse",
+    "image": "/img/cartes/artemis-i-orion-spacecraft-jsc2022e046366.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Espace",
+    "sources": [
+      {
+        "titre": "NASA Adds Mission to Artemis Lunar Program, Updates Architecture",
+        "url": "https://www.nasa.gov/news-release/nasa-adds-mission-to-artemis-lunar-program-updates-architecture",
+        "editeur": "NASA",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "NASA scraps 2027 Artemis III moon landing in favor of 2028 mission",
+        "url": "https://www.scientificamerican.com/article/nasa-scraps-2027-artemis-iii-moon-landing-in-favor-of-2028-mission/",
+        "editeur": "Scientific American",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Artemis IV : des humains de retour sur la Lune",
+    "resume": "Projet annoncé : la NASA vise 2028 pour le premier alunissage habité depuis Apollo 17 en 1972.",
+    "description": "Projet annoncé : Selon le calendrier publié par la NASA en 2026, Artemis IV doit poser deux astronautes près du pôle Sud lunaire début 2028, suivie d'Artemis V fin 2028. Ce serait le premier pas humain sur la Lune depuis 1972. Plusieurs organismes de contrôle jugent ce calendrier ambitieux.",
+    "annee": 2028,
+    "dateEvenement": null,
+    "lieu": "Pôle Sud de la Lune",
+    "image": "/img/cartes/artists-concepts-depict-spacexs-starship-hls-test-article-for-nasas-ar.jpg",
+    "rarete": "legendaire",
+    "valeurJetons": 100,
+    "categorie": "Espace",
+    "sources": [
+      {
+        "titre": "NASA Adds Mission to Artemis Lunar Program, Updates Architecture",
+        "url": "https://www.nasa.gov/news-release/nasa-adds-mission-to-artemis-lunar-program-updates-architecture",
+        "editeur": "NASA",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "NASA scraps 2027 Artemis III moon landing in favor of 2028 mission",
+        "url": "https://www.scientificamerican.com/article/nasa-scraps-2027-artemis-iii-moon-landing-in-favor-of-2028-mission/",
+        "editeur": "Scientific American",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "L'astéroïde Apophis frôle la Terre",
+    "resume": "Projet annoncé : le 13 avril 2029, un astéroïde de 375 m passera à environ 32 000 km de la Terre, sous l'orbite des satellites géostationnaires.",
+    "description": "Projet annoncé : Un passage aussi proche d'un objet de cette taille ne se produit qu'une fois tous les 5 000 à 10 000 ans environ. Les observations radar de 2021 ont exclu tout risque d'impact pour au moins un siècle. La mission Ramses de l'ESA doit l'accompagner pendant le survol et la sonde OSIRIS-APEX de la NASA l'étudier juste après.",
+    "annee": 2029,
+    "dateEvenement": "2029-04-13",
+    "lieu": "À 32 000 km de la Terre",
+    "image": "/img/cartes/asteroid-apophis-2029-earth-flyby-orbit-visualizations-svs5651-apophis.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Espace",
+    "sources": [
+      {
+        "titre": "Apophis",
+        "url": "https://www.esa.int/Space_Safety/Planetary_Defence/apophis",
+        "editeur": "Agence spatiale européenne",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Ramses : ESA's mission to asteroid Apophis",
+        "url": "https://www.esa.int/Space_Safety/Planetary_Defence/Ramses_ESA_s_mission_to_asteroid_Apophis",
+        "editeur": "Agence spatiale européenne",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Lancement du télescope Ariel",
+    "resume": "Projet annoncé : l'ESA prévoit de lancer en 2029 un télescope chargé d'analyser l'atmosphère d'environ 1 000 exoplanètes.",
+    "description": "Projet annoncé : Adoptée par l'ESA en 2020 et construite par Airbus, la mission Ariel doit rejoindre le point de Lagrange L2 et réaliser un recensement chimique d'un millier de planètes extrasolaires. Elle complète Cheops et Plato dans la flotte européenne dédiée aux exoplanètes.",
+    "annee": 2029,
+    "dateEvenement": null,
+    "lieu": "Kourou, Guyane française",
+    "image": "/img/cartes/ariel-spacecraft.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Espace",
+    "sources": [
+      {
+        "titre": "Ariel factsheet",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Ariel_factsheet",
+        "editeur": "Agence spatiale européenne",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Ariel (projet)",
+        "url": "https://cnes.fr/projets/ariel",
+        "editeur": "CNES",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Europa Clipper se met en orbite autour de Jupiter",
+    "resume": "Projet annoncé : lancée en octobre 2024, la sonde de la NASA doit entrer en orbite jovienne le 11 avril 2030.",
+    "description": "Projet annoncé : Europa Clipper doit ensuite réaliser 49 survols rapprochés d'Europe pour déterminer si l'océan caché sous sa glace pourrait abriter des conditions propices à la vie. Sa mission principale est prévue de 2030 à 2034.",
+    "annee": 2030,
+    "dateEvenement": "2030-04-11",
+    "lieu": "Orbite de Jupiter",
+    "image": "/img/cartes/europa-clipper-spacecraft-model.png",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Espace",
+    "sources": [
+      {
+        "titre": "Europa Clipper press kit : Mission",
+        "url": "https://www.jpl.nasa.gov/press-kits/europa-clipper/mission/",
+        "editeur": "NASA JPL",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Europa Clipper : Mission Timeline",
+        "url": "https://science.nasa.gov/mission/europa-clipper/mission-timeline",
+        "editeur": "NASA",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Le rover Rosalind Franklin se pose sur Mars",
+    "resume": "Projet annoncé : le rover européen, lancé fin 2028, doit atterrir fin 2030 à Oxia Planum pour forer le sous-sol martien.",
+    "description": "Projet annoncé : Après l'arrêt de la coopération avec la Russie en 2022, l'ESA a relancé ExoMars avec la NASA et un atterrisseur européen. Le rover doit forer jusqu'à deux mètres de profondeur pour chercher des traces de vie passée, là où les radiations ne les ont pas détruites.",
+    "annee": 2030,
+    "dateEvenement": null,
+    "lieu": "Oxia Planum, Mars",
+    "image": "/img/cartes/rosalind-franklin-rover-2024.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Espace",
+    "sources": [
+      {
+        "titre": "FAQ : The rebirth of ESA's ExoMars Rosalind Franklin mission",
+        "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/ExoMars/FAQ_The_rebirth_of_ESA_s_ExoMars_Rosalind_Franklin_mission",
+        "editeur": "Agence spatiale européenne",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Exomars / Rosalind Franklin",
+        "url": "https://cnes.fr/projets/exomars",
+        "editeur": "CNES",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "La sonde Juice arrive à Jupiter",
+    "resume": "Projet annoncé : partie en avril 2023, la sonde de l'ESA doit atteindre Jupiter en juillet 2031 pour étudier ses lunes glacées.",
+    "description": "Projet annoncé : Juice doit observer Jupiter, Europe, Callisto et Ganymède pendant au moins quatre ans, puis devenir la première sonde à se placer en orbite autour d'une lune autre que la nôtre, Ganymède.",
+    "annee": 2031,
+    "dateEvenement": null,
+    "lieu": "Système de Jupiter",
+    "image": "/img/cartes/esa-juice-launch.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Espace",
+    "sources": [
+      {
+        "titre": "Juice",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice",
+        "editeur": "Agence spatiale européenne",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Juice : Mission Calendar",
+        "url": "https://www.cosmos.esa.int/web/juice/mission-calendar",
+        "editeur": "Agence spatiale européenne",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Dragonfly se pose sur Titan",
+    "resume": "Projet annoncé : un drone à huit rotors de la NASA, lancé en juillet 2028, doit arriver sur Titan, lune de Saturne, en 2034.",
+    "description": "Projet annoncé : Confirmée en avril 2024, la mission Dragonfly doit voler de site en site pendant plus de trois ans pour étudier la chimie prébiotique de Titan, seule lune du système solaire dotée d'une atmosphère dense.",
+    "annee": 2034,
+    "dateEvenement": null,
+    "lieu": "Titan, lune de Saturne",
+    "image": "/img/cartes/dragonfly-landing.png",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Espace",
+    "sources": [
+      {
+        "titre": "NASA's Dragonfly Rotorcraft Mission to Saturn's Moon Titan Confirmed",
+        "url": "https://science.nasa.gov/missions/dragonfly/nasas-dragonfly-rotorcraft-mission-to-saturns-moon-titan-confirmed/",
+        "editeur": "NASA",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "NASA Confirms APL-Led Dragonfly Mission to Saturn Moon Titan",
+        "url": "https://jhuapl.edu/news/news-releases/240417-nasa-confirms-apl-led-dragonfly-mission-to-saturn-moon-titan",
+        "editeur": "Johns Hopkins APL",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Premiers échantillons martiens analysés sur Terre",
+    "resume": "Fiction prospective : des fragments de roche collectés par Perseverance seraient enfin ramenés et ouverts dans un laboratoire confiné.",
+    "description": "Fiction prospective : Les tubes scellés par le rover Perseverance depuis 2021 attendent un retour sur Terre dont le calendrier et le budget restent incertains. On imagine ici leur arrivée et leur analyse au microscope électronique par une équipe internationale. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2037,
+    "dateEvenement": null,
+    "lieu": null,
+    "image": "/img/cartes/15th-perseverance-witness-sample-tube.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Espace",
+    "sources": []
+  },
+  {
+    "titre": "Un radiotélescope sur la face cachée de la Lune",
+    "resume": "Fiction prospective : une antenne posée sur la face cachée écouterait l'Univers à l'abri des ondes radio terrestres.",
+    "description": "Fiction prospective : La face cachée de la Lune est protégée du brouhaha radio de la Terre, ce qui en fait un site rêvé pour observer les « âges sombres » de l'Univers. On imagine ici l'entrée en service d'un premier réseau d'antennes déployé par des robots. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2042,
+    "dateEvenement": null,
+    "lieu": "Face cachée de la Lune",
+    "image": "/img/cartes/yutu-2-leaving-chang-e-4-iau1901a.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Espace",
+    "sources": []
+  },
+  {
+    "titre": "Le SKA ouvre sa vérification scientifique",
+    "resume": "Projet annoncé : l'observatoire SKA prévoit de commencer en 2027 la vérification scientifique de ses premiers réseaux d'antennes.",
+    "description": "Projet annoncé : Le Square Kilometre Array, construit en Afrique du Sud et en Australie, doit devenir le plus grand radiotélescope du monde. Son calendrier prévoit une vérification scientifique à partir de 2027 puis des premières observations ouvertes à la communauté vers 2029.",
+    "annee": 2027,
+    "dateEvenement": null,
+    "lieu": "Afrique du Sud et Australie",
+    "image": null,
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Physique",
+    "sources": [
+      {
+        "titre": "Timeline to Science",
+        "url": "https://www.skao.int/en/647/timeline-science",
+        "editeur": "SKA Observatory",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Première lumière de l'Extremely Large Telescope",
+    "resume": "Projet annoncé : l'ESO vise mars 2029 pour la première lumière du plus grand télescope optique jamais construit, avec un miroir de 39 m.",
+    "description": "Projet annoncé : En construction au Cerro Armazones, au Chili, l'ELT doit réaliser ses premières observations scientifiques fin 2030. Son calendrier a été repoussé plusieurs fois, la dernière en 2025.",
+    "annee": 2029,
+    "dateEvenement": null,
+    "lieu": "Cerro Armazones, Chili",
+    "image": "/img/cartes/construction-site-of-the-extremely-large-telescope-ann18093a.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Physique",
+    "sources": [
+      {
+        "titre": "ESO's Extremely Large Telescope : updated schedule (ann25001)",
+        "url": "https://eso.org/public/announcements/ann25001/",
+        "editeur": "ESO",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "ELT : Timeline",
+        "url": "https://elt.eso.org/about/timeline/",
+        "editeur": "ESO",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Démarrage du LHC à haute luminosité",
+    "resume": "Projet annoncé : le CERN prévoit de redémarrer en juin 2030 un LHC modernisé produisant dix fois plus de collisions.",
+    "description": "Projet annoncé : Le HL-LHC doit multiplier par dix la luminosité intégrée du LHC et fonctionner jusque dans les années 2040, pour mesurer plus finement le boson de Higgs. Le calendrier a été décalé en 2024 à cause des améliorations des détecteurs ATLAS et CMS.",
+    "annee": 2030,
+    "dateEvenement": null,
+    "lieu": "CERN, Genève",
+    "image": "/img/cartes/worker-walking-in-a-new-hl-lhc-tunnel-at-cern.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Physique",
+    "sources": [
+      {
+        "titre": "New schedule for CERN's accelerators",
+        "url": "https://home.cern/new-schedule-cerns-accelerators/",
+        "editeur": "CERN",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "HiLumi LHC media kit",
+        "url": "https://home.cern/press/media-kits/hl-lhc-media-kit/",
+        "editeur": "CERN",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Premier faisceau de neutrinos pour DUNE",
+    "resume": "Projet annoncé : Fermilab vise le début des années 2030 pour envoyer des neutrinos sur 1 300 km jusqu'aux détecteurs de DUNE.",
+    "description": "Projet annoncé : L'expérience DUNE doit tirer un faisceau de neutrinos de l'Illinois jusqu'à une ancienne mine du Dakota du Sud, à 1,5 km sous terre, pour comprendre pourquoi la matière l'a emporté sur l'antimatière. La date exacte du premier faisceau n'est pas encore fixée par une source officielle consultée.",
+    "annee": 2031,
+    "dateEvenement": null,
+    "lieu": "Illinois et Dakota du Sud, États-Unis",
+    "image": "/img/cartes/deep-underground-neutrino-experiment-crew.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Physique",
+    "sources": [
+      {
+        "titre": "Deep Underground Neutrino Experiment",
+        "url": "https://en.wikipedia.org/wiki/Deep_Underground_Neutrino_Experiment",
+        "editeur": "Wikipédia",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "ITER commence ses expériences scientifiques",
+    "resume": "Projet annoncé : le nouveau calendrier d'ITER, présenté en juillet 2024, fixe à 2034 le début de l'exploitation scientifique.",
+    "description": "Projet annoncé : Le réacteur expérimental de fusion construit à Cadarache par 35 pays doit démarrer en 2034 avec une machine plus complète que prévu, suivie de 27 mois de recherche. Ce report d'environ dix ans s'accompagne d'un surcoût estimé à 5 milliards d'euros.",
+    "annee": 2034,
+    "dateEvenement": null,
+    "lieu": "Cadarache, France",
+    "image": "/img/cartes/iter-construction-in-2018-41809718461.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Physique",
+    "sources": [
+      {
+        "titre": "Nouveau calendrier de référence d'ITER (conférence de presse, juillet 2024)",
+        "url": "https://iter.org/sites/default/files/media/2024-07/baseline_press_conference_summary_july-2024_b.pdf",
+        "editeur": "ITER Organization",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "ITER fusion reactor hit by massive decade-long delay and €5bn price hike",
+        "url": "https://physicsworld.com/a/iter-fusion-reactor-hit-by-massive-decade-long-delay-and-e5bn-price-hike/",
+        "editeur": "Physics World",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Lancement de l'observatoire spatial LISA",
+    "resume": "Projet annoncé : adoptée par l'ESA en janvier 2024, la mission LISA doit être lancée vers 2035 pour capter les ondes gravitationnelles depuis l'espace.",
+    "description": "Projet annoncé : Trois satellites séparés de 2,5 millions de kilomètres doivent former un interféromètre laser géant capable de détecter les fusions de trous noirs supermassifs. La NASA fournit les lasers et les télescopes.",
+    "annee": 2035,
+    "dateEvenement": null,
+    "lieu": "Kourou, Guyane française",
+    "image": "/img/cartes/lisa-waves.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Physique",
+    "sources": [
+      {
+        "titre": "Capturing the ripples of spacetime : LISA gets go-ahead",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Capturing_the_ripples_of_spacetime_LISA_gets_go-ahead",
+        "editeur": "Agence spatiale européenne",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "LISA factsheet",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/LISA_factsheet",
+        "editeur": "Agence spatiale européenne",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "LISA entend la fusion de deux trous noirs géants",
+    "resume": "Fiction prospective : l'observatoire LISA capterait le signal de deux trous noirs supermassifs fusionnant au cœur de galaxies lointaines.",
+    "description": "Fiction prospective : Une fois en place, LISA doit pouvoir entendre ces collisions colossales, invisibles pour les détecteurs terrestres. On imagine ici l'annonce de la première détection, qui ouvrirait une nouvelle astronomie. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2044,
+    "dateEvenement": null,
+    "lieu": "Espace interplanétaire",
+    "image": "/img/cartes/black-hole-merger-2.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Physique",
+    "sources": []
+  },
+  {
+    "titre": "IBM Starling, ordinateur quantique tolérant aux fautes",
+    "resume": "Projet annoncé : IBM a annoncé en juin 2025 vouloir livrer en 2029 un ordinateur quantique de 200 qubits logiques corrigés.",
+    "description": "Projet annoncé : Starling doit exécuter des circuits de 100 millions de portes quantiques grâce à une correction d'erreurs modulaire. IBM le construit dans un nouveau centre de données à Poughkeepsie, dans l'État de New York.",
+    "annee": 2029,
+    "dateEvenement": null,
+    "lieu": "Poughkeepsie, États-Unis",
+    "image": "/img/cartes/ibm-q-system-two-ikerbasque-01.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Technologie et IA",
+    "sources": [
+      {
+        "titre": "IBM lays out clear path to fault-tolerant quantum computing",
+        "url": "https://www.ibm.com/quantum/blog/large-scale-ftqc",
+        "editeur": "IBM",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "IBM Sets the Course to Build World's First Large-Scale, Fault-Tolerant Quantum Computer",
+        "url": "https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center",
+        "editeur": "IBM Newsroom",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Décennie numérique : le très haut débit partout en Europe",
+    "resume": "Projet annoncé : l'Union européenne s'est fixé pour 2030 un accès gigabit pour tous les foyers et une couverture 5G de toutes les zones habitées.",
+    "description": "Projet annoncé : Le programme « Décennie numérique » fixe aussi pour 2030 des objectifs de compétences numériques, de semi-conducteurs et de calcul quantique. Le rapport annuel de la Commission juge les progrès encore trop lents.",
+    "annee": 2030,
+    "dateEvenement": null,
+    "lieu": "Union européenne",
+    "image": "/img/cartes/optical-fiber-connectors-optical-patch-cable-01asd.jpg",
+    "rarete": "commune",
+    "valeurJetons": 10,
+    "categorie": "Technologie et IA",
+    "sources": [
+      {
+        "titre": "Europe's Digital Decade : digital targets for 2030",
+        "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/europe-fit-digital-age/europes-digital-decade-digital-targets-2030_en",
+        "editeur": "Commission européenne",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Programme d'action pour la décennie numérique à l'horizon 2030 (synthèse)",
+        "url": "https://eur-lex.europa.eu/EN/legal-content/summary/2030-digital-decade-policy-programme.html",
+        "editeur": "EUR-Lex",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "IBM Blue Jay et ses 2 000 qubits logiques",
+    "resume": "Projet annoncé : IBM prévoit de dévoiler en 2033 un ordinateur quantique capable d'exécuter un milliard de portes sur 2 000 qubits logiques.",
+    "description": "Projet annoncé : Blue Jay est l'étape suivante de la feuille de route d'IBM après Starling. Ce serait l'une des premières machines capables de simulations chimiques hors de portée des supercalculateurs classiques.",
+    "annee": 2033,
+    "dateEvenement": null,
+    "lieu": null,
+    "image": "/img/cartes/superconducting-quantum-chip-with-dispersive-background.png",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Technologie et IA",
+    "sources": [
+      {
+        "titre": "IBM lays out clear path to fault-tolerant quantum computing",
+        "url": "https://www.ibm.com/quantum/blog/large-scale-ftqc",
+        "editeur": "IBM",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "IBM Sets the Course to Build World's First Large-Scale, Fault-Tolerant Quantum Computer",
+        "url": "https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center",
+        "editeur": "IBM Newsroom",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Une IA traduit toutes les langues des signes",
+    "resume": "Fiction prospective : un traducteur ouvert et hors-ligne convertirait en temps réel les principales langues des signes du monde en parole et en texte.",
+    "description": "Fiction prospective : Conçu avec les communautés sourdes et entraîné sur des corpus filmés avec leur accord, l'outil fonctionnerait sur un simple téléphone. On imagine ici sa diffusion gratuite dans les écoles. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2032,
+    "dateEvenement": null,
+    "lieu": null,
+    "image": "/img/cartes/ghanaian-sign-language-interpreter-working-at-university-of-education.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Technologie et IA",
+    "sources": []
+  },
+  {
+    "titre": "Un ordinateur quantique à l'hôpital public",
+    "resume": "Fiction prospective : un hôpital universitaire utiliserait un ordinateur quantique pour concevoir un médicament contre une maladie rare.",
+    "description": "Fiction prospective : La simulation exacte de molécules est l'une des promesses les plus citées du calcul quantique. On imagine ici le premier médicament conçu ainsi et testé en essai clinique. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2044,
+    "dateEvenement": null,
+    "lieu": null,
+    "image": "/img/cartes/dilution-fridge-with-quantum-processors-enclosed-008-8k.png",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Technologie et IA",
+    "sources": []
+  },
+  {
+    "titre": "Le musée des réussites ouvre ses salles du futur",
+    "resume": "Fiction prospective : en 2046, le musée imaginé lors de la Nuit de l'Info 2026 accueillerait ses visiteurs dans les salles 2027-2046.",
+    "description": "Fiction prospective : Clin d'œil au sujet de la Nuit de l'Info 2026 : des étudiants revenus d'un voyage dans le futur ont voulu partager les réussites qu'ils y avaient aperçues. Cette carte rappelle que toutes les cartes « fiction prospective » sont des souvenirs inventés. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2046,
+    "dateEvenement": null,
+    "lieu": null,
+    "image": null,
+    "rarete": "legendaire",
+    "valeurJetons": 100,
+    "categorie": "Technologie et IA",
+    "sources": []
+  },
+  {
+    "titre": "Helion promet la première électricité de fusion vendue",
+    "resume": "Projet annoncé : Helion a signé en 2023 avec Microsoft le premier contrat d'achat d'électricité de fusion, avec une livraison visée en 2028.",
+    "description": "Projet annoncé : La centrale Orion, en construction depuis juillet 2025 à Malaga (État de Washington), doit fournir au moins 50 MW. De nombreux experts jugent ce calendrier très ambitieux : aucune centrale à fusion n'a encore produit d'électricité nette.",
+    "annee": 2028,
+    "dateEvenement": null,
+    "lieu": "Malaga, Washington, États-Unis",
+    "image": null,
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Énergie",
+    "sources": [
+      {
+        "titre": "Helion announces world's first fusion energy purchase agreement with Microsoft",
+        "url": "https://www.businesswire.com/news/home/20230510005311/en/Helion-announces-world%E2%80%99s-first-fusion-energy-purchase-agreement-with-Microsoft",
+        "editeur": "Business Wire",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Helion begins work on fusion power plant",
+        "url": "https://wnn.world-nuclear.org/articles/helion-begins-work-on-fusion-power-plant",
+        "editeur": "World Nuclear News",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Le Celtic Interconnector relie la France et l'Irlande",
+    "resume": "Projet annoncé : le câble sous-marin de 700 MW entre la Bretagne et l'Irlande doit être mis en service au 4e trimestre 2028.",
+    "description": "Projet annoncé : Long d'environ 575 km, ce câble à courant continu doit relier pour la première fois le réseau électrique irlandais au continent, afin de mieux partager l'électricité renouvelable. Sa mise en service a été repoussée à fin 2028.",
+    "annee": 2028,
+    "dateEvenement": null,
+    "lieu": "La Martyre (France) – Cork (Irlande)",
+    "image": "/img/cartes/celtic-interconnector-map.png",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Énergie",
+    "sources": [
+      {
+        "titre": "Celtic Interconnector",
+        "url": "https://www.eirgrid.ie/celticinterconnector",
+        "editeur": "EirGrid",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Ireland and France mark beginning of construction work on Celtic Interconnector",
+        "url": "https://www.gov.ie/en/department-of-climate-energy-and-the-environment/press-releases/ireland-and-france-mark-beginning-of-construction-work-on-celtic-interconnector-and-sign-joint-energy-declaration/",
+        "editeur": "Gouvernement irlandais",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Hinkley Point C produit ses premiers mégawatts",
+    "resume": "Projet annoncé : EDF prévoit désormais 2030 pour la mise en service du premier réacteur EPR de Hinkley Point C, au Royaume-Uni.",
+    "description": "Projet annoncé : Initialement attendue en 2025, la centrale doit à terme fournir l'électricité d'environ six millions de foyers britanniques. Les retards du montage électromécanique ont repoussé la date à plusieurs reprises.",
+    "annee": 2030,
+    "dateEvenement": null,
+    "lieu": "Somerset, Royaume-Uni",
+    "image": "/img/cartes/a-forest-of-cranes-at-the-hinkley-point-c-power-station-construction-s.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Énergie",
+    "sources": [
+      {
+        "titre": "EDF revises Hinkley Point C schedule and costs",
+        "url": "https://world-nuclear-news.org/articles/edf-revises-hinkley-point-c-schedule-and-costs",
+        "editeur": "World Nuclear News",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "M&E delay pushes Hinkley C first reactor start up back a year",
+        "url": "https://www.constructionenquirer.com/2026/02/22/me-delay-pushes-hinkley-c-first-reactor-start-up-back-a-year/",
+        "editeur": "Construction Enquirer",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Fin des voitures neuves à moteur thermique en Europe",
+    "resume": "Projet annoncé : le règlement européen 2023/851 impose en 2035 zéro émission de CO2 pour les voitures et utilitaires neufs.",
+    "description": "Projet annoncé : Adopté en 2023 dans le paquet « Fit for 55 », le texte a été remis en question : en décembre 2025, la Commission a proposé de ramener l'objectif à 90 % de réduction. Cette proposition est en cours de négociation.",
+    "annee": 2035,
+    "dateEvenement": null,
+    "lieu": "Union européenne",
+    "image": "/img/cartes/electric-car-charging-points-geograph-org-uk-7322507.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Énergie",
+    "sources": [
+      {
+        "titre": "Règlement (UE) 2023/851",
+        "url": "https://eur-lex.europa.eu/eli/reg/2023/851/oj",
+        "editeur": "EUR-Lex",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "CO2 emission performance standards for cars and vans",
+        "url": "https://climate.ec.europa.eu/areas-action/transport-decarbonisation/road-transport/cars-and-vans_en",
+        "editeur": "Commission européenne",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Mise en service du premier EPR2 à Penly",
+    "resume": "Projet annoncé : EDF vise 2038 pour la mise en service du premier des six nouveaux réacteurs EPR2 du programme français.",
+    "description": "Projet annoncé : Les travaux préparatoires ont commencé en juillet 2024 à Penly, en Seine-Maritime. Les réacteurs suivants doivent entrer en service tous les 12 à 18 mois ; l'objectif initial était 2035.",
+    "annee": 2038,
+    "dateEvenement": null,
+    "lieu": "Penly, Seine-Maritime, France",
+    "image": "/img/cartes/centrale-nucleaire-de-penly-en-2022.png",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Énergie",
+    "sources": [
+      {
+        "titre": "Le programme EPR2",
+        "url": "https://www.edf.fr/groupe-edf/produire-une-energie-respectueuse-du-climat/lenergie-nucleaire/nouveau-nucleaire/programme-epr2",
+        "editeur": "EDF",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "EDF présente son devis prévisionnel du programme EPR2 à hauteur de 72,8 Md€",
+        "url": "https://www.edf.fr/groupe-edf/espaces-dedies/journalistes/tous-les-communiques-de-presse/edf-presente-son-devis-previsionnel-du-programme-epr2-a-hauteur-de-728-mdeu",
+        "editeur": "EDF",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "ITER passe au mélange deutérium-tritium",
+    "resume": "Projet annoncé : le calendrier d'ITER prévoit pour 2039 les premières expériences avec le combustible des futures centrales à fusion.",
+    "description": "Projet annoncé : Le mélange deutérium-tritium est celui qui doit permettre à ITER de produire dix fois plus d'énergie de fusion qu'il n'en reçoit pour chauffer son plasma. Cette étape a été repoussée de quatre ans dans le calendrier de 2024.",
+    "annee": 2039,
+    "dateEvenement": null,
+    "lieu": "Cadarache, France",
+    "image": "/img/cartes/iter-central-building-construction-41767823552.jpg",
+    "rarete": "legendaire",
+    "valeurJetons": 100,
+    "categorie": "Énergie",
+    "sources": [
+      {
+        "titre": "Nouveau calendrier de référence d'ITER (conférence de presse, juillet 2024)",
+        "url": "https://iter.org/sites/default/files/media/2024-07/baseline_press_conference_summary_july-2024_b.pdf",
+        "editeur": "ITER Organization",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "ITER fusion reactor hit by massive decade-long delay and €5bn price hike",
+        "url": "https://physicsworld.com/a/iter-fusion-reactor-hit-by-massive-decade-long-delay-and-e5bn-price-hike/",
+        "editeur": "Physics World",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "La batterie sodium-ion recyclée devient la norme",
+    "resume": "Fiction prospective : des batteries au sodium, sans lithium ni cobalt et recyclées à 95 %, équiperaient la majorité des stockages réseau.",
+    "description": "Fiction prospective : Le sodium est abondant dans l'eau de mer et le sel, ce qui réduit la dépendance aux métaux rares. On imagine ici un standard européen qui impose leur recyclage en boucle fermée. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2036,
+    "dateEvenement": null,
+    "lieu": null,
+    "image": "/img/cartes/sodium-ion-battery-size-18650.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Énergie",
+    "sources": []
+  },
+  {
+    "titre": "Premier vol transatlantique commercial à hydrogène",
+    "resume": "Fiction prospective : un avion de ligne régional à pile à hydrogène relierait Paris et Montréal avec escales et passagers payants.",
+    "description": "Fiction prospective : L'aviation cherche à réduire ses émissions grâce à l'hydrogène et aux carburants durables. On imagine ici un vol inaugural sans émission de CO2 en vol. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2041,
+    "dateEvenement": null,
+    "lieu": "Paris – Montréal",
+    "image": null,
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Énergie",
+    "sources": []
+  },
+  {
+    "titre": "La COP32 se tient à Addis-Abeba",
+    "resume": "Projet annoncé : l'Éthiopie a été désignée en novembre 2025 pour accueillir la conférence mondiale sur le climat de 2027.",
+    "description": "Projet annoncé : La COP32 doit se tenir à Addis-Abeba, siège de l'Union africaine. Elle doit mettre l'accent sur l'adaptation des pays les plus exposés au changement climatique.",
+    "annee": 2027,
+    "dateEvenement": null,
+    "lieu": "Addis-Abeba, Éthiopie",
+    "image": "/img/cartes/addis-ababa-skyline.jpg",
+    "rarete": "commune",
+    "valeurJetons": 10,
+    "categorie": "Climat et biodiversité",
+    "sources": [
+      {
+        "titre": "Chairperson congratulates Ethiopia on winning bid to host COP32",
+        "url": "https://au.int/en/pressreleases/20251114/chairperson-ethiopia-winning-bid-host-cop32",
+        "editeur": "Union africaine",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Éthiopie : le pays accueillera la COP32 en 2027",
+        "url": "https://fr.allafrica.com/stories/202511120164.html",
+        "editeur": "AllAfrica",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Objectif 30x30 : protéger 30 % de la planète",
+    "resume": "Projet annoncé : le cadre mondial de Kunming-Montréal vise à conserver d'ici 2030 au moins 30 % des terres et des mers.",
+    "description": "Projet annoncé : Adopté en décembre 2022 par les parties à la Convention sur la diversité biologique, l'objectif 3 exige une protection efficace, équitable et respectueuse des peuples autochtones. Les aires protégées couvrent encore nettement moins de 30 % des océans.",
+    "annee": 2030,
+    "dateEvenement": null,
+    "lieu": null,
+    "image": "/img/cartes/coral-reef-at-green-island-qut-7257-1.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Climat et biodiversité",
+    "sources": [
+      {
+        "titre": "IUCN's work on 30x30",
+        "url": "https://iucn.org/our-work/topic/effective-protected-areas/iucns-work-30x30",
+        "editeur": "UICN",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "30x30 guide : inclusive, equitable and effective implementation of Target 3",
+        "url": "https://www.unccd.int/resources/unccd-library/30x30-guide-inclusive-equitable-and-effective-implementation-target-3",
+        "editeur": "CNULCD (ONU)",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "L'Europe vise -90 % d'émissions en 2040",
+    "resume": "Projet annoncé : depuis 2026, la loi européenne sur le climat impose une baisse de 90 % des émissions nettes en 2040 par rapport à 1990.",
+    "description": "Projet annoncé : Votée par le Parlement européen en février 2026 et adoptée par le Conseil en mars, cette étape intermédiaire mène vers la neutralité climatique de 2050. Une petite part de l'effort peut passer par des crédits carbone internationaux.",
+    "annee": 2040,
+    "dateEvenement": null,
+    "lieu": "Union européenne",
+    "image": "/img/cartes/european-parliament-strasbourg-hemicycle-diliff.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Climat et biodiversité",
+    "sources": [
+      {
+        "titre": "2040 climate target",
+        "url": "https://climate.ec.europa.eu/areas-action/climate-strategies-targets/2040-climate-target_en",
+        "editeur": "Commission européenne",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "EU climate law : a 2040 emissions reduction target of 90% for the EU",
+        "url": "https://www.europarl.europa.eu/news/en/press-room/20260205IPR33620/eu-climate-law-a-2040-emissions-reduction-target-of-90-for-the-eu",
+        "editeur": "Parlement européen",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "La couche d'ozone retrouve son état de 1980",
+    "resume": "Projet annoncé : selon l'évaluation scientifique OMM-PNUE publiée en 2023, l'ozone devrait revenir vers 2040 à son niveau de 1980, hors régions polaires.",
+    "description": "Projet annoncé : Grâce au Protocole de Montréal, la couche d'ozone se reconstitue : retour prévu vers 2040 pour la moyenne mondiale, 2045 en Arctique et 2066 en Antarctique, si les politiques actuelles sont maintenues.",
+    "annee": 2040,
+    "dateEvenement": null,
+    "lieu": "Stratosphère",
+    "image": "/img/cartes/2012-antarctic-ozone-hole.jpg",
+    "rarete": "legendaire",
+    "valeurJetons": 100,
+    "categorie": "Climat et biodiversité",
+    "sources": [
+      {
+        "titre": "Ozone layer recovery is on track, helping avoid global warming by 0.5°C",
+        "url": "https://wmo.int/news/media-centre/ozone-layer-recovery-track-helping-avoid-global-warming-05degc",
+        "editeur": "Organisation météorologique mondiale",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Scientific Assessment of Ozone Depletion 2022 : Executive Summary",
+        "url": "https://csl.noaa.gov/assessments/ozone/2022/executivesummary/",
+        "editeur": "NOAA / OMM / PNUE",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Le traité mondial contre la pollution plastique entre en vigueur",
+    "resume": "Fiction prospective : un traité contraignant limitant la production de plastique vierge entrerait en vigueur après sa ratification.",
+    "description": "Fiction prospective : Les négociations engagées sous l'égide de l'ONU depuis 2022 n'avaient pas abouti à un texte final lors de la rédaction de cette carte. On imagine ici leur aboutissement et l'entrée en vigueur du traité. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2032,
+    "dateEvenement": null,
+    "lieu": null,
+    "image": "/img/cartes/plastic-pollution-in-santa-luzia-cape-verde.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Climat et biodiversité",
+    "sources": []
+  },
+  {
+    "titre": "La Grande Muraille verte est achevée",
+    "resume": "Fiction prospective : une bande de végétation de 8 000 km traverserait l'Afrique, du Sénégal à Djibouti.",
+    "description": "Fiction prospective : La Grande Muraille verte, lancée en 2007 par l'Union africaine, vise à restaurer 100 millions d'hectares de terres dégradées au Sahel. On imagine ici son achèvement, qui reste aujourd'hui lointain. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2037,
+    "dateEvenement": null,
+    "lieu": "Sahel, Afrique",
+    "image": null,
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Climat et biodiversité",
+    "sources": []
+  },
+  {
+    "titre": "Le CO2 atmosphérique commence à baisser",
+    "resume": "Fiction prospective : pour la première fois depuis l'ère industrielle, la concentration de CO2 mesurée à Mauna Loa baisserait plusieurs années de suite.",
+    "description": "Fiction prospective : Cette baisse supposerait des émissions mondiales nettes proches de zéro. On imagine ici la courbe de Keeling, symbole du réchauffement, qui s'inverse enfin. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2045,
+    "dateEvenement": null,
+    "lieu": "Mauna Loa, Hawaï",
+    "image": "/img/cartes/keeling-curve-up-to-date-mlo-record.png",
+    "rarete": "legendaire",
+    "valeurJetons": 100,
+    "categorie": "Climat et biodiversité",
+    "sources": []
+  },
+  {
+    "titre": "Éradication certifiée du poliovirus sauvage",
+    "resume": "Projet annoncé : l'Initiative mondiale pour l'éradication de la poliomyélite vise fin 2027 la certification de l'éradication du poliovirus sauvage de type 1.",
+    "description": "Projet annoncé : En 2024, la stratégie de l'IMEP a été prolongée jusqu'en 2029 avec un budget de 6,9 milliards de dollars. Après la variole, la polio deviendrait la deuxième maladie humaine éradiquée ; la transmission persiste encore au Pakistan et en Afghanistan.",
+    "annee": 2027,
+    "dateEvenement": null,
+    "lieu": null,
+    "image": null,
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Santé",
+    "sources": [
+      {
+        "titre": "Polio eradication strategy 2022–2026 : delivering on a promise, extension to 2029",
+        "url": "https://www.who.int/publications/i/item/9789240109506",
+        "editeur": "Organisation mondiale de la santé",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "GPEI Strategy extension",
+        "url": "https://polioeradication.org/wp-content/uploads/2024/11/GPEI-Strategy-extension-20241113.pdf",
+        "editeur": "GPEI",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Objectifs 90-70-90 contre le cancer du col de l'utérus",
+    "resume": "Projet annoncé : l'OMS vise pour 2030 90 % de filles vaccinées contre le HPV, 70 % de femmes dépistées et 90 % de femmes traitées.",
+    "description": "Projet annoncé : Adoptée en 2020 par l'Assemblée mondiale de la santé, la stratégie doit faire du cancer du col le premier cancer éliminé comme problème de santé publique (moins de 4 cas pour 100 000 femmes).",
+    "annee": 2030,
+    "dateEvenement": null,
+    "lieu": null,
+    "image": "/img/cartes/hpv-vaccine-gardasil2016japan.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Santé",
+    "sources": [
+      {
+        "titre": "World Health Assembly adopts global strategy to accelerate cervical cancer elimination",
+        "url": "https://www.who.int/news/item/19-08-2020-world-health-assembly-adopts-global-strategy-to-accelerate-cervical-cancer-elimination",
+        "editeur": "Organisation mondiale de la santé",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Cervical Cancer Elimination Initiative",
+        "url": "https://www.who.int/initiatives/cervical-cancer-elimination-initiative",
+        "editeur": "Organisation mondiale de la santé",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Fin du sida comme menace de santé publique",
+    "resume": "Projet annoncé : l'ONU vise 2030 pour mettre fin au sida comme menace de santé publique (objectif de développement durable 3.3).",
+    "description": "Projet annoncé : Plusieurs pays, dont le Botswana et le Rwanda, ont déjà atteint les objectifs 95-95-95 de dépistage, de traitement et de charge virale indétectable. Mais le rapport 2026 du Secrétaire général souligne que les nouvelles infections restent bien au-dessus des cibles.",
+    "annee": 2030,
+    "dateEvenement": null,
+    "lieu": null,
+    "image": "/img/cartes/aids-schleife-berlin-2006.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Santé",
+    "sources": [
+      {
+        "titre": "Recommended 2030 targets for HIV",
+        "url": "https://unaids.org/en/recommended-2030-targets-for-hiv",
+        "editeur": "ONUSIDA",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      },
+      {
+        "titre": "Rapport du Secrétaire général sur le sida (2026)",
+        "url": "https://www.unaids.org/sites/default/files/2026-05/SG-Report-AIDS.pdf",
+        "editeur": "ONUSIDA",
+        "extrait": null,
+        "dateVerification": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "titre": "Un vaccin universel contre la grippe",
+    "resume": "Fiction prospective : un vaccin ciblant les parties stables du virus protégerait pendant des années contre toutes les grippes saisonnières.",
+    "description": "Fiction prospective : Aujourd'hui, le vaccin antigrippal doit être reformulé chaque année. On imagine ici une injection unique valable plusieurs saisons et efficace contre les souches pandémiques. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2036,
+    "dateEvenement": null,
+    "lieu": null,
+    "image": "/img/cartes/influenza-virus.jpg",
+    "rarete": "epique",
+    "valeurJetons": 50,
+    "categorie": "Santé",
+    "sources": []
+  },
+  {
+    "titre": "La drépanocytose guérie en une injection en Afrique",
+    "resume": "Fiction prospective : une thérapie génique contre la drépanocytose deviendrait accessible dans les hôpitaux publics d'Afrique de l'Ouest.",
+    "description": "Fiction prospective : Des thérapies par édition génétique existent depuis 2023 mais coûtent plusieurs millions d'euros et restent réservées aux pays riches. On imagine ici une version simplifiée et abordable, là où vivent la plupart des malades. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2041,
+    "dateEvenement": null,
+    "lieu": "Afrique de l'Ouest",
+    "image": "/img/cartes/red-blood-cells-in-sickle-cell-disease.jpg",
+    "rarete": "rare",
+    "valeurJetons": 25,
+    "categorie": "Santé",
+    "sources": []
+  },
+  {
+    "titre": "Le paludisme éliminé d'Afrique de l'Ouest",
+    "resume": "Fiction prospective : grâce aux vaccins, aux moustiquaires et à la surveillance, aucune transmission locale du paludisme ne serait plus enregistrée en Afrique de l'Ouest.",
+    "description": "Fiction prospective : Le paludisme tue encore plus de 600 000 personnes par an, surtout des enfants africains. On imagine ici la certification par l'OMS d'une région entière libérée de la maladie. Souvenir du futur imaginé par l'équipe du musée : cet événement n'a pas eu lieu et aucune source ne l'atteste.",
+    "annee": 2043,
+    "dateEvenement": null,
+    "lieu": "Afrique de l'Ouest",
+    "image": "/img/cartes/anophelesgambiaemosquito.jpg",
+    "rarete": "legendaire",
+    "valeurJetons": 100,
+    "categorie": "Santé",
+    "sources": []
+  }
+]
