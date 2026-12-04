@@ -283,10 +283,10 @@
 		const scene = getScene();
 		const engine = scene && scene.getEngine();
 		const cam = scene && scene.activeCamera;
-		if (!cam || !window.MediaRecorder) { alert('Recording is not supported here.'); return; }
+		if (!cam || !window.MediaRecorder) { alert('L’enregistrement n’est pas disponible sur ce navigateur.'); return; }
 
 		const meshes = artworkMeshes(scene);
-		if (!meshes.length) { alert('No artworks in this room.'); return; }
+		if (!meshes.length) { alert('Aucune œuvre dans cette salle.'); return; }
 
 		const canvas = engine.getRenderingCanvas();
 		const saved = {
@@ -411,9 +411,9 @@
 
 	let button = null;
 	const BUTTON_STATES = {
-		idle:      { label: IS_MOBILE ? 'Record & share' : 'Record video', dot: '#818cf8' },
-		recording: { label: 'Stop',           dot: '#ef4444' },
-		share:     { label: 'Share video',    dot: '#a78bfa' },
+		idle:      { label: IS_MOBILE ? 'Filmer et partager' : 'Filmer la visite', dot: '#818cf8' },
+		recording: { label: 'Arrêter',           dot: '#ef4444' },
+		share:     { label: 'Partager la vidéo',    dot: '#a78bfa' },
 	};
 	function setButton(state) {
 		button.querySelector('span').textContent = BUTTON_STATES[state].label;
@@ -423,7 +423,7 @@
 	function mountButton() {
 		button = document.createElement('button');
 		button.type = 'button';
-		button.title = 'Record a vertical tour of 3 artworks';
+		button.title = 'Filmer une visite verticale de 3 œuvres';
 		// Top-right, mirroring the map button (top-left); the overlay owns the bottom edge.
 		const inset = window.matchMedia('(max-width: 600px)').matches ? 12 : 20;
 		// Generator preview: the parent's "Close Preview" button owns the top-right corner (top 12, ~37 high).

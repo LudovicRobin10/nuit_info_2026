@@ -220,7 +220,7 @@ function setCinematicButtonState(active){
 	// the tooltip/label, but never touch textContent (that would wipe the inline SVG).
 	document.querySelectorAll('.cinematic-button').forEach(btn => {
 		btn.classList.toggle('active', active);
-		btn.title = active ? 'Stop cinematic visit' : 'Cinematic visit';
+		btn.title = active ? 'Arrêter la visite automatique' : 'Visite automatique';
 		btn.setAttribute('aria-label', btn.title);
 	});
 }
@@ -309,23 +309,23 @@ function buildUi() {
 	badge.href = 'https://openvgal.com';
 	badge.target = '_blank';
 	badge.rel = 'noopener';
-	badge.innerHTML = LOGO_MARK + '<span>Made with OpenVGal</span>';
+	badge.innerHTML = LOGO_MARK + '<span>Réalisé avec OpenVGal</span>';
 	document.body.appendChild(badge);
 
 	// Bottom right: help, prev/next, cinematic, volume.
 	const controls = document.createElement('div');
 	controls.id = 'ovg-controls';
 	controls.innerHTML =
-		'<button type="button" class="ovg-btn" title="Help" aria-label="Help" onclick="toggleHelp()">'
+		'<button type="button" class="ovg-btn" title="Aide" aria-label="Aide" onclick="toggleHelp()">'
 		+ '<svg ' + ICON_ATTRS.replace('stroke-width="2"', 'stroke-width="2.75"') + '><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button>'
-		+ '<button type="button" class="ovg-btn" title="Previous artwork" aria-label="Previous artwork" onclick="manual_move_backward()">'
+		+ '<button type="button" class="ovg-btn" title="Œuvre précédente" aria-label="Œuvre précédente" onclick="manual_move_backward()">'
 		+ '<svg ' + ICON_ATTRS + '><polygon points="16 5 7 12 16 19" fill="currentColor"/></svg></button>'
-		+ '<button type="button" class="ovg-btn" title="Next artwork" aria-label="Next artwork" onclick="manual_move_forward()">'
+		+ '<button type="button" class="ovg-btn" title="Œuvre suivante" aria-label="Œuvre suivante" onclick="manual_move_forward()">'
 		+ '<svg ' + ICON_ATTRS + '><polygon points="8 5 17 12 8 19" fill="currentColor"/></svg></button>'
-		+ '<button type="button" class="ovg-btn cinematic-button" title="Cinematic visit" aria-label="Cinematic visit" onclick="CB_cinematic_visit()">' + CINEMATIC_ICON + '</button>'
+		+ '<button type="button" class="ovg-btn cinematic-button" title="Visite automatique" aria-label="Visite automatique" onclick="CB_cinematic_visit()">' + CINEMATIC_ICON + '</button>'
 		+ '<div id="ovg-volume">'
-		+ '<div id="ovg-volume-pop"><input id="ovg-volume-range" type="range" min="0" max="1" step="0.05" value="1" aria-label="Music volume"></div>'
-		+ '<button type="button" id="ovg-volume-btn" class="ovg-btn" title="Music volume" aria-label="Music volume" aria-expanded="false">' + SPEAKER_ICON + '</button>'
+		+ '<div id="ovg-volume-pop"><input id="ovg-volume-range" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume de la musique"></div>'
+		+ '<button type="button" id="ovg-volume-btn" class="ovg-btn" title="Volume de la musique" aria-label="Volume de la musique" aria-expanded="false">' + SPEAKER_ICON + '</button>'
 		+ '</div>';
 	document.body.appendChild(controls);
 
@@ -353,7 +353,7 @@ function buildUi() {
 	document.body.insertAdjacentHTML('beforeend',
 		'<div id="ovg-sheet-backdrop"></div>'
 		+ '<section id="ovg-sheet" role="dialog" aria-modal="true" aria-labelledby="ovg-sheet-title">'
-		+ '<button type="button" id="ovg-sheet-close" class="ovg-btn" aria-label="Close">'
+		+ '<button type="button" id="ovg-sheet-close" class="ovg-btn" aria-label="Fermer">'
 		+ '<svg ' + ICON_ATTRS + '><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'
 		+ '<div id="ovg-sheet-actions"></div>'
 		+ '<div id="ovg-sheet-body"><h2 id="ovg-sheet-title"></h2><p id="ovg-sheet-subtitle"></p><p id="ovg-sheet-panel" hidden></p><div id="ovg-sheet-fields" hidden></div></div>'
@@ -370,7 +370,7 @@ function buildUi() {
 		like.type = 'button';
 		like.id = 'ovg-like';
 		like.className = 'ovg-btn';
-		like.setAttribute('aria-label', 'Like this artwork');
+		like.setAttribute('aria-label', 'J’aime cette œuvre');
 		like.setAttribute('aria-pressed', 'false');
 		like.innerHTML = '<svg ' + ICON_ATTRS + '><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3'
 			+ 'c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
@@ -393,7 +393,7 @@ function buildUi() {
 		const mail = document.createElement('button');
 		mail.type = 'button';
 		mail.className = 'ovg-btn';
-		mail.setAttribute('aria-label', 'Enquire about this artwork');
+		mail.setAttribute('aria-label', 'Se renseigner sur cette œuvre');
 		mail.innerHTML = '<svg ' + ICON_ATTRS + '><rect x="2" y="4" width="20" height="16" rx="2"/>'
 			+ '<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
 		mail.addEventListener('click', () => {
@@ -452,7 +452,7 @@ function openArtworkSheet(idx) {
 	const rows = pose.meta.fields.slice();
 	// width/height are the artwork's real size in cm.
 	const w = Number(pose.item.width), h = Number(pose.item.height);
-	if (w > 0 && h > 0) rows.push({ label: 'Dimensions', text: w + ' × ' + h + ' cm' });
+	// Musée : la taille du cadre n'a pas de sens pour une carte, on ne l'affiche pas.
 	rows.forEach(f => {
 		const row = document.createElement('div');
 		row.className = 'ovg-sheet-field';
@@ -527,8 +527,8 @@ function loadOverlay() {
 
     const promise = cdnUrl
         ? fetchText(cdnUrl).then(html => initOverlay(html, cdnBase + '/core/'))
-            .catch(() => fetchText('overlay.html').then(html => initOverlay(html)))
-        : fetchText('overlay.html').then(html => initOverlay(html));
+            .catch(() => fetchText('overlay.html?v=fr2').then(html => initOverlay(html)))
+        : fetchText('overlay.html?v=fr2').then(html => initOverlay(html));
 
     promise.catch(e => console.warn('Failed to load overlay:', e));
 }
