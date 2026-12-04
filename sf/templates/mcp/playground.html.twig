@@ -1,0 +1,223 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Assistant MCP — Musée 2046{% endblock %}
+
+{% block body %}
+{# ══════ HERO ══════ #}
+<section class="mcp-hero section-musee section-musee--sombre">
+    <div class="mcp-hero__glow"></div>
+    <div class="mcp-hero__glow2"></div>
+    <span class="scroll-glyph" style="font-size:6rem;left:8%;top:20%;opacity:.15;" data-scroll-float="1.2">⬡</span>
+    <span class="scroll-glyph" style="font-size:4rem;right:10%;top:30%;opacity:.1;" data-scroll-float="1.5">◆</span>
+    <span class="scroll-glyph" style="font-size:5rem;left:15%;bottom:20%;opacity:.1;" data-scroll-float="1">+</span>
+    <span class="scroll-glyph" style="font-size:3rem;right:15%;bottom:25%;opacity:.12;" data-scroll-float="1.3">◇</span>
+    <div class="mcp-hero__content">
+        <span class="mcp-hero__badge">Challenge Cyberg · IA qu'à demander</span>
+        <h1 class="mcp-hero__title">
+            <span>L'ASSISTANT</span>
+            <em>MCP</em>
+        </h1>
+        <p class="m-text" style="color:var(--color-2);max-width:38em;">Posez vos questions en langage naturel. L'assistant interroge le musée via le protocole <strong style="color:var(--color-4);">Model Context Protocol</strong> et vous répond en temps réel.</p>
+
+        <div class="mcp-hero__stats">
+            <div class="mcp-hero__stat">
+                <span class="mcp-hero__stat-number">4</span>
+                <span class="mcp-hero__stat-label">Outils MCP</span>
+            </div>
+            <div class="mcp-hero__stat-divider"></div>
+            <div class="mcp-hero__stat">
+                <span class="mcp-hero__stat-number">2</span>
+                <span class="mcp-hero__stat-label">Actions réelles</span>
+            </div>
+            <div class="mcp-hero__stat-divider"></div>
+            <div class="mcp-hero__stat">
+                <span class="mcp-hero__stat-number">JSON-RPC</span>
+                <span class="mcp-hero__stat-label">Protocole 2.0</span>
+            </div>
+        </div>
+
+        <a href="#mcp-chat-section" class="bouton" style="justify-self:start;margin-top:.5rem;">Commencer à explorer</a>
+    </div>
+    <div class="mcp-hero__scroll-hint"><span></span>EXPLORER</div>
+</section>
+
+{# ══════ SCHEMA PROTOCOLE ══════ #}
+<section class="section-musee section-musee--sombre mcp-schema-section" style="position:relative;">
+    <span class="scroll-glyph" style="font-size:8rem;left:4%;top:10%;" data-scroll-float="1.2">◆</span>
+    <span class="scroll-glyph" style="font-size:10rem;right:5%;bottom:8%;" data-scroll-float="1.5">+</span>
+    <div data-scroll-slide="up" style="text-align:center;max-width:60rem;margin:0 auto;">
+        <h2><em>Comment</em> ça fonctionne</h2>
+        <p class="m-text" style="color:var(--color-2);max-width:40em;margin:0 auto 2.5rem;">Le serveur MCP expose des outils via JSON-RPC 2.0. L'assistant analyse votre question, choisit l'outil adapté, et formate la réponse.</p>
+        <div class="mcp-flow">
+            <div class="mcp-flow__step">
+                <div class="mcp-flow__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                <div class="mcp-flow__label">Votre question</div>
+                <div class="mcp-flow__sub">Langage naturel</div>
+            </div>
+            <div class="mcp-flow__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="mcp-flow__step">
+                <div class="mcp-flow__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.57-3.25 3.93A1 1 0 0 0 12 11v2"/><circle cx="12" cy="17" r="4"/><path d="M9.5 15.5L12 17l2.5-1.5M4 10c0-1.1.9-2 2-2M18 10c0-1.1.9-2 2-2"/></svg></div>
+                <div class="mcp-flow__label">Assistant</div>
+                <div class="mcp-flow__sub">Analyse & routage</div>
+            </div>
+            <div class="mcp-flow__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="mcp-flow__step">
+                <div class="mcp-flow__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+                <div class="mcp-flow__label">Serveur MCP</div>
+                <div class="mcp-flow__sub">JSON-RPC 2.0</div>
+            </div>
+            <div class="mcp-flow__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="mcp-flow__step">
+                <div class="mcp-flow__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v6c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 11v6c0 1.66 4.03 3 9 3s9-1.34 9-3v-6"/></svg></div>
+                <div class="mcp-flow__label">Base de données</div>
+                <div class="mcp-flow__sub">Doctrine ORM</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ══════ OUTILS ══════ #}
+<section class="section-musee section-musee--accent" style="position:relative;">
+    <span class="scroll-glyph" style="font-size:12rem;right:3%;top:5%;" data-scroll-float="1">⬡</span>
+    <h2 data-scroll-slide="left" style="text-align:center;"><em>4 outils</em> MCP</h2>
+    <div class="mcp-tools-grid">
+        <div class="mcp-tool-card" data-scroll-slide="up">
+            <div class="mcp-tool-card__header">
+                <span class="mcp-tool-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span>
+                <span class="mcp-badge">Lecture</span>
+            </div>
+            <h3>rechercher_inventions</h3>
+            <p>Recherche dans la chronologie. Filtres : mot-clé, période, catégorie.</p>
+            <code class="mcp-tool-card__example">« Quelles inventions spatiales après 2020 ? »</code>
+        </div>
+        <div class="mcp-tool-card" data-scroll-slide="up">
+            <div class="mcp-tool-card__header">
+                <span class="mcp-tool-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span>
+                <span class="mcp-badge">Lecture</span>
+            </div>
+            <h3>consulter_fiche</h3>
+            <p>Fiche complète : description, sources, vérification, rareté, valeur.</p>
+            <code class="mcp-tool-card__example">« Parle-moi du télescope James Webb »</code>
+        </div>
+        <div class="mcp-tool-card" data-scroll-slide="up">
+            <div class="mcp-tool-card__header">
+                <span class="mcp-tool-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <span class="mcp-badge mcp-badge--action">Action</span>
+            </div>
+            <h3>controler_sources</h3>
+            <p>Vérifie les sources et enregistre un verdict. Modifie le statut en base.</p>
+            <code class="mcp-tool-card__example">« Vérifie les sources de la carte 5 »</code>
+        </div>
+        <div class="mcp-tool-card" data-scroll-slide="up">
+            <div class="mcp-tool-card__header">
+                <span class="mcp-tool-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+                <span class="mcp-badge mcp-badge--action">Action</span>
+            </div>
+            <h3>tourner_la_roue</h3>
+            <p>Casino : mise 5 jetons, gains 0-50. Impact réel sur le solde.</p>
+            <code class="mcp-tool-card__example">« Tente ma chance à la roue »</code>
+        </div>
+    </div>
+</section>
+
+{# ══════ CHAT ══════ #}
+<section class="section-musee section-musee--sombre" id="mcp-chat-section" style="position:relative;">
+    <span class="scroll-glyph" style="font-size:9rem;left:3%;bottom:15%;" data-scroll-float="1.3">◇</span>
+    <div class="mcp-chat-container" data-scroll-slide="up">
+        <div class="mcp-chat-header">
+            <div>
+                <h2 style="margin:0;">Assistant du Musée</h2>
+                <span class="m-text-2" style="color:var(--color-2);">Connecté au serveur MCP · 4 outils disponibles</span>
+            </div>
+            <div class="mcp-chat-status">
+                <span class="mcp-chat-dot"></span> En ligne
+            </div>
+        </div>
+
+        <div class="mcp-chat-messages" id="mcp-messages">
+            <div class="mcp-msg mcp-msg--bot">
+                <div class="mcp-msg__avatar">🤖</div>
+                <div class="mcp-msg__body">
+                    <div class="mcp-msg__text">Bonjour ! Je suis l'assistant du Musée 2046. Je peux rechercher des inventions, consulter des fiches détaillées, contrôler les sources, ou tenter la roue du casino. Que souhaitez-vous ?</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mcp-chat-suggestions" id="mcp-suggestions">
+            <button class="mcp-suggestion" data-q="Quelles sont les inventions spatiales ?">🚀 Inventions spatiales</button>
+            <button class="mcp-suggestion" data-q="Parle-moi de ChatGPT">🤖 Fiche ChatGPT</button>
+            <button class="mcp-suggestion" data-q="Vérifie les sources de la carte 13">🛡️ Contrôler carte 13</button>
+            <button class="mcp-suggestion" data-q="Tourne la roue du casino">🎰 Tenter la roue</button>
+        </div>
+
+        <form class="mcp-chat-input" id="mcp-form">
+            <input type="text" id="mcp-input" placeholder="Posez votre question au musée…" autocomplete="off">
+            <button type="submit" class="bouton">Envoyer</button>
+        </form>
+    </div>
+</section>
+
+{# ══════ DEMO TECHNIQUE ══════ #}
+<section class="section-musee section-musee--accent" style="position:relative;">
+    <div data-scroll-slide="up" style="max-width:60rem;margin:0 auto;">
+        <h2 style="text-align:center;"><em>Démo</em> technique</h2>
+        <p class="m-text" style="color:var(--color-2);text-align:center;max-width:40em;margin:0 auto 2rem;">Console brute pour le jury : envoyez des requêtes JSON-RPC directement au serveur MCP.</p>
+        <div class="mcp-demo-grid">
+            <div>
+                <div class="mcp-box">
+                    <label class="m-text-2" style="color:var(--color-4);">Clé API</label>
+                    <input type="text" id="mcp-key" value="musee2046-mcp-secret" class="mcp-input-raw">
+                </div>
+                <div class="mcp-box" style="margin-top:.8rem;">
+                    <label class="m-text-2" style="color:var(--color-4);">Méthode</label>
+                    <select id="mcp-method" class="mcp-input-raw">
+                        <option value="initialize">initialize</option>
+                        <option value="tools/list">tools/list</option>
+                        <option value="tools/call" selected>tools/call</option>
+                        <option value="ping">ping</option>
+                    </select>
+                </div>
+                <div class="mcp-box" style="margin-top:.8rem;" id="mcp-tool-section">
+                    <label class="m-text-2" style="color:var(--color-4);">Outil</label>
+                    <select id="mcp-tool" class="mcp-input-raw">
+                        <option value="rechercher_inventions">rechercher_inventions</option>
+                        <option value="consulter_fiche">consulter_fiche</option>
+                        <option value="controler_sources">controler_sources</option>
+                        <option value="tourner_la_roue">tourner_la_roue</option>
+                    </select>
+                </div>
+                <div class="mcp-box" style="margin-top:.8rem;" id="mcp-args-section">
+                    <label class="m-text-2" style="color:var(--color-4);">Arguments (JSON)</label>
+                    <textarea id="mcp-args" rows="4" class="mcp-input-raw" style="resize:vertical;">{"mot_cle": ""}</textarea>
+                </div>
+                <button class="bouton" id="mcp-send" style="margin-top:1rem;">Envoyer JSON-RPC</button>
+            </div>
+            <div>
+                <div class="mcp-box">
+                    <label class="m-text-2" style="color:var(--color-4);">Requête</label>
+                    <pre id="mcp-request" class="mcp-pre"></pre>
+                </div>
+                <div class="mcp-box" style="margin-top:.8rem;">
+                    <label class="m-text-2" style="color:var(--color-4);">Réponse</label>
+                    <pre id="mcp-response" class="mcp-pre" style="min-height:14rem;"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ══════ FOOTER SECTION ══════ #}
+<section class="section-musee section-musee--sombre" style="text-align:center;">
+    <div data-scroll-slide="up" style="display:grid;gap:1rem;justify-items:center;">
+        <span class="m-text-2" style="color:var(--color-4);">Model Context Protocol</span>
+        <h2>L'IA au service du <em>musée</em></h2>
+        <p class="m-text" style="color:var(--color-2);max-width:32em;">Serveur MCP intégré à Symfony, 4 outils dont 2 actions réelles, authentification par clé API, playground interactif.</p>
+        <span class="m-text-2" style="color:var(--color-3);">Équipe ClaudeAvecUneMoustache · Nuit de l'Info 2026</span>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="{{ asset('css/mcp.css') }}">
+<script src="{{ asset('js/mcp.js') }}" defer></script>
+{% endblock %}
