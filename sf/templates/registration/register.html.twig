@@ -8,6 +8,7 @@
             <h1 class="m-text-4">Créer un compte</h1>
             {{ form_errors(registrationForm) }}
             {{ form_start(registrationForm, {attr: {class: 'auth-form__fields'}}) }}
+                {{ form_row(registrationForm.pseudo, {row_attr: {class: 'm-field'}, label_attr: {class: 'm-field__label'}, attr: {class: 'm-field__input'}}) }}
                 {{ form_row(registrationForm.email, {row_attr: {class: 'm-field'}, label_attr: {class: 'm-field__label'}, attr: {class: 'm-field__input'}}) }}
                 {{ form_row(registrationForm.plainPassword.first, {row_attr: {class: 'm-field'}, label_attr: {class: 'm-field__label'}, attr: {class: 'm-field__input'}}) }}
                 {{ form_row(registrationForm.plainPassword.second, {row_attr: {class: 'm-field'}, label_attr: {class: 'm-field__label'}, attr: {class: 'm-field__input'}}) }}
