@@ -54,9 +54,11 @@ class McpController extends AbstractController
         return $this->render('mcp/playground.html.twig');
     }
 
-    #[Route('/api/mcp/chat', name: 'mcp_chat', methods: ['POST'])]
+    #[Route('/api/mcp/chat', name: 'mcp_chat', methods: ['POST'], format: 'json')]
     public function chat(Request $request): JsonResponse
     {
+        $request->setRequestFormat('json');
+
         $body = json_decode($request->getContent(), true);
         $question = trim($body['question'] ?? '');
         if ($question === '') {
@@ -66,7 +68,12 @@ class McpController extends AbstractController
         try {
             $response = $this->assistant->answer($question);
         } catch (\Throwable $e) {
-            return new JsonResponse(['error' => 'Erreur interne : ' . $e->getMessage()], 500);
+            return new JsonResponse([
+                'error' => 'Erreur interne : ' . $e->getMessage(),
+                'message' => 'Une erreur est survenue. Réessayez.',
+                'steps' => [],
+                'cards' => [],
+            ], 200);
         }
 
         return new JsonResponse($response);

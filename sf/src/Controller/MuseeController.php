@@ -148,4 +148,49 @@ class MuseeController extends AbstractController
     {
         return $this->render('musee/casino.html.twig');
     }
+
+    #[Route('/casino/spin', name: 'casino_spin', methods: ['POST'])]
+    public function casinoSpin(Request $request, TokenService $tokens): JsonResponse
+    {
+        if (!$this->isCsrfTokenValid('casino_spin', $request->getPayload()->getString('_token'))) {
+            return $this->json(['error' => 'Token CSRF invalide.'], 403);
+        }
+
+        $cost = 5;
+        $balance = $tokens->getBalance();
+        if ($balance < $cost) {
+            return $this->json(['error' => "Solde insuffisant ($balance jetons). Il faut $cost jetons."], 400);
+        }
+
+        $tokens->removeTokens($cost);
+
+        $segments = [
+            ['label' => '0', 'value' => 0, 'color' => '#1a2e3a'],
+            ['label' => '2', 'value' => 2, 'color' => '#2a4a5a'],
+            ['label' => '5', 'value' => 5, 'color' => '#1a2e3a'],
+            ['label' => '0', 'value' => 0, 'color' => '#2a4a5a'],
+            ['label' => '10', 'value' => 10, 'color' => '#1a2e3a'],
+            ['label' => '2', 'value' => 2, 'color' => '#2a4a5a'],
+            ['label' => '25', 'value' => 25, 'color' => '#1a2e3a'],
+            ['label' => '5', 'value' => 5, 'color' => '#2a4a5a'],
+            ['label' => '50', 'value' => 50, 'color' => '#eab12f'],
+            ['label' => '0', 'value' => 0, 'color' => '#2a4a5a'],
+            ['label' => '15', 'value' => 15, 'color' => '#1a2e3a'],
+            ['label' => '2', 'value' => 2, 'color' => '#2a4a5a'],
+        ];
+
+        $winIndex = array_rand($segments);
+        $gain = $segments[$winIndex]['value'];
+
+        if ($gain > 0) {
+            $tokens->addTokens($gain);
+        }
+
+        return $this->json([
+            'winIndex' => $winIndex,
+            'gain' => $gain,
+            'balance' => $tokens->getBalance(),
+            'segments' => $segments,
+        ]);
+    }
 }
