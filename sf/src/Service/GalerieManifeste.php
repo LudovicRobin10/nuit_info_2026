@@ -118,6 +118,8 @@ class GalerieManifeste
                         ],
                     ],
                     'fiche_url' => $this->urls->generate('fiche', ['id' => $carte->getId()]),
+                    // Casse-briques de la salle, qui révèle cette carte
+                    'jeu_url' => $this->urls->generate('jeu_salle', ['id' => $categorie->getId(), 'fiche' => $carte->getId()]),
                 ];
             }
 

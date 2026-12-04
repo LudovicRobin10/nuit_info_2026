@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Casse-briques — Choisissez une salle{% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{{ asset('jeu/casse-briques.css') }}">
+<section class="section-musee section-musee--sombre jeu-salle">
+    <div class="jeu-salle__header">
+        <h1>Brisez le <em style="color:var(--or);">brouillard</em> de l'oubli</h1>
+        <p class="m-text" style="color:var(--doux);max-width:40rem;margin:0 auto;">Chaque salle du musée est menacée. Cassez les briques pour révéler une invention et sauver la mémoire de l'humanité.</p>
+    </div>
+
+    <div class="jeu-portes">
+        {% for s in salles %}
+            {% set sauvee = s.categorie.id in sallesSauvees %}
+            <a class="jeu-porte{{ sauvee ? ' jeu-porte--sauvee' }}" href="{{ path('jeu_salle', {id: s.categorie.id}) }}">
+                <span class="jeu-porte__num">Salle {{ loop.index }}</span>
+                <h2>{{ s.categorie.libelle }}</h2>
+                <span class="jeu-porte__nb">{{ s.nbCartes }} invention{{ s.nbCartes > 1 ? 's' }} à sauver</span>
+                {% if sauvee %}<span class="jeu-porte__badge">Sauvée</span>{% endif %}
+            </a>
+        {% endfor %}
+    </div>
+
+    <p><a class="jeu-salle__retour" href="{{ path('galerie') }}">Explorer la galerie 3D &rarr;</a></p>
+</section>
+{% endblock %}

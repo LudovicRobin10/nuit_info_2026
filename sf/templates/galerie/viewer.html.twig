@@ -11,6 +11,8 @@
 	<script>
 		window.openvgal_location = {{ asset('galerie')|json_encode|raw }};
 		window.openvgal_cdn_base = '';
+		// Casse-briques : nom de salle (porte) -> URL du jeu de la salle
+		window.JEU_SALLES = { {% for id, nom in salles %}{{ nom|json_encode|raw }}: {{ path('jeu_salle', {id: id})|json_encode|raw }}{{ loop.last ? '' : ', ' }}{% endfor %} };
 		{% if salleDepart %}
 		// ?salle=<id> : on traduit en ?gallery=<nom de salle>, lu au démarrage par le moteur
 		(function () {
@@ -770,6 +772,17 @@
             info.appendChild(countEl);
 
             card.appendChild(info);
+
+            // Bouton casse-briques de la salle
+            if (window.JEU_SALLES && Object.prototype.hasOwnProperty.call(window.JEU_SALLES, galleryName)) {
+                var playLink = document.createElement('a');
+                playLink.className = 'jeu-sauver jeu-sauver--carte';
+                playLink.href = window.JEU_SALLES[galleryName];
+                playLink.textContent = '\u{1F3AE} Sauver cette salle';
+                playLink.onclick = function (e) { e.stopPropagation(); };
+                card.appendChild(playLink);
+            }
+
             grid.appendChild(card);
         }
     }
@@ -876,6 +889,14 @@
             font-weight: 600; text-decoration: none;
         }
         #ovg-fiche-lien:hover { text-decoration: underline; }
+        .jeu-sauver {
+            display: block; margin: 16px 0 8px; padding: 12px 20px; background: #eab12f; color: #0a0e17;
+            font-weight: 700; font-size: .9rem; text-align: center; text-decoration: none; border-radius: 6px;
+            letter-spacing: .03em; transition: background .2s;
+        }
+        .jeu-sauver:hover { background: #f6d97c; }
+        .jeu-sauver[hidden] { display: none; }
+        .jeu-sauver--carte { margin: 0 14px 14px; padding: 10px; font-size: .8rem; }
         @media screen and (max-width: 600px) { #retour-musee { top: 12px; left: 60px; height: 38px; } }
     </style>
     <script>
@@ -897,6 +918,18 @@
             var url = pose && pose.item && pose.item.fiche_url;
             lien.hidden = !url;
             if (url) lien.href = url;
+            // Casse-briques (porté depuis la branche modou/casse-briques)
+            var jouer = document.getElementById('ovg-sheet-play');
+            if (!jouer) {
+                jouer = document.createElement('a');
+                jouer.id = 'ovg-sheet-play';
+                jouer.className = 'jeu-sauver';
+                jouer.textContent = '\u{1F3AE} Sauver cette salle — Casse-briques';
+                corps.appendChild(jouer);
+            }
+            var urlJeu = pose && pose.item && pose.item.jeu_url;
+            jouer.hidden = !urlJeu;
+            if (urlJeu) jouer.href = urlJeu;
         };
     })();
     </script>

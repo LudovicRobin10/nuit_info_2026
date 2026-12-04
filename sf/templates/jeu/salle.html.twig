@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ categorie.libelle }} — Casse-briques{% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{{ asset('jeu/casse-briques.css') }}">
+<section class="section-musee section-musee--sombre jeu-salle" data-salle="{{ categorie.id }}">
+    <div class="jeu-salle__header">
+        <a href="{{ path('jeu') }}" class="jeu-salle__retour">&larr; Salles</a>
+        &nbsp;·&nbsp;
+        <a href="{{ path('galerie', {salle: categorie.id}) }}" class="jeu-salle__retour">Galerie 3D</a>
+        <h1>Salle « {{ categorie.libelle }} »</h1>
+        {% if categorie.description %}<p class="m-text" style="color:var(--doux);">{{ categorie.description }}</p>{% endif %}
+    </div>
+
+    {% if dejaSauvee %}
+        <div class="jeu-fin jeu-fin--visible jeu-fin--victoire" style="position:relative;background:transparent;min-height:300px;">
+            <div class="jeu-fin__cadre">
+                <span class="jeu-fin__icone">&#10024;</span>
+                <h2 class="jeu-fin__titre">Salle déjà sauvée !</h2>
+                <p class="jeu-fin__texte">Les inventions de cette salle sont libérées du brouillard.</p>
+                <p class="jeu-fin__texte"><strong>{{ ficheRevelee.titre }}</strong> ({{ ficheRevelee.annee }})</p>
+                <div class="jeu-fin__actions">
+                    <a class="bouton" href="{{ path('fiche', {id: ficheRevelee.id}) }}">Voir la fiche</a>
+                    <a class="bouton--ghost bouton" href="{{ path('jeu') }}">Autres salles</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="jeu-salle__arena">
+            <canvas id="jeu" width="800" height="500" aria-label="Casse-briques : cassez les briques pour révéler une invention"></canvas>
+            <div id="overlay-invention" class="jeu-overlay" hidden>
+                <span class="jeu-overlay__cat"></span>
+                <span class="jeu-overlay__annee"></span>
+                <span class="jeu-overlay__titre"></span>
+            </div>
+            <div id="overlay-fin" class="jeu-fin" hidden>
+                <div class="jeu-fin__cadre">
+                    <span class="jeu-fin__icone" id="fin-icone"></span>
+                    <h2 class="jeu-fin__titre" id="fin-titre"></h2>
+                    <p class="jeu-fin__texte" id="fin-texte"></p>
+                    <div class="jeu-fin__points" id="fin-points" hidden>
+                        <span class="jeu-fin__points-label">Jetons gagnés</span>
+                        <span class="jeu-fin__points-value" id="fin-gain"></span>
+                    </div>
+                    <div class="jeu-fin__actions" id="fin-actions">
+                        <button class="bouton" id="btn-rejouer">Rejouer</button>
+                        <a class="bouton--ghost bouton" href="{{ path('jeu') }}">Autres salles</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="jeu-salle__controls">
+            <button class="bouton bouton--jouer" id="demarrer"><span>&#9654; Jouer</span></button>
+            <p class="m-text" style="color:var(--doux);font-size:.85rem;">Souris, doigt ou flèches ← → · Brique d'or : +10 jetons · Salle sauvée : +15 jetons</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if not dejaSauvee %}
+<script>
+    window.JEU_DATA = {
+        salleId: {{ categorie.id }},
+        salleCle: '{{ theme }}',
+        cartes: {{ cartes|json_encode|raw }},
+        ficheRevelee: {{ ficheRevelee|json_encode|raw }},
+        urls: {
+            victoire: '{{ path('api_jeu_victoire') }}',
+            or: '{{ path('api_jeu_or') }}',
+            fiche: '{{ path('fiche', {id: 0})|slice(0, -1) }}',
+        },
+    };
+</script>
+<script src="{{ asset('jeu/casse-briques.js') }}"></script>
+{% endif %}
+{% endblock %}
