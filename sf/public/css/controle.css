@@ -1,0 +1,82 @@
+/* Défi « Data Detective » — pages /controle et /fiche/{id}/controle */
+.ctl { padding-inline: max(var(--space-1), calc((100% - 1100px) / 2)); display: grid; gap: 1.5rem; line-height: 1.55; }
+.ctl a { color: var(--color-4); }
+.ctl-fil a { color: var(--color-2); text-decoration: none; }
+.ctl-sur { color: var(--color-4); margin: 0; }
+.ctl-h1 { font-family: var(--font-1); font-weight: 900; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; margin: 0; }
+.ctl .ctl-h2 { font-family: var(--font-1); font-weight: 900; font-size: clamp(1.3rem, 2.4vw, 1.8rem); margin: 0 0 1rem; display: flex; gap: .7rem; align-items: center; }
+.ctl .ctl-h2 span { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-4); color: var(--color-1); font-size: 1rem; flex: none; }
+.ctl-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--color-2); margin: 0 0 .4rem; font-weight: 700; display: block; }
+.ctl-note { font-size: .85rem; opacity: .8; }
+.ctl-vide { padding: 1rem; border: 1px dashed var(--bord); }
+
+.ctl-resultat { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1.2rem 1.5rem; background: var(--color-7); border-left: 4px solid var(--color-4); }
+.ctl-carte { font-size: 1.3rem; font-weight: 700; margin: 0; }
+.ctl-carte small { font-weight: 400; opacity: .7; font-size: .9rem; }
+
+.ctl-etapes { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
+.ctl-etapes a { display: block; padding: .4rem .9rem; border: 1px solid var(--bord); text-decoration: none; color: var(--color-3); font-size: .9rem; }
+.ctl-etapes a:hover { border-color: var(--color-4); }
+
+.ctl-bloc { background: var(--color-7); padding: clamp(1.2rem, 3vw, 2rem); scroll-margin-top: 6rem; }
+
+.ctl-badge { display: inline-block; font-size: .75rem; font-weight: 700; padding: .25rem .7rem; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.ctl-badge--ok { background: rgba(80, 200, 120, .15); color: #50c878; }
+.ctl-badge--av { background: rgba(234, 177, 47, .15); color: var(--color-4); }
+.ctl-ok { color: #50c878; }
+.ctl-av { color: var(--color-4); }
+
+.ctl-regles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.ctl-regle { padding: 1rem 1.2rem; border: 1px solid var(--bord); }
+.ctl-regle--corrigee { border-color: color-mix(in srgb, #50c878 50%, transparent); }
+.ctl-formule { font-size: 1.05rem; margin: 0 0 .5rem; }
+.ctl-liste { margin: .3rem 0 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
+.ctl-sources-brutes { padding-left: 1.2rem; display: grid; gap: .4rem; }
+
+.ctl-scenarios { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.ctl-scenario { padding: .55rem 1rem; border: 1px solid var(--color-4); color: var(--color-4) !important; text-decoration: none; font-weight: 700; }
+.ctl-scenario.is-actif { background: var(--color-4); color: var(--color-1) !important; }
+.ctl-question { font-size: 1.1rem; font-weight: 700; }
+.ctl-alteration { padding: .7rem 1rem; background: rgba(89, 149, 168, .15); border-left: 3px solid var(--color-2); }
+.ctl-tag { display: inline-block; margin-top: .3rem; font-size: .75rem; padding: .1rem .5rem; background: rgba(89, 149, 168, .25); }
+
+.ctl-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.ctl-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.ctl-table th, .ctl-table td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--bord); vertical-align: top; }
+.ctl-table th { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--color-2); }
+.ctl-table tr.is-comptee td:last-child { color: #50c878; }
+.ctl-table tr.is-ecartee td { background: rgba(234, 177, 47, .06); }
+.ctl-table tr.is-ecartee td:last-child { color: var(--color-4); }
+.ctl-url { opacity: .6; word-break: break-all; }
+.ctl-motif { font-style: italic; max-width: 22rem; }
+.ctl-table details summary { cursor: pointer; color: var(--color-2); font-size: .8rem; }
+
+.ctl-comparaison { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .8rem; align-items: stretch; margin: 1.5rem 0; }
+.ctl > .ctl-comparaison { grid-template-columns: 1fr auto 1fr; }
+.ctl-col { padding: 1rem; border: 1px solid var(--bord); display: grid; gap: .4rem; align-content: start; justify-items: start; background: var(--color-1); }
+.ctl-col--corrige { border-color: color-mix(in srgb, #50c878 50%, transparent); }
+.ctl-col.is-change { border: 2px solid var(--color-4); box-shadow: 0 0 0 4px rgba(234, 177, 47, .12); }
+.ctl-col__titre { font-weight: 900; margin: 0; }
+.ctl-col__sous { margin: 0; font-size: .8rem; opacity: .7; }
+.ctl-chiffre { font-size: 2rem; font-weight: 900; margin: 0; line-height: 1.1; }
+.ctl-chiffre small { font-size: .8rem; font-weight: 400; opacity: .8; }
+.ctl-fleche { align-self: center; font-size: 1.8rem; color: var(--color-4); }
+.ctl-alerte { color: var(--color-4); font-size: .85rem; font-weight: 700; margin: 0; }
+@media (max-width: 760px) {
+    .ctl-comparaison, .ctl > .ctl-comparaison { grid-template-columns: 1fr; }
+    .ctl-fleche { transform: rotate(90deg); justify-self: center; }
+}
+
+.ctl-verdict { padding: 1rem 1.2rem; border-left: 4px solid #50c878; background: rgba(80, 200, 120, .07); }
+.ctl-verdict.is-anomalie { border-color: var(--color-4); background: rgba(234, 177, 47, .08); }
+.ctl-verdict__titre { font-weight: 900; font-size: 1.1rem; margin: 0 0 .6rem; }
+
+.ctl-form { display: grid; gap: .8rem; max-width: 46rem; }
+.ctl-form textarea { width: 100%; padding: .7rem; font: inherit; background: var(--color-1); color: var(--color-3); border: 1px solid var(--bord); }
+.ctl-form textarea:focus { outline: 2px solid var(--color-4); }
+.ctl-choix { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.bouton--secondaire { background: transparent; color: var(--color-4); border: 1px solid var(--color-4); }
+.bouton--secondaire:hover { background: rgba(234, 177, 47, .15); color: var(--color-4); }
+.ctl-flash { padding: .8rem 1rem; font-weight: 700; }
+.ctl-flash--ok { background: rgba(80, 200, 120, .15); color: #50c878; }
+.ctl-flash--erreur { background: rgba(220, 80, 80, .15); color: #ff8a8a; }
