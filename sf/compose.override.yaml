@@ -8,7 +8,7 @@ services:
       SERVER_NAME: ":80"
       DATABASE_URL: "postgresql://app:!ChangeMe!@database:5432/app?serverVersion=16&charset=utf8"
       APP_ENV: dev
-      FRANKENPHP_HOT_RELOAD: "/app/public/**,/app/templates/**"
+      FRANKENPHP_HOT_RELOAD: "/app/public/**,/app/templates/**,/app/src/**,/app/config/**"
     volumes:
       - .:/app
     depends_on:

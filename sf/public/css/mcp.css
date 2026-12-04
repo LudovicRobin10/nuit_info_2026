@@ -1,0 +1,571 @@
+/* ═══════ HERO ═══════ */
+.mcp-hero {
+    min-height: 90vh;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+    background: var(--color-1);
+}
+
+.mcp-hero__glow {
+    position: absolute;
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(234, 177, 47, .1) 0%, transparent 60%);
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    animation: mcp-pulse 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.mcp-hero__glow2 {
+    position: absolute;
+    width: 30vw;
+    height: 30vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(234, 177, 47, .06) 0%, transparent 70%);
+    top: 30%;
+    left: 30%;
+    animation: mcp-pulse2 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes mcp-pulse {
+    0%, 100% { scale: 1; opacity: .6; }
+    50% { scale: 1.2; opacity: 1; }
+}
+
+@keyframes mcp-pulse2 {
+    0%, 100% { scale: 1; opacity: .4; }
+    50% { scale: 1.3; opacity: .8; }
+}
+
+.mcp-hero__badge {
+    font-size: .75rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--color-4);
+    border: 1px solid rgba(234, 177, 47, .3);
+    padding: .4rem 1.2rem;
+    display: inline-block;
+}
+
+.mcp-hero__stats {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: .5rem;
+}
+
+.mcp-hero__stat {
+    display: grid;
+    gap: .15rem;
+    text-align: center;
+}
+
+.mcp-hero__stat-number {
+    font-family: var(--font-1);
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--color-4);
+}
+
+.mcp-hero__stat-label {
+    font-size: .7rem;
+    color: var(--color-2);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+}
+
+.mcp-hero__stat-divider {
+    width: 1px;
+    height: 2.5rem;
+    background: var(--color-3);
+    opacity: .5;
+}
+
+.mcp-hero__content {
+    display: grid;
+    gap: .8rem;
+    justify-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.mcp-hero__title {
+    font-family: var(--font-1);
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--color-5);
+}
+
+.mcp-hero__title em {
+    color: var(--color-4);
+    font-style: normal;
+}
+
+.mcp-hero__scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    translate: -50%;
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+    font-size: .7rem;
+    letter-spacing: .2em;
+    color: var(--color-3);
+}
+
+.mcp-hero__scroll-hint span {
+    width: 1px;
+    height: 2.5rem;
+    background: var(--color-3);
+    animation: mcp-scroll-line 2s ease-in-out infinite;
+}
+
+@keyframes mcp-scroll-line {
+    0% { scale: 1 0; transform-origin: top; }
+    50% { scale: 1 1; transform-origin: top; }
+    51% { transform-origin: bottom; }
+    100% { scale: 1 0; transform-origin: bottom; }
+}
+
+/* ═══════ FLOW SCHEMA ═══════ */
+.mcp-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.mcp-flow__step {
+    background: var(--color-7, #1a2e3a);
+    border: 1px solid var(--color-3);
+    padding: 1.2rem 1.5rem;
+    display: grid;
+    gap: .3rem;
+    text-align: center;
+    min-width: 10rem;
+    transition: var(--transition);
+}
+
+.mcp-flow__step:hover {
+    border-color: var(--color-4);
+}
+
+.mcp-flow__icon {
+    color: var(--color-4);
+    display: grid;
+    place-content: center;
+}
+
+.mcp-flow__icon svg {
+    width: 2rem;
+    height: 2rem;
+}
+
+.mcp-flow__label {
+    font-family: var(--font-1);
+    font-weight: 700;
+    color: var(--color-5);
+    font-size: .95rem;
+}
+
+.mcp-flow__sub {
+    font-size: .75rem;
+    color: var(--color-2);
+}
+
+.mcp-flow__arrow {
+    color: var(--color-4);
+    display: grid;
+    place-content: center;
+}
+
+.mcp-flow__arrow svg {
+    width: 1.3rem;
+    height: 1.3rem;
+}
+
+/* ═══════ TOOLS GRID ═══════ */
+.mcp-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1.2rem;
+    max-width: 64rem;
+    margin: 2rem auto 0;
+}
+
+.mcp-tool-card {
+    background: var(--color-7, #1a2e3a);
+    border: 1px solid var(--color-3);
+    padding: 1.4rem;
+    display: grid;
+    gap: .6rem;
+    align-content: start;
+    transition: var(--transition);
+}
+
+.mcp-tool-card:hover {
+    border-color: var(--color-4);
+    translate: 0 -2px;
+}
+
+.mcp-tool-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mcp-tool-card__icon {
+    color: var(--color-4);
+    display: grid;
+    place-content: center;
+}
+
+.mcp-tool-card__icon svg {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.mcp-tool-card h3 {
+    font-family: var(--font-2);
+    font-size: .9rem;
+    color: var(--color-5);
+}
+
+.mcp-tool-card p {
+    font-size: .82rem;
+    color: var(--color-2);
+    line-height: 1.5;
+}
+
+.mcp-tool-card__example {
+    font-size: .75rem;
+    color: var(--color-4);
+    font-style: italic;
+    background: rgba(234, 177, 47, .08);
+    padding: .3rem .6rem;
+    display: block;
+}
+
+/* ═══════ BADGES ═══════ */
+.mcp-badge {
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    padding: .15rem .6rem;
+    border: 1px solid var(--color-4);
+    color: var(--color-4);
+    font-family: var(--font-2);
+    white-space: nowrap;
+}
+
+.mcp-badge--action {
+    border-color: #e05555;
+    color: #e05555;
+}
+
+/* ═══════ CHAT ═══════ */
+.mcp-chat-container {
+    max-width: 72rem;
+    margin: 0 auto;
+    background: var(--color-7, #1a2e3a);
+    border: 1px solid var(--color-3);
+    display: grid;
+    overflow: hidden;
+}
+
+.mcp-chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--color-3);
+    gap: 1rem;
+}
+
+.mcp-chat-header h2 {
+    font-size: 1.1rem;
+}
+
+.mcp-chat-status {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .78rem;
+    color: var(--color-2);
+    white-space: nowrap;
+}
+
+.mcp-chat-dot {
+    width: .5rem;
+    height: .5rem;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: mcp-dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes mcp-dot-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .4; }
+}
+
+.mcp-chat-messages {
+    padding: 1.2rem 1.5rem;
+    display: grid;
+    gap: 1rem;
+    max-height: 28rem;
+    overflow-y: auto;
+    min-height: 10rem;
+}
+
+.mcp-msg {
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    gap: .7rem;
+    align-items: start;
+}
+
+.mcp-msg--user {
+    grid-template-columns: 1fr 2.2rem;
+    direction: rtl;
+}
+
+.mcp-msg--user .mcp-msg__body {
+    direction: ltr;
+}
+
+.mcp-msg__avatar {
+    width: 2.2rem;
+    height: 2.2rem;
+    display: grid;
+    place-content: center;
+    font-size: 1.1rem;
+    background: var(--color-1);
+    border: 1px solid var(--color-3);
+}
+
+.mcp-msg__body {
+    display: grid;
+    gap: .4rem;
+}
+
+.mcp-msg__text {
+    font-size: .88rem;
+    line-height: 1.6;
+    color: var(--color-5);
+}
+
+.mcp-msg__text strong,
+.mcp-msg__text b {
+    color: var(--color-4);
+}
+
+.mcp-msg__text h3 {
+    font-size: 1rem;
+    margin: .3rem 0 .2rem;
+}
+
+.mcp-msg__text a {
+    color: var(--color-4);
+    text-decoration: underline;
+}
+
+.mcp-msg--user .mcp-msg__text {
+    background: rgba(234, 177, 47, .1);
+    border: 1px solid rgba(234, 177, 47, .2);
+    padding: .6rem .9rem;
+}
+
+/* ── Tool call trace ── */
+.mcp-msg__steps {
+    display: grid;
+    gap: .3rem;
+    font-size: .72rem;
+    font-family: var(--font-2);
+}
+
+.mcp-step {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .3rem .6rem;
+    background: rgba(234, 177, 47, .06);
+    border-left: 2px solid var(--color-4);
+    color: var(--color-2);
+}
+
+.mcp-step__tool {
+    color: var(--color-4);
+    font-weight: 700;
+}
+
+/* ── Cards ── */
+.mcp-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: .6rem;
+    margin-top: .5rem;
+}
+
+.mcp-inv-card {
+    background: var(--color-1);
+    border: 1px solid var(--color-3);
+    padding: .8rem;
+    display: grid;
+    gap: .3rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    color: inherit;
+}
+
+.mcp-inv-card:hover {
+    border-color: var(--color-4);
+    translate: 0 -1px;
+}
+
+.mcp-inv-card__title {
+    font-weight: 700;
+    font-size: .85rem;
+    color: var(--color-5);
+}
+
+.mcp-inv-card__meta {
+    font-size: .72rem;
+    color: var(--color-2);
+}
+
+.mcp-inv-card__resume {
+    font-size: .78rem;
+    color: var(--color-2);
+    line-height: 1.4;
+}
+
+/* ── Suggestions ── */
+.mcp-chat-suggestions {
+    padding: 0 1.5rem .8rem;
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+
+.mcp-suggestion {
+    font-size: .78rem;
+    padding: .35rem .8rem;
+    background: transparent;
+    border: 1px solid var(--color-3);
+    color: var(--color-2);
+    cursor: pointer;
+    font-family: var(--font-2);
+    transition: var(--transition);
+}
+
+.mcp-suggestion:hover {
+    border-color: var(--color-4);
+    color: var(--color-4);
+}
+
+/* ── Input ── */
+.mcp-chat-input {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .5rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--color-3);
+}
+
+.mcp-chat-input input {
+    padding: .6rem .9rem;
+    background: var(--color-1);
+    border: 1px solid var(--color-3);
+    color: var(--color-5);
+    font-family: var(--font-2);
+    font-size: .9rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.mcp-chat-input input:focus {
+    border-color: var(--color-4);
+}
+
+/* ── Typing indicator ── */
+.mcp-typing {
+    display: flex;
+    gap: .3rem;
+    padding: .4rem 0;
+}
+
+.mcp-typing span {
+    width: .4rem;
+    height: .4rem;
+    background: var(--color-4);
+    border-radius: 50%;
+    animation: mcp-bounce .6s ease-in-out infinite;
+}
+
+.mcp-typing span:nth-child(2) { animation-delay: .15s; }
+.mcp-typing span:nth-child(3) { animation-delay: .3s; }
+
+@keyframes mcp-bounce {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -.4rem; }
+}
+
+/* ═══════ DEMO TECHNIQUE ═══════ */
+.mcp-demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.mcp-box {
+    display: grid;
+    gap: .4rem;
+}
+
+.mcp-input-raw {
+    width: 100%;
+    padding: .5rem;
+    background: var(--color-1);
+    border: 1px solid var(--color-3);
+    color: var(--color-5);
+    font-family: var(--font-2);
+    font-size: .82rem;
+}
+
+.mcp-pre {
+    background: var(--color-1);
+    border: 1px solid var(--color-3);
+    padding: .8rem;
+    overflow-x: auto;
+    color: var(--color-5);
+    font-size: .75rem;
+    min-height: 4rem;
+    white-space: pre-wrap;
+    font-family: var(--font-2);
+}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media (max-width: 899px) {
+    .mcp-flow { flex-direction: column; }
+    .mcp-flow__arrow { rotate: 90deg; }
+    .mcp-demo-grid { grid-template-columns: 1fr; }
+    .mcp-chat-header { flex-direction: column; align-items: start; }
+}
+
+@media (max-width: 599px) {
+    .mcp-tools-grid { grid-template-columns: 1fr; }
+    .mcp-cards { grid-template-columns: 1fr; }
+    .mcp-hero__title { font-size: 2.2rem; }
+}
