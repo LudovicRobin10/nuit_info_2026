@@ -15,35 +15,35 @@
     <div class="filtre-wrap filtres">
         <div class="filtre">
             <label class="m-text-2" for="filtre-texte">Recherche</label>
-            <input type="search" id="filtre-texte" placeholder="Titre, lieu, mot-clé…">
+            <input type="search" id="filtre-texte" value="{{ filtres.recherche }}" placeholder="Titre, lieu, mot-clé…">
         </div>
         <div class="filtre">
             <label class="m-text-2" for="filtre">Catégorie</label>
             <select id="filtre">
                 <option value="">Toutes</option>
-                {% for c in categories %}<option value="{{ c.libelle }}">{{ c.libelle }}</option>{% endfor %}
+                {% for c in categories %}<option value="{{ c.libelle }}"{{ filtres.categorie == c.libelle ? ' selected' : '' }}>{{ c.libelle }}</option>{% endfor %}
             </select>
         </div>
-        <div class="filtre">
+        {#<div class="filtre">
             <label class="m-text-2" for="filtre-rarete">Rareté</label>
             <select id="filtre-rarete">
                 <option value="">Toutes</option>
-                {% for r in raretes %}<option value="{{ r.value }}">{{ r.value == 'epique' ? 'Épique' : (r.value == 'legendaire' ? 'Légendaire' : r.value|capitalize) }}</option>{% endfor %}
+                {% for r in raretes %}<option value="{{ r.value }}"{{ filtres.rarete == r.value ? ' selected' : '' }}>{{ r.value == 'epique' ? 'Épique' : (r.value == 'legendaire' ? 'Légendaire' : r.value|capitalize) }}</option>{% endfor %}
             </select>
-        </div>
+        </div>#}
         <div class="filtre">
             <label class="m-text-2" for="filtre-statut">Statut</label>
             <select id="filtre-statut">
                 <option value="">Tous</option>
-                <option value="verifie">Vérifié</option>
-                <option value="a_verifier">À vérifier</option>
+                <option value="verifie"{{ filtres.statut == 'verifie' ? ' selected' : '' }}>Vérifié</option>
+                <option value="a_verifier"{{ filtres.statut == 'a_verifier' ? ' selected' : '' }}>À vérifier</option>
             </select>
         </div>
         <div class="filtre">
             <label class="m-text-2" for="filtre-annee">Année</label>
             <select id="filtre-annee">
                 <option value="">Toutes</option>
-                {% for a in annees %}<option value="{{ a }}">{{ a }}</option>{% endfor %}
+                {% for a in annees %}<option value="{{ a }}"{{ filtres.annee == a ~ '' ? ' selected' : '' }}>{{ a }}</option>{% endfor %}
             </select>
         </div>
         <button type="button" class="bouton" id="filtre-reset">Réinitialiser</button>

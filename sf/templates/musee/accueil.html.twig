@@ -61,17 +61,15 @@
     <div class="marquee__track">
         <span>Nuit de l'Info 2026</span>
         <span>ClaudeAvecUneMoustache</span>
-        <span>15 inventions</span>
+        <span>{{ nbFiches }} inventions</span>
         <span>Galerie 3D</span>
         <span>Casse-briques</span>
-        <span>Casino IA</span>
         <span>2006 — 2046</span>
         <span>Nuit de l'Info 2026</span>
         <span>ClaudeAvecUneMoustache</span>
-        <span>15 inventions</span>
+        <span>{{ nbFiches }} inventions</span>
         <span>Galerie 3D</span>
         <span>Casse-briques</span>
-        <span>Casino IA</span>
         <span>2006 — 2046</span>
     </div>
 </div>
@@ -82,7 +80,7 @@
     <span class="scroll-glyph" style="font-size:10rem;right:6%;bottom:8%;" data-scroll-float="1.5">&times;</span>
     <div class="stats-row" data-scroll-slide="up">
         <div class="stats-row__item">
-            <div class="stats-row__number">15</div>
+            <div class="stats-row__number">{{ nbFiches }}</div>
             <div class="stats-row__label">Inventions</div>
         </div>
         <div class="stats-row__item">
@@ -90,7 +88,7 @@
             <div class="stats-row__label">Années couvertes</div>
         </div>
         <div class="stats-row__item">
-            <div class="stats-row__number">5</div>
+            <div class="stats-row__number">{{ categories|length }}</div>
             <div class="stats-row__label">Catégories</div>
         </div>
     </div>
@@ -101,22 +99,15 @@
     <span class="scroll-glyph" style="font-size:12rem;right:3%;top:5%;" data-scroll-float="1">&diams;</span>
     <h2 data-scroll-slide="left"><em>Explorez</em> par thème</h2>
     <div class="grille">
-        <a class="carte" href="{{ path('visite') }}">
-            <img class="carte-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=640&q=60" alt="Numérique" loading="lazy">
-            <div class="carte-body"><strong>Salle 1</strong><h2>Numérique</h2><span>Twitter, iPhone, Bitcoin, Instagram, ChatGPT</span></div>
-        </a>
-        <a class="carte" href="{{ path('visite') }}">
-            <img class="carte-img" src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=640&q=60" alt="Espace" loading="lazy">
-            <div class="carte-body"><strong>Salle 2</strong><h2>Espace</h2><span>Curiosity, Falcon Heavy, trou noir M87*, James Webb</span></div>
-        </a>
-        <a class="carte" href="{{ path('visite') }}">
-            <img class="carte-img" src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=640&q=60" alt="Santé" loading="lazy">
-            <div class="carte-body"><strong>Salle 3</strong><h2>Santé</h2><span>CRISPR-Cas9, vaccins ARN messager</span></div>
-        </a>
-        <a class="carte" href="{{ path('visite') }}">
-            <img class="carte-img" src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=640&q=60" alt="IA" loading="lazy">
-            <div class="carte-body"><strong>Salle 4</strong><h2>Intelligence artificielle</h2><span>AlphaGo, ChatGPT</span></div>
-        </a>
+        {% for category in categories %}
+
+            <a class="carte" href="{{ path('visite') }}?categorie={{ category.libelle }}">
+                <img class="carte-img-cat" src="{{ asset('/img/cat_icons/'~category.icone~'.svg') }}"  alt="{{ category.libelle }}" loading="lazy" style="background-color: currentColor; fill:{{ category.couleur }}; color:{{ category.couleur }}">
+                <div class="carte-body"><h2>{{ category.libelle }}</h2></div>
+            </a>
+
+        {% endfor %}
+
     </div>
 </section>
 
@@ -126,7 +117,7 @@
         <span class="m-text-2">Immersion</span>
         <h2 style="margin-bottom:0;">Galerie <em>3D</em></h2>
         <p class="m-text">Parcourez le musée en trois dimensions dans votre navigateur.</p>
-        <a class="m-btn" href="/galerie/viewer.html" style="justify-self:start;"><span class="m-btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><span class="m-btn__label">Entrer dans la galerie</span></a>
+        <a class="m-btn" href="{{ path('galerie') }}" style="justify-self:start;"><span class="m-btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><span class="m-btn__label">Entrer dans la galerie</span></a>
     </div>
     <div data-scroll-slide="right" style="display:grid;gap:1.2rem;align-content:center;">
         <span class="m-text-2">Défi Capgemini</span>
@@ -140,8 +131,8 @@
 <footer class="footer-musee">
     <p class="footer-musee__word" aria-hidden="true">Musée</p>
     <div class="footer-musee__cols">
-        <div><h3>Explorer</h3><ul><li><a href="{{ path('visite') }}">Visite chronologique</a></li><li><a href="/galerie/viewer.html">Galerie 3D</a></li><li><a href="{{ path('jeu') }}">Casse-briques</a></li><li><a href="{{ path('casino') }}">Casino</a></li></ul></div>
-        <div><h3>Défis</h3><ul><li>CGI — Casino IA</li><li>Capgemini — Casse-briques</li><li>BGH — Contrôle</li><li>Decathlon — Produit</li></ul></div>
+        <div><h3>Explorer</h3><ul><li><a href="{{ path('visite') }}">Visite chronologique</a></li><li><a href="{{ path('galerie') }}">Galerie 3D</a></li><li><a href="{{ path('jeu') }}">Casse-briques</a></li></ul></div>
+        <div><h3>Défis</h3><ul><li>Capgemini — Casse-briques</li><li>BGH — Contrôle</li><li>Decathlon — Produit</li></ul></div>
         <div><h3>Équipe</h3><ul><li>Ludovic</li><li>Liliane</li><li>Bertrand</li><li>Modou</li></ul></div>
         <div><h3>Projet</h3><ul><li>Nuit de l'Info 2026</li><li>ClaudeAvecUneMoustache</li><li>Symfony 7.4</li></ul></div>
     </div>
