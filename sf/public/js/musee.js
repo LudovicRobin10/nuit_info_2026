@@ -19,6 +19,45 @@ const Musee = (() => {
   return { gagner, aGagne: (cle) => etat.gains.includes(cle) };*/
 })();
 
+// Achat sécurisé d'une carte depuis sa fiche.
+document.querySelectorAll('[data-buy-card]').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const status = button.closest('.fiche-achat')?.querySelector('[data-buy-status]');
+    button.disabled = true;
+    if (status) status.textContent = 'Achat en cours…';
+
+    try {
+      const response = await fetch(button.dataset.url, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+          'X-Requested-With': 'XMLHttpRequest',
+        },
+        body: new URLSearchParams({ _token: button.dataset.csrfToken }),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'L’achat a échoué. Veuillez réessayer.');
+      }
+
+      const balance = document.getElementById('jetons');
+      if (balance && Number.isInteger(result.balance)) {
+        balance.textContent = result.balance;
+      }
+
+      button.textContent = 'Carte achetée !';
+      button.setAttribute('aria-label', result.message);
+      if (status) status.textContent = result.message;
+      button.closest('.fiche')?.classList.add('fiche--achetee');
+    } catch (error) {
+      if (status) status.textContent = error.message || 'Une erreur est survenue. Veuillez réessayer.';
+      button.disabled = false;
+    }
+  });
+});
+
 /*document.querySelectorAll('[data-gain]').forEach((b) => {
   const marquer = () => { b.disabled = true; b.textContent = 'Déjà découverte'; };
   if (Musee.aGagne(b.dataset.cle)) marquer();

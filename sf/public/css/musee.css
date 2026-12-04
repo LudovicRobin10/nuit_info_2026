@@ -589,6 +589,42 @@ select:hover, select:focus { border-color: var(--or); }
 
 .fiche-content a { font-weight: 600; color: var(--or); }
 
+.carte-possédée {
+    display: inline-block;
+    width: fit-content;
+    padding: .55rem .85rem;
+    border: 1px solid color-mix(in srgb, var(--color-4) 45%, transparent);
+    background: linear-gradient(120deg, rgba(234, 177, 47, .12), rgba(96, 220, 202, .1) 55%, rgba(162, 124, 255, .12));
+    background-clip: padding-box;
+    color: #ffe28a;
+    text-shadow:
+        0 1px 0 #b77620,
+        0 2px 0 #89551e,
+        0 3px 0 #563c35,
+        0 5px 12px rgba(0, 0, 0, .45),
+        0 0 18px rgba(234, 177, 47, .28);
+    transform: perspective(500px) rotateX(7deg);
+    animation: carte-possédée-apparition .65s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes carte-possédée-apparition {
+    from { opacity: 0; transform: perspective(500px) rotateX(18deg) translateY(8px) scale(.96); }
+    to { opacity: 1; transform: perspective(500px) rotateX(7deg) translateY(0) scale(1); }
+}
+
+.fiche-achat { display: grid; justify-items: start; gap: .5rem; }
+.fiche-achat__status { min-height: 1.5em; }
+.fiche--achetee > div:first-child img { animation: achat-carte-succes .7s ease-out; }
+@keyframes achat-carte-succes {
+    0% { transform: scale(1); filter: grayscale(1) contrast(1.05); }
+    45% { transform: scale(1.035); filter: grayscale(0) contrast(1.05); }
+    100% { transform: scale(1); filter: grayscale(1) contrast(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fiche--achetee > div:first-child img { animation: none; }
+    .carte-possédée { animation: none; transform: none; }
+}
+
 @media (max-width: 699px) {
     .fiche { grid-template-columns: 1fr; }
 }
